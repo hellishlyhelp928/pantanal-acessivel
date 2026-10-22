@@ -1,8 +1,73 @@
-# Diretrizes de design
+# Sistema de design
 
-- O material de proposta descreve uma interface limpa, colorida sem poluição visual, com fontes grandes, comunicação visual direta e navegação guiada por mascotes ilustrados da fauna pantaneira.
-- As imagens de referência documentadas incluem fotografias de onça-pintada, jacaré, arara-vermelha e tucano, além de uma ilustração infantil com animais e vegetação. São referências de contexto, não identidade visual aprovada; confirme origem e licença antes do uso no produto.
-- Infantil I (2–5 anos, não alfabetizados) prioriza estímulos visuais/auditivos e navegação por imagens sem dependência de texto. Infantil II (6–10 anos, alfabetizados) contempla jogos, quadrinhos e mascotes. A hierarquia, layout e conteúdo de cada área ainda precisam de prototipagem.
-- Docentes precisam de um espaço para materiais de apoio e orientações; a forma de navegação e apresentação desse espaço é TBD.
-- Os tokens em `src/styles/tokens.css` são neutros e provisórios. A paleta e a identidade visual finais pertencem a uma etapa posterior.
-- Figma e Canva são mencionados nas fontes como ferramentas para design/prototipagem; não são requisitos técnicos ou dependências do código.
+## Direção e princípios
+
+A primeira direção visual combina vegetação, água e terra do Pantanal com uma interface calorosa de exploração. O tom é educativo, divertido e acolhedor, com áreas de cor generosas, ilustração orgânica e controles fáceis de reconhecer. A proposta da fonte original pede comunicação visual direta e fontes grandes; as referências fotográficas documentadas são contexto, não ativos aprovados. Não há personagem, espécie mascote, nome ou lore definidos. A ilustração da demonstração é uma paisagem abstrata e os componentes deixam espaço para mascotes futuros.
+
+Este sistema é uma base experimental da Fase 2, sujeita a revisão com crianças, docentes e responsáveis. A Home atual é apenas um showcase de componentes. Infantil I (2–5 anos) precisa de ações visuais grandes, pouco texto e orientação sonora opcional, sem depender da leitura; Infantil II (6–10 anos) pode explorar mais informação, mapas, desafios e progresso quando esses conteúdos forem especificados. Uma futura área docente deve ser funcional e informativa, mantendo a paleta e a linguagem de formas.
+
+## Paleta provisória
+
+Os valores vivem centralizados em `src/styles/tokens.css`. Cores semânticas devem ser usadas nos componentes; as escalas de paleta servem para superfícies e ilustração.
+
+| Token semântico                                        | Uso                                 | Direção                            |
+| ------------------------------------------------------ | ----------------------------------- | ---------------------------------- |
+| `--color-primary`                                      | ação principal, links destacados    | verde de vegetação                 |
+| `--color-secondary`                                    | ação e navegação complementar       | azul de água                       |
+| `--color-accent`                                       | realces e pequenos detalhes         | amarelo solar                      |
+| `--color-background`                                   | fundo geral                         | creme claro                        |
+| `--color-surface`                                      | cartões e painéis                   | branco                             |
+| `--color-text`, `--color-text-muted`                   | texto principal e secundário        | verde profundo e verde acinzentado |
+| `--color-success`, `--color-warning`, `--color-danger` | estados com texto/ícone além da cor | verde, ocre e terracota escuros    |
+
+Escalas `--palette-*` representam brejo, água, argila, sol, folha, creme e branco. Pares de texto e superfície foram escolhidos para contraste legível; validar novamente qualquer nova combinação. A paleta e a identidade final ainda precisam de aprovação humana.
+
+## Tipografia
+
+Usamos pilhas de fontes de sistema, sem download ou dependência externa: títulos arredondados e amigáveis com fallback sans-serif e corpo sans-serif de alta legibilidade. `--font-size-*`, `--font-family-*`, `--font-weight-*` e `--line-height-*` definem escala fluida e hierarquia. O corpo começa confortável para leitura, títulos têm limites responsivos e linhas de texto não ficam excessivamente largas. A escolha tipográfica é provisória; testar com o público infantil antes de fixá-la.
+
+## Tokens e layout
+
+- Espaçamento: escala `--space-*` em passos regulares, com respiro generoso entre grupos.
+- Raios: `--radius-*` de controles e cartões arredondados a painéis mais orgânicos.
+- Sombras: `--shadow-*` discretas para separar níveis, sem elevar cada elemento.
+- Movimento: `--duration-*` e `--ease-*` curtos; movimento decorativo é reduzido ou removido com `prefers-reduced-motion`.
+- Toque: `--touch-target-min` define o mínimo confortável para ações principais.
+- Larguras: `--container-*` limita linhas em telas largas e mantém margem nas estreitas.
+- Breakpoints: estilos fluem por padrão e ajustam navegação, ilustração e colunas em larguras pequenas, tablet e desktop.
+
+Os tokens devem ser a única fonte de valores de tema. Não introduzir cores hexadecimais ad hoc nos estilos de componentes.
+
+## Componentes disponíveis
+
+Em `src/components/`:
+
+- `Button` e `IconButton`: ações com variantes e ícone SVG compartilhado.
+- `Card`, `Section` e `Container`: superfícies e composição de conteúdo.
+- `Header` e `Navigation`: cabeçalho responsivo e navegação inicial.
+- `AudioControl`: controle de preferência conectado ao serviço de áudio, sem simular áudio inexistente.
+- `Badge` e `ProgressIndicator`: rótulos e progresso explicitamente demonstrativo.
+- `Dialog`: base semântica nativa de diálogo.
+- `SkipLink`: salto para conteúdo principal.
+- `ExperiencePanel`: apresentação visual dos dois públicos infantis e espaço não definitivo para mascotes.
+- `WetlandIllustration`: paisagem SVG abstrata usada no showcase.
+- `Icon`: conjunto SVG inline único; adicionar ícones mantendo o mesmo traço e sem emoji como ícone de interface.
+
+A página `src/pages/home/home.js` combina esses elementos para demonstrar linguagem visual, não constitui a Home final nem implementa catálogo ou atividades.
+
+## Estados e acessibilidade
+
+Controles devem comunicar estados default, hover, `focus-visible`, active e disabled. Hover é aplicado somente em dispositivos que o suportam; toque e teclado mantêm feedback equivalente. Botões usam HTML nativo, ícones decorativos são ocultados da árvore acessível e controles têm nomes acessíveis. O foco é destacado, alvos de toque são confortáveis, texto respeita zoom e a interface não comunica estado apenas por cor. Diálogo usa `<dialog>` nativo. Animações respeitam `prefers-reduced-motion`.
+
+## Responsividade
+
+O layout começa em mobile, suporta mobile estreito, mobile comum, tablet, notebook e desktop. Em telas pequenas os painéis empilham e a navegação quebra sem exigir hover; em telas maiores a composição ganha colunas e margens limitadas por container. Verificar conteúdo com zoom e larguras intermediárias ao adicionar componentes.
+
+## Decisões ainda abertas
+
+- Aprovação da paleta, tipografia e direção ilustrativa após avaliação com usuários.
+- Identidade e espécies dos mascotes, nomes e eventual narrativa; nenhuma foi definida nesta fase.
+- Hierarquia final da Home e relação entre apresentação pública e entradas infantis.
+- Tratamento visual e navegação da futura área docente.
+- Ilustrações e fotografias finais, com origem, licenças e direitos confirmados.
+- Regras de progresso e feedback de atividades quando os fluxos forem especificados.

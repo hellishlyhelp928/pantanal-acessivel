@@ -2,7 +2,7 @@
 
 ## Fundação da Fase 1
 
-Aplicação estática de página única: `index.html` carrega `src/main.js` como módulo ES. Vite atende o desenvolvimento e produz arquivos estáticos para distribuição. A entrada apresenta uma Home temporária; ainda não há roteamento nem áreas infantis/docente implementadas.
+Aplicação estática de página única: `index.html` carrega `src/main.js` como módulo ES. Vite atende o desenvolvimento e produz arquivos estáticos para distribuição. `src/pages/home/home.js` compõe a Home showcase temporária com componentes reutilizáveis em `src/components/`; ainda não há roteamento nem áreas infantis/docente implementadas. `src/styles/tokens.css` centraliza valores semânticos e de escala, enquanto `components.css` contém apresentação dos componentes.
 
 ## Áreas de produto planejadas
 
@@ -12,6 +12,8 @@ As propostas originais descrevem uma Home/apresentação, áreas Infantil I e In
 
 - `src/pages/`: páginas e fluxos quando houver funcionalidade definida.
 - `src/components/`: elementos compartilhados de layout, navegação e interface.
+- `src/pages/home/`: composição da Home showcase, sem lógica de produto completa.
+- `src/styles/`: reset, tokens, tipografia, componentes, movimento e acessibilidade.
 - `src/data/`: conteúdo local aprovado, fora da apresentação.
 - `src/services/storage/`: única camada de acesso ao armazenamento local.
 - `src/services/audio/`: controle central de reprodução, volume, mute, interrupção e preferência local.

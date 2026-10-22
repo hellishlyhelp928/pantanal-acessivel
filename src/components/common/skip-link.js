@@ -1,0 +1,3 @@
+export function SkipLink() {
+  return '<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>';
+}

@@ -32,11 +32,12 @@ npm run format:write
 
 ## Estrutura
 
-- `src/main.js`: entrada da aplicação e Home temporária
-- `src/styles/`: reset, tokens iniciais, estilos globais e acessibilidade
+- `src/main.js`: entrada da aplicação e Home showcase temporária
+- `src/pages/` e `src/components/`: composição e componentes reutilizáveis do design system
+- `src/styles/`: reset, tokens, tipografia, componentes, movimento e acessibilidade
 - `src/services/`: limites para storage local e áudio
 - `src/data/`: ponto de entrada futuro para dados aprovados
-- `tests/unit/`: testes unitários dos serviços
+- `tests/unit/`: testes unitários dos serviços e componentes base
 - `docs/`: visão, requisitos, arquitetura e decisões pendentes
 
 Consulte [PROJECT](docs/PROJECT.md), [REQUIREMENTS](docs/REQUIREMENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DESIGN](docs/DESIGN.md), [ACCESSIBILITY](docs/ACCESSIBILITY.md), [DATABASE](docs/DATABASE.md) e [ROADMAP](docs/ROADMAP.md). As transcrições e o manifesto das fontes do projeto estão em `docs/original/`; trate esses arquivos como somente leitura.

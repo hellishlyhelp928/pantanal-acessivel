@@ -1,8 +1,12 @@
 @media (prefers-reduced-motion: no-preference) {
   a,
-  .skip-link {
+  button,
+  .experience-panel,
+  .component-sample__surface {
     transition:
       color var(--transition-fast),
+      background-color var(--transition-fast),
+      box-shadow var(--transition-fast),
       transform var(--transition-fast);
   }
 }
