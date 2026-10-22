@@ -1,9 +1,9 @@
-import {
-  EducadoresPage,
-  InfantilIPage,
-  InfantilIIPage,
-} from "./pages/placeholders.js";
+import { EducadoresPage, InfantilIIPage } from "./pages/placeholders.js";
 import { Home } from "./pages/home/home.js";
+import {
+  InfantilIPage,
+  mountInfantilIPage,
+} from "./pages/infantil-i/infantil-i-page.js";
 
 const routes = {
   inicio: {
@@ -31,10 +31,11 @@ const routes = {
   },
   "infantil-i": {
     page: InfantilIPage,
+    mount: mountInfantilIPage,
     nav: "explorar",
-    title: "Infantil I em preparação — Pantanal Acessível",
+    title: "Vamos descobrir? Infantil I — Pantanal Acessível",
     description:
-      "A experiência sensorial para crianças de 2 a 5 anos está sendo preparada.",
+      "Uma experiência visual de exploração do Pantanal para crianças de 2 a 5 anos.",
   },
   "infantil-ii": {
     page: InfantilIIPage,
@@ -68,12 +69,15 @@ export function renderRoute(hash = "") {
 
 export function mountRouter(root) {
   let initialRender = true;
+  let cleanupPage = null;
 
   function render() {
     const route = routeForHash(window.location.hash);
     if (!route) return;
 
+    cleanupPage?.();
     root.innerHTML = route.page({ current: route.nav });
+    cleanupPage = route.mount?.(root) ?? null;
     document.title = route.title;
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute("content", route.description);
@@ -95,5 +99,8 @@ export function mountRouter(root) {
   window.addEventListener("hashchange", render);
   render();
 
-  return () => window.removeEventListener("hashchange", render);
+  return () => {
+    cleanupPage?.();
+    window.removeEventListener("hashchange", render);
+  };
 }

@@ -18,16 +18,6 @@ function PlaceholderPage({ current, eyebrow, title, description }) {
   </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p></div></footer>`;
 }
 
-export function InfantilIPage() {
-  return PlaceholderPage({
-    current: "explorar",
-    eyebrow: "2–5 anos · Infantil I",
-    title: "Descobrir com os sentidos",
-    description:
-      "Esta experiência está sendo preparada com exploração visual, imagens, sons e escolhas simples para crianças que ainda não leem.",
-  });
-}
-
 export function InfantilIIPage() {
   return PlaceholderPage({
     current: "explorar",

@@ -1,0 +1,93 @@
+import { icon } from "../../components/common/icon.js";
+import { Container } from "../../components/layout/container.js";
+import { Header } from "../../components/layout/header.js";
+import { SkipLink } from "../../components/common/skip-link.js";
+
+const explorations = [
+  { id: "water", label: "Água", icon: "water", prompt: "Vamos olhar a água." },
+  {
+    id: "plants",
+    label: "Plantas",
+    icon: "leaf",
+    prompt: "Vamos observar as plantas.",
+  },
+  {
+    id: "animals",
+    label: "Animais",
+    icon: "paw",
+    prompt: "Vamos descobrir os animais.",
+  },
+];
+
+function ExplorationChoices() {
+  return `<div class="infantil-one__choices" role="group" aria-label="Escolha o que explorar">
+    ${explorations
+      .map(
+        ({
+          id,
+          label,
+          icon: iconName,
+        }) => `<button class="infantil-one__choice infantil-one__choice--${id}" type="button" data-exploration="${id}" aria-label="Explorar ${label}" aria-pressed="false">
+          <span class="infantil-one__choice-art" aria-hidden="true">${icon(iconName)}</span>
+          <span class="infantil-one__choice-label">${label}</span>
+        </button>`,
+      )
+      .join("")}
+  </div>`;
+}
+
+function Scene() {
+  return `<div class="infantil-one__scene" data-scene="welcome" aria-hidden="true">
+    <span class="infantil-one__scene-sun"></span>
+    <span class="infantil-one__scene-hill"></span>
+    <span class="infantil-one__scene-water"></span>
+    <span class="infantil-one__scene-reeds">${icon("leaf")}</span>
+    <span class="infantil-one__scene-paw">${icon("paw")}</span>
+  </div>`;
+}
+
+export function InfantilIPage() {
+  return `${SkipLink()}${Header({ current: "explorar" })}<main id="conteudo" class="infantil-one">
+    ${Container(
+      `<header class="infantil-one__heading">
+        <p class="eyebrow">Infantil I <span aria-hidden="true">·</span> 2–5 anos</p>
+        <h1 tabindex="-1">Vamos descobrir?</h1>
+        <p>Escolha uma figura para começar.</p>
+      </header>
+      <div class="infantil-one__experience">
+        ${Scene()}
+        <section class="infantil-one__explorer" aria-labelledby="infantil-one-explore-title">
+          <h2 id="infantil-one-explore-title">O que vamos encontrar?</h2>
+          ${ExplorationChoices()}
+          <p class="infantil-one__response" data-exploration-response aria-live="polite" aria-atomic="true">Toque em uma figura.</p>
+        </section>
+      </div>
+      <p class="infantil-one__note">Uma exploração visual em construção. Os sons e conteúdos educativos serão adicionados quando houver materiais aprovados.</p>`,
+      "infantil-one__container",
+    )}
+  </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p><a href="#/inicio">Voltar para o início</a></div></footer>`;
+}
+
+export function mountInfantilIPage(root) {
+  const buttons = [...root.querySelectorAll("[data-exploration]")];
+  const scene = root.querySelector("[data-scene]");
+  const response = root.querySelector("[data-exploration-response]");
+
+  function onChoose(event) {
+    const selected = event.currentTarget.dataset.exploration;
+    const choice = explorations.find((item) => item.id === selected);
+    if (!choice) return;
+
+    for (const button of buttons) {
+      const isSelected = button === event.currentTarget;
+      button.setAttribute("aria-pressed", String(isSelected));
+    }
+    scene?.setAttribute("data-scene", selected);
+    if (response) response.textContent = choice.prompt;
+  }
+
+  buttons.forEach((button) => button.addEventListener("click", onChoose));
+
+  return () =>
+    buttons.forEach((button) => button.removeEventListener("click", onChoose));
+}

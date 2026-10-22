@@ -64,6 +64,7 @@ describe("hash router", () => {
     const focus = vi.fn();
     const root = {
       innerHTML: "",
+      querySelectorAll: () => [],
       querySelector: () => ({ focus }),
     };
     const windowMock = {
@@ -90,8 +91,8 @@ describe("hash router", () => {
 
     windowMock.location.hash = "#/infantil-i";
     hashchange();
-    expect(root.innerHTML).toContain("Descobrir com os sentidos");
-    expect(documentMock.title).toContain("Infantil I em preparação");
+    expect(root.innerHTML).toContain("Vamos descobrir?");
+    expect(documentMock.title).toContain("Vamos descobrir?");
     expect(description.setAttribute).toHaveBeenCalledWith(
       "content",
       expect.stringContaining("2 a 5 anos"),
@@ -107,7 +108,6 @@ describe("hash router", () => {
   });
 
   it.each([
-    ["#/infantil-i", "Infantil I", "2–5 anos"],
     ["#/infantil-ii", "Infantil II", "6–10 anos"],
     ["#/educadores", "professores e pedagogos", "está sendo preparada"],
   ])("renders the %s placeholder with a home link", (hash, text, status) => {

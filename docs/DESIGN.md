@@ -55,6 +55,12 @@ Em `src/components/`:
 
 A página `src/pages/home/home.js` combina esses elementos numa Home de produto: hero de apresentação, entradas de Infantil I e II, seção editorial sobre o Pantanal, proposta de aprendizagem e chamada ao espaço docente. Os painéis de experiência são links grandes e compostos visualmente, e não instâncias idênticas de um catálogo. A Home não implementa catálogo, jogos ou atividades completas. O showcase técnico da Fase 2 foi removido da página pública; os componentes continuam disponíveis para as próximas etapas.
 
+### Infantil I — primeira interação visual
+
+A página usa uma composição de baixa densidade textual: um convite curto, uma cena abstrata provisória e três botões grandes de exploração (água, plantas e animais), com ícones SVG do conjunto comum. Ao selecionar uma opção, a cena muda e uma frase curta aparece na região de estado. Os rótulos acessíveis identificam as escolhas sem exigir leitura da criança. A seleção é transitória e não representa progresso ou gamificação. Não há ilustrações de espécies, personagem oficial, áudio ou conteúdo animal nesta etapa; adicionar mídia depende de curadoria e direitos aprovados. A página informa que esses materiais estão em preparação.
+
+No mobile, a cena ocupa primeiro a largura disponível e os três alvos permanecem lado a lado com ícones grandes; em telas estreitas, o texto dos rótulos pode quebrar sem reduzir os alvos. Em telas maiores, a cena e as escolhas ficam lado a lado. Foco visível, estados `aria-pressed`, feedback tátil/visual e `prefers-reduced-motion` seguem os padrões globais.
+
 ## Estados e acessibilidade
 
 Controles devem comunicar estados default, hover, `focus-visible`, active e disabled. Hover é aplicado somente em dispositivos que o suportam; toque e teclado mantêm feedback equivalente. Botões usam HTML nativo, ícones decorativos são ocultados da árvore acessível e controles têm nomes acessíveis. O foco é destacado, alvos de toque são confortáveis, texto respeita zoom e a interface não comunica estado apenas por cor. Diálogo usa `<dialog>` nativo. Animações respeitam `prefers-reduced-motion`.

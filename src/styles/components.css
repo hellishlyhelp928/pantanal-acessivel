@@ -936,6 +936,231 @@
   color: var(--color-text-muted);
 }
 
+/* Infantil I: a visual-first, low-text exploration with temporary abstract art. */
+.infantil-one {
+  min-height: 70vh;
+  padding-block: clamp(var(--space-5), 7vw, var(--space-8));
+  background:
+    radial-gradient(
+      ellipse at 90% 10%,
+      var(--palette-sun-100),
+      transparent 32%
+    ),
+    var(--color-background);
+}
+
+.infantil-one__container {
+  max-width: var(--container-wide);
+}
+
+.infantil-one__heading {
+  text-align: center;
+}
+
+.infantil-one__heading .eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--color-secondary);
+}
+
+.infantil-one__heading h1 {
+  font-size: var(--font-size-h2);
+}
+
+.infantil-one__heading > p:last-child {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lead);
+}
+
+.infantil-one__experience {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.85fr);
+  align-items: center;
+  gap: clamp(var(--space-4), 6vw, var(--space-7));
+  width: min(100%, 64rem);
+  margin: var(--space-6) auto 0;
+  padding: clamp(var(--space-3), 5vw, var(--space-5));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.infantil-one__scene {
+  position: relative;
+  overflow: hidden;
+  min-height: 19rem;
+  aspect-ratio: 1.15;
+  border-radius: var(--radius-organic);
+  background: var(--palette-water-100);
+  transition: background-color var(--transition-medium);
+}
+
+.infantil-one__scene-sun {
+  position: absolute;
+  top: 12%;
+  right: 17%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--palette-sun-500);
+}
+
+.infantil-one__scene-hill {
+  position: absolute;
+  right: -12%;
+  bottom: 27%;
+  left: -8%;
+  height: 47%;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  background: var(--palette-marsh-600);
+  transform: rotate(-5deg);
+}
+
+.infantil-one__scene-water {
+  position: absolute;
+  right: -8%;
+  bottom: -10%;
+  left: -8%;
+  height: 43%;
+  border-radius: 48% 52% 0 0 / 25% 25% 0 0;
+  background: var(--palette-water-600);
+  transition:
+    height var(--transition-medium),
+    background-color var(--transition-medium);
+}
+
+.infantil-one__scene-reeds,
+.infantil-one__scene-paw {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  width: 3.75rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px solid var(--color-surface);
+  border-radius: var(--radius-organic);
+  background: var(--palette-leaf-100);
+  color: var(--color-primary-strong);
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-medium),
+    opacity var(--transition-fast);
+}
+
+.infantil-one__scene-reeds {
+  bottom: 22%;
+  left: 13%;
+}
+
+.infantil-one__scene-paw {
+  right: 17%;
+  bottom: 29%;
+  background: var(--palette-sun-100);
+}
+
+.infantil-one__scene-reeds .icon,
+.infantil-one__scene-paw .icon {
+  width: 2rem;
+}
+
+.infantil-one__scene[data-scene="water"] .infantil-one__scene-water {
+  height: 56%;
+}
+
+.infantil-one__scene[data-scene="plants"] .infantil-one__scene-reeds {
+  transform: translateY(-1rem) scale(1.2);
+}
+
+.infantil-one__scene[data-scene="animals"] .infantil-one__scene-paw {
+  transform: translate(-0.5rem, -1rem) scale(1.25) rotate(-8deg);
+}
+
+.infantil-one__choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.infantil-one__explorer > h2 {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-h3);
+  text-align: center;
+}
+
+.infantil-one__choice {
+  display: grid;
+  min-width: 0;
+  min-height: 8.5rem;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 3px solid transparent;
+  border-radius: var(--radius-medium);
+  background: var(--palette-leaf-100);
+  color: var(--color-text);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-body);
+  font-weight: 800;
+  touch-action: manipulation;
+}
+
+.infantil-one__choice--water {
+  background: var(--palette-water-100);
+}
+
+.infantil-one__choice--animals {
+  background: var(--palette-sun-100);
+}
+
+.infantil-one__choice-art {
+  display: grid;
+  width: 4.25rem;
+  min-height: 4.25rem;
+  place-items: center;
+  border-radius: 42% 58% 50% 50%;
+  background: var(--color-surface);
+  color: var(--color-primary-strong);
+}
+
+.infantil-one__choice-art .icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.infantil-one__choice[aria-pressed="true"] {
+  border-color: var(--color-primary-strong);
+  box-shadow: var(--shadow-raised);
+}
+
+.infantil-one__choice:active {
+  transform: scale(0.97);
+}
+
+.infantil-one__response {
+  display: grid;
+  min-height: 4.25rem;
+  align-content: center;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-medium);
+  background: var(--palette-cream-100);
+  color: var(--color-text);
+  font-size: var(--font-size-lead);
+  font-weight: 750;
+  text-align: center;
+}
+
+.infantil-one__note {
+  max-width: 56ch;
+  margin: var(--space-4) auto 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  text-align: center;
+}
+
 @media (any-hover: hover) and (pointer: fine) {
   .navigation a:hover {
     background: var(--color-surface);
@@ -954,6 +1179,11 @@
 
   .experience-panel:hover {
     transform: translateY(-3px);
+  }
+
+  .infantil-one__choice:hover {
+    box-shadow: var(--shadow-card);
+    transform: translateY(-2px);
   }
 }
 
@@ -1013,6 +1243,14 @@
   .experience-grid,
   .component-grid {
     grid-template-columns: 1fr;
+  }
+
+  .infantil-one__experience {
+    grid-template-columns: 1fr;
+  }
+
+  .infantil-one__scene {
+    min-height: 15rem;
   }
 
   .pantanal-section__inner {
@@ -1083,5 +1321,15 @@
   .site-footer__inner {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .infantil-one__choice {
+    min-height: 7.5rem;
+    font-size: var(--font-size-caption);
+  }
+
+  .infantil-one__choice-art {
+    width: 3.75rem;
+    min-height: 3.75rem;
   }
 }
