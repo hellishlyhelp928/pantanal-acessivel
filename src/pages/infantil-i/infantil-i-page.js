@@ -60,6 +60,7 @@ export function InfantilIPage() {
           <h2 id="infantil-one-explore-title">O que vamos encontrar?</h2>
           ${ExplorationChoices()}
           <p class="infantil-one__response" data-exploration-response aria-live="polite" aria-atomic="true">Toque em uma figura.</p>
+          <a class="infantil-one__animals-link" data-infantil-i-animals-link href="#/fauna?origem=infantil-i" hidden>Conhecer os animais ${icon("arrow")}</a>
         </section>
       </div>
       <p class="infantil-one__note">Uma exploração visual em construção. Os sons e conteúdos educativos serão adicionados quando houver materiais aprovados.</p>`,
@@ -72,6 +73,7 @@ export function mountInfantilIPage(root) {
   const buttons = [...root.querySelectorAll("[data-exploration]")];
   const scene = root.querySelector("[data-scene]");
   const response = root.querySelector("[data-exploration-response]");
+  const animalsLink = root.querySelector("[data-infantil-i-animals-link]");
 
   function onChoose(event) {
     const selected = event.currentTarget.dataset.exploration;
@@ -84,6 +86,7 @@ export function mountInfantilIPage(root) {
     }
     scene?.setAttribute("data-scene", selected);
     if (response) response.textContent = choice.prompt;
+    if (animalsLink) animalsLink.hidden = selected !== "animals";
   }
 
   buttons.forEach((button) => button.addEventListener("click", onChoose));

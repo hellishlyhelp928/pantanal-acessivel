@@ -3,41 +3,17 @@ import {
   mountDiscoveryTrail,
 } from "../../components/common/discovery-trail.js";
 import { icon } from "../../components/common/icon.js";
+import { pantanalTopics } from "../../data/pantanal-topics.js";
 import { SkipLink } from "../../components/common/skip-link.js";
 import { WetlandIllustration } from "../../components/common/wetland-illustration.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 
-const themes = [
-  {
-    id: "water",
-    title: "Água",
-    hint: "Siga o caminho das águas",
-    icon: "water",
-    prompt: "Que perguntas você tem sobre a água no Pantanal?",
-  },
-  {
-    id: "vegetation",
-    title: "Vegetação",
-    hint: "Repare nas formas e cores",
-    icon: "leaf",
-    prompt: "Que formas e cores você gostaria de observar nas plantas?",
-  },
-  {
-    id: "fauna",
-    title: "Fauna",
-    hint: "Pense nos animais do bioma",
-    icon: "paw",
-    prompt: "Quais animais você gostaria de conhecer melhor?",
-  },
-  {
-    id: "preservation",
-    title: "Preservação",
-    hint: "Imagine formas de cuidar",
-    icon: "spark",
-    prompt: "Que atitudes podem ajudar a cuidar da natureza?",
-  },
-];
+const themes = pantanalTopics.map((topic) => ({
+  ...topic,
+  href: topic.id === "fauna" ? "#/fauna?origem=infantil-ii" : "",
+  actionLabel: "Conhecer os animais",
+}));
 
 export function InfantilIIPage() {
   return `${SkipLink()}${Header({ current: "explorar" })}<main id="conteudo" class="infantil-two">

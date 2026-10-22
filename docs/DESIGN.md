@@ -67,6 +67,12 @@ Infantil II tem composição própria: um hero ilustrado, seguido de uma trilha 
 
 No mobile, as paradas formam um caminho vertical com alvos confortáveis; em tablet e telas maiores, organizam-se em duas colunas com linha sinuosa decorativa entre os pontos. A cena da jornada reutiliza a ilustração abstrata provisória existente. Estados usam `aria-pressed`, texto “Visto”, lista semântica, região de anúncio e foco padrão; a seleção da sessão fica na memória do componente e é descartada ao sair da rota. Não há áudio nem salvamento de progresso.
 
+### Fauna e registros educativos — fundação da Fase 6
+
+O catálogo usa uma composição de caderno de campo, com cards ilustrados, registros de origem, tópicos sobre água, vegetação, fauna e preservação, e uma ficha individual sem parede de texto. Os itens atuais (“Jacaré” e “Pato selvagem”) são observações relatadas em material acadêmico, não identificações científicas. A interface afirma esse limite junto ao conteúdo e os campos não documentados permanecem `TBD` nos dados. A trilha Infantil II pode abrir o catálogo pela parada Fauna; Infantil I revela o acesso apenas após a escolha visual Animais.
+
+Os SVGs dos animais são formas abstratas criadas no repositório para dar corpo visual à estrutura. São placeholders, não imagens naturalistas nem mascotes definitivos. Fotos e referências visuais originais não foram reutilizadas enquanto licenças não forem confirmadas. A proveniência do conteúdo e dos ativos está em `docs/CONTENT_SOURCES.md`. O estilo específico do catálogo e sua validação com crianças são provisórios.
+
 ## Estados e acessibilidade
 
 Controles devem comunicar estados default, hover, `focus-visible`, active e disabled. Hover é aplicado somente em dispositivos que o suportam; toque e teclado mantêm feedback equivalente. Botões usam HTML nativo, ícones decorativos são ocultados da árvore acessível e controles têm nomes acessíveis. O foco é destacado, alvos de toque são confortáveis, texto respeita zoom e a interface não comunica estado apenas por cor. Diálogo usa `<dialog>` nativo. Animações respeitam `prefers-reduced-motion`.

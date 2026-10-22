@@ -8,6 +8,11 @@ import {
   InfantilIIPage,
   mountInfantilIIPage,
 } from "./pages/infantil-ii/infantil-ii-page.js";
+import {
+  AnimalDetailPage,
+  FaunaCatalogPage,
+} from "./pages/fauna/fauna-pages.js";
+import { getAnimalById } from "./data/animals.js";
 
 const routes = {
   inicio: {
@@ -49,6 +54,13 @@ const routes = {
     description:
       "Explore temas do Pantanal numa jornada educativa para crianças de 6 a 10 anos.",
   },
+  fauna: {
+    page: FaunaCatalogPage,
+    nav: "explorar",
+    title: "Animais do Pantanal — Caderno de campo",
+    description:
+      "Conheça registros de animais e observações do Pantanal citados nas fontes do projeto.",
+  },
   educadores: {
     page: EducadoresPage,
     nav: "educadores",
@@ -61,15 +73,49 @@ const routes = {
 export function routeForHash(hash = "") {
   if (hash && !hash.startsWith("#/")) return null;
 
-  const routeName = hash.slice(2).split(/[?#]/, 1)[0] || "inicio";
+  const [routePath, query = ""] = hash.slice(2).split("?", 2);
+  const params = new URLSearchParams(query);
+  const requestedOrigin = params.get("origem");
+  const from = ["infantil-i", "infantil-ii"].includes(requestedOrigin)
+    ? requestedOrigin
+    : "";
+
+  if (routePath === "fauna") {
+    return { ...routes.fauna, key: "fauna", from };
+  }
+
+  const animalMatch = routePath.match(/^fauna\/([a-z0-9-]+)$/);
+  if (animalMatch) {
+    const animal = getAnimalById(animalMatch[1]);
+    if (animal) {
+      return {
+        ...routes.fauna,
+        page: AnimalDetailPage,
+        key: `fauna/${animal.id}`,
+        from,
+        animal,
+        title: `${animal.commonName} — Animais do Pantanal`,
+        description: animal.shortDescription,
+      };
+    }
+  }
+
+  const routeName = routePath.split(/[?#]/, 1)[0] || "inicio";
   return routes[routeName]
-    ? { ...routes[routeName], key: routeName }
+    ? { ...routes[routeName], key: routeName, from }
     : { ...routes.inicio, key: "inicio" };
 }
 
 export function renderRoute(hash = "") {
   const route = routeForHash(hash) ?? routeForHash("");
-  return { route, markup: route.page({ current: route.nav }) };
+  return {
+    route,
+    markup: route.page({
+      current: route.nav,
+      from: route.from,
+      animal: route.animal,
+    }),
+  };
 }
 
 export function mountRouter(root) {
@@ -81,7 +127,11 @@ export function mountRouter(root) {
     if (!route) return;
 
     cleanupPage?.();
-    root.innerHTML = route.page({ current: route.nav });
+    root.innerHTML = route.page({
+      current: route.nav,
+      from: route.from,
+      animal: route.animal,
+    });
     cleanupPage = route.mount?.(root) ?? null;
     document.title = route.title;
     const description = document.querySelector('meta[name="description"]');

@@ -20,6 +20,7 @@ describe("Infantil II discovery journey", () => {
     expect(markup).toContain('aria-pressed="false"');
     expect(markup).toContain('aria-controls="infantil-two-trail-detail"');
     expect(markup).toContain('data-trail-session role="status"');
+    expect(markup).toContain('href="#/fauna?origem=infantil-ii"');
     expect(markup).toContain("Pular para o conteúdo");
     expect(markup).not.toMatch(/autoplay|<audio|<video|ranking|pontuação/i);
   });
@@ -45,17 +46,21 @@ describe("Infantil II discovery journey", () => {
       "[data-trail-prompt]": { textContent: "" },
       "[data-trail-session]": { textContent: "" },
     };
+    const faunaLink = { hidden: true };
     const root = {
       querySelectorAll: () => buttons,
-      querySelector: (selector) => nodes[selector],
+      querySelector: (selector) =>
+        selector === '[data-trail-link="fauna"]' ? faunaLink : nodes[selector],
     };
     const cleanup = mountInfantilIIPage(root);
 
     buttons[2].listener({ currentTarget: buttons[2] });
+    expect(faunaLink.hidden).toBe(false);
     buttons[3].listener({ currentTarget: buttons[3] });
+    expect(faunaLink.hidden).toBe(true);
     buttons[2].listener({ currentTarget: buttons[2] });
 
-    expect(nodes["[data-trail-title]"].textContent).toBe("Fauna");
+    expect(nodes["[data-trail-title]"].textContent).toBe("Fauna e água");
     expect(nodes["[data-trail-prompt]"].textContent).toContain("Quais animais");
     expect(nodes["[data-trail-session]"].textContent).toBe(
       "Você abriu 2 paradas nesta visita.",

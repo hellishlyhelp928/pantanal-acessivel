@@ -1153,6 +1153,29 @@
   text-align: center;
 }
 
+.infantil-one__animals-link {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-strong);
+  color: var(--palette-white);
+  font-size: var(--font-size-body);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.infantil-one__animals-link[hidden] {
+  display: none;
+}
+
+.infantil-one__animals-link .icon {
+  width: 1.25rem;
+}
+
 .infantil-one__note {
   max-width: 56ch;
   margin: var(--space-4) auto 0;

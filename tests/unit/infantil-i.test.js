@@ -13,6 +13,7 @@ describe("Infantil I visual exploration", () => {
     expect(markup).toContain('aria-label="Explorar Água"');
     expect(markup).toContain('aria-label="Explorar Plantas"');
     expect(markup).toContain('aria-label="Explorar Animais"');
+    expect(markup).toContain('href="#/fauna?origem=infantil-i"');
     expect(markup).toContain('aria-live="polite"');
     expect(markup).toContain('class="skip-link"');
     expect(markup).not.toMatch(/autoplay|<audio|<video/i);
@@ -32,10 +33,15 @@ describe("Infantil I visual exploration", () => {
     });
     const scene = { setAttribute: vi.fn() };
     const response = { textContent: "" };
+    const animalsLink = { hidden: true };
     const root = {
       querySelectorAll: () => buttons,
       querySelector: (selector) =>
-        selector === "[data-scene]" ? scene : response,
+        selector === "[data-scene]"
+          ? scene
+          : selector === "[data-exploration-response]"
+            ? response
+            : animalsLink,
     };
     const cleanup = mountInfantilIPage(root);
 
@@ -50,6 +56,10 @@ describe("Infantil I visual exploration", () => {
     ]);
     expect(scene.setAttribute).toHaveBeenCalledWith("data-scene", "plants");
     expect(response.textContent).toBe("Vamos observar as plantas.");
+    expect(animalsLink.hidden).toBe(true);
+
+    buttons[2].listener({ currentTarget: buttons[2] });
+    expect(animalsLink.hidden).toBe(false);
 
     cleanup();
     expect(

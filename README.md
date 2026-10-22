@@ -1,6 +1,6 @@
 # Pantanal Acessível
 
-Plataforma educativa infantil para aproximar a sala de aula do universo das crianças e convidá-las a descobrir e cuidar do Pantanal. A Home apresenta as experiências; Infantil I oferece escolhas visuais simples e Infantil II uma trilha conceitual de descoberta. O espaço docente segue em preparação. A visão e as decisões pendentes estão em `docs/PROJECT.md` e `docs/REQUIREMENTS.md`.
+Plataforma educativa infantil para aproximar a sala de aula do universo das crianças e convidá-las a descobrir e cuidar do Pantanal. A Home apresenta as experiências; Infantil I oferece escolhas visuais simples e Infantil II uma trilha conceitual de descoberta. O catálogo inicial de fauna apresenta registros de observação documentados, com proveniência e limites explícitos; ainda não contém fichas biológicas revisadas. O espaço docente segue em preparação. A visão e as decisões pendentes estão em `docs/PROJECT.md` e `docs/REQUIREMENTS.md`.
 
 ## Tecnologias e requisitos
 
@@ -33,11 +33,13 @@ npm run format:write
 ## Estrutura
 
 - `src/main.js` e `src/router.js`: entrada e navegação SPA por hash
-- `src/pages/` e `src/components/`: Home, experiências iniciais Infantil I e II, Educadores em preparação e componentes reutilizáveis
+- `src/pages/` e `src/components/`: Home, Infantil I e II, catálogo/fichas contextuais de fauna, Educadores em preparação e componentes reutilizáveis
 - `src/styles/`: reset, tokens, tipografia, componentes, movimento e acessibilidade
 - `src/services/`: limites para storage local e áudio
-- `src/data/`: ponto de entrada futuro para dados aprovados
+- `src/data/`: registros de fauna e tópicos com IDs de fonte e campos não verificados marcados como `TBD`
 - `tests/unit/`: testes unitários dos serviços, componentes e rotas
 - `docs/`: visão, requisitos, arquitetura e decisões pendentes
+
+`docs/CONTENT_SOURCES.md` registra a proveniência do conteúdo e o estado dos direitos dos assets. `docs/original/` contém as fontes fornecidas e deve permanecer somente leitura.
 
 Consulte [PROJECT](docs/PROJECT.md), [REQUIREMENTS](docs/REQUIREMENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DESIGN](docs/DESIGN.md), [ACCESSIBILITY](docs/ACCESSIBILITY.md), [DATABASE](docs/DATABASE.md) e [ROADMAP](docs/ROADMAP.md). As transcrições e o manifesto das fontes do projeto estão em `docs/original/`; trate esses arquivos como somente leitura.

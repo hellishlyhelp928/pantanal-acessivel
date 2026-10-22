@@ -4,7 +4,7 @@ export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
   const stops = themes
     .map(
       (
-        { id: themeId, title, hint, icon: iconName },
+        { id: themeId, title, hint, icon: iconName, href, actionLabel },
         index,
       ) => `<li class="discovery-trail__stop">
         <button class="discovery-trail__button" type="button" data-trail-theme="${themeId}" aria-pressed="false" aria-controls="${id}-detail">
@@ -13,6 +13,7 @@ export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
           <span class="discovery-trail__copy"><strong>${title}</strong><span>${hint}</span></span>
           <span class="discovery-trail__visited" data-visited-marker hidden>Visto</span>
         </button>
+        ${href ? `<a class="discovery-trail__action" data-trail-link="${themeId}" href="${href}" hidden>${actionLabel ?? "Explorar este tema"}</a>` : ""}
       </li>`,
     )
     .join("");
@@ -57,6 +58,10 @@ export function mountDiscoveryTrail(root, themes) {
       button.setAttribute("aria-pressed", String(selected));
       const marker = button.querySelector("[data-visited-marker]");
       if (marker) marker.hidden = !visited.has(button.dataset.trailTheme);
+      const action = root.querySelector(
+        `[data-trail-link="${button.dataset.trailTheme}"]`,
+      );
+      if (action) action.hidden = !selected;
     }
 
     if (detailTitle) detailTitle.textContent = theme.title;

@@ -18,4 +18,6 @@ Na trilha Infantil II, os quatro temas são uma lista ordenada com botões nativ
 
 Na página Infantil I, os controles têm altura mínima de 7,5rem no mobile e ícones de 3,75rem ou maiores; o layout empilha a cena e as escolhas abaixo do breakpoint mobile. O estado não é comunicado apenas por cor: a escolha também altera forma/posição, borda e estado acessível. Testes automatizados cobrem nomes, anúncio e seleção; avaliação com crianças e leitores de tela continua necessária.
 
+O catálogo e as fichas usam títulos e landmarks, breadcrumbs nomeados, listas semânticas e links nativos para abrir animais e retornar à experiência de origem. Cada ilustração SVG informativa tem alternativa textual que informa seu caráter abstrato e provisório; ícones de tópicos são decorativos e ocultos da árvore acessível. A ficha expõe a limitação da fonte em texto e numa nota expansível, sem depender apenas de cor ou de uma imagem. As páginas preservam skip link, foco visível, alvos confortáveis, zoom e estilos compartilhados de movimento reduzido. Não há áudio nem autoplay. A cobertura automatizada verifica os dados mínimos, a estrutura e as rotas; revisão com leitores de tela e público infantil permanece pendente.
+
 Os valores de cor desta fundação são provisórios. A validação com usuários e tecnologias assistivas será necessária quando as áreas de produto forem implementadas.
