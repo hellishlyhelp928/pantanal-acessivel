@@ -1,0 +1,24 @@
+:root {
+  /* Neutral starter values; establish final brand tokens with the design phase. */
+  color-scheme: light;
+  --color-page: #f4f2e9;
+  --color-surface: #ffffff;
+  --color-text: #20302c;
+  --color-muted: #45544e;
+  --color-accent: #174f3d;
+  --color-focus: #974d00;
+  --font-family-base: system-ui, sans-serif;
+  --font-size-base: 1rem;
+  --content-width: 70rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --radius-small: 0.5rem;
+  --radius-large: 1rem;
+  --shadow-soft: 0 0.5rem 1.5rem rgb(32 48 44 / 8%);
+  --z-skip-link: 10;
+  --transition-fast: 150ms ease;
+  --breakpoint-small: 40rem;
+}

@@ -1,0 +1,19 @@
+:focus-visible {
+  outline: 0.2rem solid var(--color-focus);
+  outline-offset: 0.2rem;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: var(--z-skip-link);
+  inset-block-start: var(--space-1);
+  inset-inline-start: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  transform: translateY(-150%);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
