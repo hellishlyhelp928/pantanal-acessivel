@@ -1,6 +1,6 @@
 # Pantanal Acessível
 
-Plataforma educativa infantil para aproximar a sala de aula do universo das crianças e convidá-las a descobrir e cuidar do Pantanal. A Home apresenta as experiências; Infantil I oferece uma primeira exploração visual por escolhas simples. Infantil II e o espaço docente seguem como páginas em preparação. A visão e as decisões pendentes estão em `docs/PROJECT.md` e `docs/REQUIREMENTS.md`.
+Plataforma educativa infantil para aproximar a sala de aula do universo das crianças e convidá-las a descobrir e cuidar do Pantanal. A Home apresenta as experiências; Infantil I oferece escolhas visuais simples e Infantil II uma trilha conceitual de descoberta. O espaço docente segue em preparação. A visão e as decisões pendentes estão em `docs/PROJECT.md` e `docs/REQUIREMENTS.md`.
 
 ## Tecnologias e requisitos
 
@@ -33,7 +33,7 @@ npm run format:write
 ## Estrutura
 
 - `src/main.js` e `src/router.js`: entrada e navegação SPA por hash
-- `src/pages/` e `src/components/`: Home, exploração visual Infantil I, placeholders e componentes reutilizáveis
+- `src/pages/` e `src/components/`: Home, experiências iniciais Infantil I e II, Educadores em preparação e componentes reutilizáveis
 - `src/styles/`: reset, tokens, tipografia, componentes, movimento e acessibilidade
 - `src/services/`: limites para storage local e áudio
 - `src/data/`: ponto de entrada futuro para dados aprovados

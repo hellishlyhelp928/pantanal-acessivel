@@ -18,16 +18,6 @@ function PlaceholderPage({ current, eyebrow, title, description }) {
   </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p></div></footer>`;
 }
 
-export function InfantilIIPage() {
-  return PlaceholderPage({
-    current: "explorar",
-    eyebrow: "6–10 anos · Infantil II",
-    title: "Explorar e aprender",
-    description:
-      "Esta experiência está sendo preparada para crianças que já leem, com conteúdo e atividades educativas em etapas futuras.",
-  });
-}
-
 export function EducadoresPage() {
   return PlaceholderPage({
     current: "educadores",

@@ -57,6 +57,14 @@ describe("hash router", () => {
     expect(routeForHash("#conteudo")).toBeNull();
   });
 
+  it("uses the Infantil II page and lifecycle mount", () => {
+    const route = routeForHash("#/infantil-ii");
+    const { markup } = renderRoute("#/infantil-ii");
+
+    expect(route.mount).toBeTypeOf("function");
+    expect(markup).toContain("Uma jornada de descobertas");
+  });
+
   it("renders the initial route and updates content and title on hash changes", () => {
     let hashchange;
     const description = { setAttribute: vi.fn() };
@@ -107,10 +115,10 @@ describe("hash router", () => {
     expect(windowMock.removeEventListener).toHaveBeenCalledOnce();
   });
 
-  it.each([
-    ["#/infantil-ii", "Infantil II", "6–10 anos"],
-    ["#/educadores", "professores e pedagogos", "está sendo preparada"],
-  ])("renders the %s placeholder with a home link", (hash, text, status) => {
+  it("renders the Educadores placeholder with a home link", () => {
+    const hash = "#/educadores";
+    const text = "professores e pedagogos";
+    const status = "está sendo preparada";
     const { markup } = renderRoute(hash);
 
     expect(markup).toContain(text);

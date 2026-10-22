@@ -5,6 +5,7 @@ import "./styles/global.css";
 import "./styles/accessibility.css";
 import "./styles/animations.css";
 import "./styles/components.css";
+import "./styles/infantil-two.css";
 
 import { mountRouter } from "./router.js";
 

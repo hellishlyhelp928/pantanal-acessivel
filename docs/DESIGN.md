@@ -4,7 +4,7 @@
 
 A primeira direção visual combina vegetação, água e terra do Pantanal com uma interface calorosa de exploração. O tom é educativo, divertido e acolhedor, com áreas de cor generosas, ilustração orgânica e controles fáceis de reconhecer. A proposta da fonte original pede comunicação visual direta e fontes grandes; as referências fotográficas documentadas são contexto, não ativos aprovados. Não há personagem, espécie mascote, nome ou lore definidos. A ilustração provisória da Home é uma paisagem abstrata e os componentes deixam espaço para mascotes futuros.
 
-Este sistema é uma base visual aprovada na Fase 2, ainda sujeita a avaliação com crianças, docentes e responsáveis. A Home agora apresenta o produto e oferece entradas às experiências planejadas. Infantil I (2–5 anos) tem um caminho visual com imagens, sons e escolhas simples, sem pressupor leitura; Infantil II (6–10 anos) tem uma entrada para uma experiência exploratória a ser construída em fase futura. Uma futura área docente deve ser funcional e informativa, mantendo a paleta e a linguagem de formas.
+Este sistema é uma base visual aprovada na Fase 2, ainda sujeita a avaliação com crianças, docentes e responsáveis. A Home agora apresenta o produto e oferece entradas às experiências. Infantil I (2–5 anos) tem um caminho visual com escolhas simples, sem pressupor leitura; Infantil II (6–10 anos) apresenta uma trilha de exploração com perguntas curtas e maior autonomia. Uma futura área docente deve ser funcional e informativa, mantendo a paleta e a linguagem de formas.
 
 ## Paleta provisória
 
@@ -60,6 +60,12 @@ A página `src/pages/home/home.js` combina esses elementos numa Home de produto:
 A página usa uma composição de baixa densidade textual: um convite curto, uma cena abstrata provisória e três botões grandes de exploração (água, plantas e animais), com ícones SVG do conjunto comum. Ao selecionar uma opção, a cena muda e uma frase curta aparece na região de estado. Os rótulos acessíveis identificam as escolhas sem exigir leitura da criança. A seleção é transitória e não representa progresso ou gamificação. Não há ilustrações de espécies, personagem oficial, áudio ou conteúdo animal nesta etapa; adicionar mídia depende de curadoria e direitos aprovados. A página informa que esses materiais estão em preparação.
 
 No mobile, a cena ocupa primeiro a largura disponível e os três alvos permanecem lado a lado com ícones grandes; em telas estreitas, o texto dos rótulos pode quebrar sem reduzir os alvos. Em telas maiores, a cena e as escolhas ficam lado a lado. Foco visível, estados `aria-pressed`, feedback tátil/visual e `prefers-reduced-motion` seguem os padrões globais.
+
+### Infantil II — trilha de descoberta
+
+Infantil II tem composição própria: um hero ilustrado, seguido de uma trilha conceitual de quatro paradas — Água, Vegetação, Fauna e Preservação — em uma lista ordenada. A trilha é uma jornada educativa abstrata, não um mapa geográfico nem uma sequência final de níveis. Selecionar uma parada revela uma pergunta breve de observação e marca o item como “Visto” durante a visita. As perguntas convidam a pensar; não substituem conteúdo educativo curado, que virá depois. Histórias, desafios completos, quizzes, mascotes e pontuação não são implementados.
+
+No mobile, as paradas formam um caminho vertical com alvos confortáveis; em tablet e telas maiores, organizam-se em duas colunas com linha sinuosa decorativa entre os pontos. A cena da jornada reutiliza a ilustração abstrata provisória existente. Estados usam `aria-pressed`, texto “Visto”, lista semântica, região de anúncio e foco padrão; a seleção da sessão fica na memória do componente e é descartada ao sair da rota. Não há áudio nem salvamento de progresso.
 
 ## Estados e acessibilidade
 

@@ -1,9 +1,13 @@
-import { EducadoresPage, InfantilIIPage } from "./pages/placeholders.js";
+import { EducadoresPage } from "./pages/placeholders.js";
 import { Home } from "./pages/home/home.js";
 import {
   InfantilIPage,
   mountInfantilIPage,
 } from "./pages/infantil-i/infantil-i-page.js";
+import {
+  InfantilIIPage,
+  mountInfantilIIPage,
+} from "./pages/infantil-ii/infantil-ii-page.js";
 
 const routes = {
   inicio: {
@@ -39,10 +43,11 @@ const routes = {
   },
   "infantil-ii": {
     page: InfantilIIPage,
+    mount: mountInfantilIIPage,
     nav: "explorar",
-    title: "Infantil II em preparação — Pantanal Acessível",
+    title: "Uma jornada de descobertas — Infantil II",
     description:
-      "A experiência para crianças de 6 a 10 anos está sendo preparada.",
+      "Explore temas do Pantanal numa jornada educativa para crianças de 6 a 10 anos.",
   },
   educadores: {
     page: EducadoresPage,
