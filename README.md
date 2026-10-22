@@ -1,6 +1,6 @@
 # Pantanal Acessível
 
-Fundação técnica inicial de uma aplicação educativa web sobre o Pantanal. O projeto está em construção; os documentos originais citados no prompt da Fase 1 ainda não estão presentes nesta checkout, então detalhes do produto permanecem TBD.
+Fundação técnica inicial de uma plataforma digital educativa proposta para conscientizar crianças sobre a preservação do Pantanal e aproximar a sala de aula do universo infantil. O projeto está em construção; a proposta completa para Infantil I, Infantil II e docentes está registrada em `docs/PROJECT.md`, com decisões ainda abertas separadas em `docs/REQUIREMENTS.md`.
 
 ## Tecnologias e requisitos
 
@@ -25,9 +25,10 @@ npm test
 npm run build
 npm run preview
 npm run format
+npm run format:write
 ```
 
-`npm run format` aplica a formatação; `npm run format:check` verifica sem alterar arquivos.
+`npm run format` verifica a formatação sem alterar arquivos; `npm run format:write` aplica correções. `docs/original/` é excluída da formatação para preservar as fontes.
 
 ## Estrutura
 
@@ -38,4 +39,4 @@ npm run format
 - `tests/unit/`: testes unitários dos serviços
 - `docs/`: visão, requisitos, arquitetura e decisões pendentes
 
-Consulte [PROJECT](docs/PROJECT.md), [REQUIREMENTS](docs/REQUIREMENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [ACCESSIBILITY](docs/ACCESSIBILITY.md) e [ROADMAP](docs/ROADMAP.md). `docs/original/` não estava disponível nesta checkout.
+Consulte [PROJECT](docs/PROJECT.md), [REQUIREMENTS](docs/REQUIREMENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DESIGN](docs/DESIGN.md), [ACCESSIBILITY](docs/ACCESSIBILITY.md), [DATABASE](docs/DATABASE.md) e [ROADMAP](docs/ROADMAP.md). As transcrições e o manifesto das fontes do projeto estão em `docs/original/`; trate esses arquivos como somente leitura.

@@ -4,6 +4,9 @@
 }
 
 .skip-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
   position: absolute;
   z-index: var(--z-skip-link);
   inset-block-start: var(--space-1);

@@ -19,7 +19,7 @@ app.innerHTML = `
     <section class="hero" id="inicio" aria-labelledby="titulo">
       <p class="eyebrow">Aprender, explorar, preservar</p>
       <h1 id="titulo">Pantanal Acessível</h1>
-      <p class="intro">Uma experiência educativa sobre o Pantanal está sendo preparada.</p>
+      <p class="intro">Uma plataforma educativa para aproximar a sala de aula do universo infantil e promover a preservação do Pantanal.</p>
       <p class="status" role="status">Projeto em construção</p>
     </section>
     <section class="about" id="projeto" aria-labelledby="sobre-titulo">

@@ -1,9 +1,14 @@
 # Dados e banco de dados
 
-O prompt menciona um modelo acadêmico nos documentos originais, mas esses documentos não estavam disponíveis. Portanto, nenhum modelo pode ser reproduzido com segurança nesta fase.
+## Modelo acadêmico preliminar
+
+O documento de modelagem para BRModelo propõe dados de imagens de mascotes/tirinhas, sons, PDFs pedagógicos, perguntas e respostas, resultados de jogos, conquistas e métricas de acesso. Também sugere guardar nome/apelido de alunos para rankings de sala (dependente da dinâmica do professor) e cadastro docente opcional com nome, e-mail e instituição para baixar materiais.
+
+O dicionário preliminar lista entidades `Aluno`, `Infantil_I`, `Infantil_II` e `Professor`, com chaves primárias e atributos ainda descritos em texto. O mesmo material menciona grupos “Biblioteca de Mídia”, “Banco do Jogo” e “Cadastro e Métricas”, além do termo “Flocore”, cujo significado e relação com os demais grupos não são explicados. Isso é um exercício acadêmico de modelagem inicial, não um esquema aprovado nem uma especificação de produção.
 
 ## Estado atual
 
-- Conteúdo local futuro (animais, quizzes, conquistas e material educativo): TBD e deve vir de fontes aprovadas.
-- Preferências e progresso local podem usar `src/services/storage/`; os componentes não acessam `localStorage` diretamente.
-- Backend, sincronização, esquema de dados e banco de produção ainda serão definidos. Não há dependência de banco nesta fundação.
+- A Fase 1 não implementa banco, backend, autenticação, ranking ou cadastro.
+- Preferências locais podem usar `src/services/storage/`; componentes não acessam `localStorage` diretamente.
+- Animais, quizzes, conquistas e materiais educativos só devem entrar em `src/data/` depois de aprovados e referenciados.
+- Banco, entidades, relações, campos, sincronização, retenção e proteção de dados permanecem TBD. Qualquer tratamento futuro de dados de crianças requer decisões explícitas de produto e privacidade.

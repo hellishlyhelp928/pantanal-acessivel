@@ -1,6 +1,6 @@
 # Roteiro
 
-Fases previstas no prompt, sujeitas a revisão após leitura das fontes originais:
+O prompt de execução da Fase 1 define esta sequência de desenvolvimento:
 
 0. Documentação
 1. Fundação técnica (fase atual)
@@ -15,4 +15,6 @@ Fases previstas no prompt, sujeitas a revisão após leitura das fontes originai
 10. Backend
 11. Acessibilidade, testes, performance e deploy
 
-Escopo e critérios de saída de cada fase são TBD. A lista não antecipa o desenho nem o conteúdo das funcionalidades.
+O material de proposta também descreve uma visão de produto em três etapas: começar pelo público infantil e mascotes; ampliar recursos de acessibilidade; e integrar com escolas/divulgação. Essa visão não substitui nem define os critérios técnicos das fases acima.
+
+Escopo, ordem interna e critérios de saída além da Fase 1 ainda são TBD. Não antecipar design visual final nem funcionalidades completas nesta etapa.
