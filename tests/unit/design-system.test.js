@@ -26,17 +26,20 @@ describe("design system primitives", () => {
     expect(progress).toContain("AMOSTRA");
   });
 
-  it("provides an age-specific activity panel without choosing an official mascot", () => {
+  it("provides an age-specific linked panel without choosing an official mascot", () => {
     const panel = ExperiencePanel({
       id: "test",
       age: "2–5 anos",
       title: "Explorar",
       description: "Prévia",
       variant: "senses",
+      href: "#/infantil-i",
+      actionLabel: "Entrar",
       cues: [{ name: "leaf", label: "Olhar" }],
     });
     expect(panel).toContain('aria-labelledby="test-title"');
-    expect(panel).toContain("Mascotes em criação");
+    expect(panel).toContain('href="#/infantil-i"');
+    expect(panel).toContain("Em preparação");
     expect(panel).not.toMatch(/onça|jacaré|tucano|arara/i);
   });
 });

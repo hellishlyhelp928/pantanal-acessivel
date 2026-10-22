@@ -1,30 +1,29 @@
 # Arquitetura
 
-## Fundação da Fase 1
+## Aplicação e navegação
 
-Aplicação estática de página única: `index.html` carrega `src/main.js` como módulo ES. Vite atende o desenvolvimento e produz arquivos estáticos para distribuição. `src/pages/home/home.js` compõe a Home showcase temporária com componentes reutilizáveis em `src/components/`; ainda não há roteamento nem áreas infantis/docente implementadas. `src/styles/tokens.css` centraliza valores semânticos e de escala, enquanto `components.css` contém apresentação dos componentes.
+A aplicação é estática: `index.html` carrega `src/main.js` como módulo ES e Vite atende o desenvolvimento e gera os arquivos distribuíveis. `src/router.js` implementa roteamento SPA mínimo por hash (`#/inicio`, `#/explorar`, `#/sobre`, `#/infantil-i`, `#/infantil-ii` e `#/educadores`). A navegação nativa por hash oferece histórico do navegador e links compartilháveis sem servidor de rotas ou regra de rewrite na Vercel. `/` e rotas hash desconhecidas abrem a Home; fragmentos HTML como `#conteudo` continuam sob comportamento nativo do navegador.
 
-## Áreas de produto planejadas
+O roteador atualiza página, título e descrição, restaura foco no título em mudanças de página e rola para a seção quando a rota representa um destino dentro da Home. As páginas Infantil I, Infantil II e Educadores são placeholders sem fluxos ou conteúdo completo. O cabeçalho compartilhado recebe o destino ativo; o skip link permanece disponível em todas as páginas.
 
-As propostas originais descrevem uma Home/apresentação, áreas Infantil I e Infantil II, e uma área de apoio ao docente. A estrutura poderá separar essas páginas conforme seus fluxos forem detalhados. A Home pública/institucional e a navegação das áreas de crianças aparecem como necessidades distintas na proposta, mas a relação entre elas ainda precisa ser especificada.
+## Páginas e módulos
 
-## Limites de módulo
-
-- `src/pages/`: páginas e fluxos quando houver funcionalidade definida.
-- `src/components/`: elementos compartilhados de layout, navegação e interface.
-- `src/pages/home/`: composição da Home showcase, sem lógica de produto completa.
-- `src/styles/`: reset, tokens, tipografia, componentes, movimento e acessibilidade.
-- `src/data/`: conteúdo local aprovado, fora da apresentação.
+- `src/pages/home/home.js`: Home pública com proposta, experiências, conteúdo editorial breve, filosofia de aprendizagem e chamada à área docente.
+- `src/pages/placeholders.js`: páginas mínimas para Infantil I, Infantil II e Educadores.
+- `src/router.js`: resolução de hashes, metadados e ciclo de renderização das páginas.
+- `src/components/`: componentes reutilizáveis de layout, navegação e interface; a Home os compõe sem exibir demonstrações técnicas.
+- `src/styles/tokens.css`: valores semânticos e escalas de tema; os demais arquivos apresentam layout, tipografia, movimento e acessibilidade.
+- `src/data/`: conteúdo local aprovado, separado da apresentação.
 - `src/services/storage/`: única camada de acesso ao armazenamento local.
-- `src/services/audio/`: controle central de reprodução, volume, mute, interrupção e preferência local.
-- `src/games/`, `src/utils/`, `src/styles/`: áreas reservadas para funcionalidades justificadas.
+- `src/services/audio/`: controle central de reprodução, volume, mute, interrupção e preferência local. Não há mídia nesta etapa e a Home não aciona reprodução.
+- `src/games/` e `src/utils/`: áreas reservadas a funcionalidades justificadas.
 
-Não há dados de conteúdo fictícios para preencher essas áreas nem abstrações de navegação prematuras.
+## Conteúdo e limites
+
+As páginas usam apenas a proposta e os contextos documentados. O texto editorial não é enciclopédia nem substitui curadoria de fontes; mídias originais seguem sem direitos confirmados e não são carregadas. Não há mascote ou ilustração final. Infantil I, Infantil II e a área docente completas continuam para fases posteriores.
+
+Não há backend, autenticação, banco de produção ou sincronização remota. `localStorage` é encapsulado para que a persistência local possa ser substituída mais tarde.
 
 ## Ferramentas e validação
 
-Node.js/npm, Vite, ESLint, Prettier e Vitest. Comandos: `npm run dev`, `npm run lint`, `npm test`, `npm run build` e `npm run preview`.
-
-## Fora do escopo
-
-Não há backend, autenticação, banco de produção, framework de interface ou sincronização remota nesta fase. `localStorage` é encapsulado para que a persistência local possa ser substituída mais tarde.
+Node.js/npm, Vite, ESLint, Prettier e Vitest. Comandos: `npm run dev`, `npm run lint`, `npm test`, `npm run build`, `npm run preview` e `npm run format -- --check`.

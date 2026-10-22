@@ -1,6 +1,6 @@
 # Pantanal Acessível
 
-Fundação técnica inicial de uma plataforma digital educativa proposta para conscientizar crianças sobre a preservação do Pantanal e aproximar a sala de aula do universo infantil. O projeto está em construção; a proposta completa para Infantil I, Infantil II e docentes está registrada em `docs/PROJECT.md`, com decisões ainda abertas separadas em `docs/REQUIREMENTS.md`.
+Plataforma educativa infantil em construção para aproximar a sala de aula do universo das crianças e convidá-las a descobrir e cuidar do Pantanal. A Home apresenta as experiências planejadas para Infantil I e Infantil II e o futuro espaço docente; essas três áreas ainda têm páginas placeholder. A visão e as decisões pendentes estão em `docs/PROJECT.md` e `docs/REQUIREMENTS.md`.
 
 ## Tecnologias e requisitos
 
@@ -32,12 +32,12 @@ npm run format:write
 
 ## Estrutura
 
-- `src/main.js`: entrada da aplicação e Home showcase temporária
-- `src/pages/` e `src/components/`: composição e componentes reutilizáveis do design system
+- `src/main.js` e `src/router.js`: entrada e navegação SPA por hash
+- `src/pages/` e `src/components/`: Home do produto, placeholders e componentes reutilizáveis
 - `src/styles/`: reset, tokens, tipografia, componentes, movimento e acessibilidade
 - `src/services/`: limites para storage local e áudio
 - `src/data/`: ponto de entrada futuro para dados aprovados
-- `tests/unit/`: testes unitários dos serviços e componentes base
+- `tests/unit/`: testes unitários dos serviços, componentes e rotas
 - `docs/`: visão, requisitos, arquitetura e decisões pendentes
 
 Consulte [PROJECT](docs/PROJECT.md), [REQUIREMENTS](docs/REQUIREMENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DESIGN](docs/DESIGN.md), [ACCESSIBILITY](docs/ACCESSIBILITY.md), [DATABASE](docs/DATABASE.md) e [ROADMAP](docs/ROADMAP.md). As transcrições e o manifesto das fontes do projeto estão em `docs/original/`; trate esses arquivos como somente leitura.

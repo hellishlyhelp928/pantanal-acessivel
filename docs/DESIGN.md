@@ -2,9 +2,9 @@
 
 ## Direção e princípios
 
-A primeira direção visual combina vegetação, água e terra do Pantanal com uma interface calorosa de exploração. O tom é educativo, divertido e acolhedor, com áreas de cor generosas, ilustração orgânica e controles fáceis de reconhecer. A proposta da fonte original pede comunicação visual direta e fontes grandes; as referências fotográficas documentadas são contexto, não ativos aprovados. Não há personagem, espécie mascote, nome ou lore definidos. A ilustração da demonstração é uma paisagem abstrata e os componentes deixam espaço para mascotes futuros.
+A primeira direção visual combina vegetação, água e terra do Pantanal com uma interface calorosa de exploração. O tom é educativo, divertido e acolhedor, com áreas de cor generosas, ilustração orgânica e controles fáceis de reconhecer. A proposta da fonte original pede comunicação visual direta e fontes grandes; as referências fotográficas documentadas são contexto, não ativos aprovados. Não há personagem, espécie mascote, nome ou lore definidos. A ilustração provisória da Home é uma paisagem abstrata e os componentes deixam espaço para mascotes futuros.
 
-Este sistema é uma base experimental da Fase 2, sujeita a revisão com crianças, docentes e responsáveis. A Home atual é apenas um showcase de componentes. Infantil I (2–5 anos) precisa de ações visuais grandes, pouco texto e orientação sonora opcional, sem depender da leitura; Infantil II (6–10 anos) pode explorar mais informação, mapas, desafios e progresso quando esses conteúdos forem especificados. Uma futura área docente deve ser funcional e informativa, mantendo a paleta e a linguagem de formas.
+Este sistema é uma base visual aprovada na Fase 2, ainda sujeita a avaliação com crianças, docentes e responsáveis. A Home agora apresenta o produto e oferece entradas às experiências planejadas. Infantil I (2–5 anos) tem um caminho visual com imagens, sons e escolhas simples, sem pressupor leitura; Infantil II (6–10 anos) tem uma entrada para uma experiência exploratória a ser construída em fase futura. Uma futura área docente deve ser funcional e informativa, mantendo a paleta e a linguagem de formas.
 
 ## Paleta provisória
 
@@ -50,10 +50,10 @@ Em `src/components/`:
 - `Dialog`: base semântica nativa de diálogo.
 - `SkipLink`: salto para conteúdo principal.
 - `ExperiencePanel`: apresentação visual dos dois públicos infantis e espaço não definitivo para mascotes.
-- `WetlandIllustration`: paisagem SVG abstrata usada no showcase.
+- `WetlandIllustration`: paisagem SVG abstrata provisória usada na Home.
 - `Icon`: conjunto SVG inline único; adicionar ícones mantendo o mesmo traço e sem emoji como ícone de interface.
 
-A página `src/pages/home/home.js` combina esses elementos para demonstrar linguagem visual, não constitui a Home final nem implementa catálogo ou atividades.
+A página `src/pages/home/home.js` combina esses elementos numa Home de produto: hero de apresentação, entradas de Infantil I e II, seção editorial sobre o Pantanal, proposta de aprendizagem e chamada ao espaço docente. Os painéis de experiência são links grandes e compostos visualmente, e não instâncias idênticas de um catálogo. A Home não implementa catálogo, jogos ou atividades completas. O showcase técnico da Fase 2 foi removido da página pública; os componentes continuam disponíveis para as próximas etapas.
 
 ## Estados e acessibilidade
 

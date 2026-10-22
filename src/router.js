@@ -1,0 +1,99 @@
+import {
+  EducadoresPage,
+  InfantilIPage,
+  InfantilIIPage,
+} from "./pages/placeholders.js";
+import { Home } from "./pages/home/home.js";
+
+const routes = {
+  inicio: {
+    page: Home,
+    nav: "inicio",
+    title: "Pantanal Acessível — descubra e cuide do Pantanal",
+    description:
+      "Uma plataforma educativa infantil para descobrir e cuidar do Pantanal.",
+  },
+  explorar: {
+    page: Home,
+    nav: "explorar",
+    anchor: "experiencias",
+    title: "Escolha sua experiência — Pantanal Acessível",
+    description:
+      "Escolha uma experiência educativa do Pantanal para sua idade.",
+  },
+  sobre: {
+    page: Home,
+    nav: "sobre",
+    anchor: "sobre",
+    title: "Conheça o Pantanal — Pantanal Acessível",
+    description:
+      "Conheça a proposta educativa do Pantanal Acessível e seu olhar para o bioma.",
+  },
+  "infantil-i": {
+    page: InfantilIPage,
+    nav: "explorar",
+    title: "Infantil I em preparação — Pantanal Acessível",
+    description:
+      "A experiência sensorial para crianças de 2 a 5 anos está sendo preparada.",
+  },
+  "infantil-ii": {
+    page: InfantilIIPage,
+    nav: "explorar",
+    title: "Infantil II em preparação — Pantanal Acessível",
+    description:
+      "A experiência para crianças de 6 a 10 anos está sendo preparada.",
+  },
+  educadores: {
+    page: EducadoresPage,
+    nav: "educadores",
+    title: "Educadores — Pantanal Acessível",
+    description:
+      "Um espaço de apoio para professores e pedagogos está sendo preparado.",
+  },
+};
+
+export function routeForHash(hash = "") {
+  if (hash && !hash.startsWith("#/")) return null;
+
+  const routeName = hash.slice(2).split(/[?#]/, 1)[0] || "inicio";
+  return routes[routeName]
+    ? { ...routes[routeName], key: routeName }
+    : { ...routes.inicio, key: "inicio" };
+}
+
+export function renderRoute(hash = "") {
+  const route = routeForHash(hash) ?? routeForHash("");
+  return { route, markup: route.page({ current: route.nav }) };
+}
+
+export function mountRouter(root) {
+  let initialRender = true;
+
+  function render() {
+    const route = routeForHash(window.location.hash);
+    if (!route) return;
+
+    root.innerHTML = route.page({ current: route.nav });
+    document.title = route.title;
+    const description = document.querySelector('meta[name="description"]');
+    description?.setAttribute("content", route.description);
+
+    if (route.anchor) {
+      requestAnimationFrame(() => {
+        const destination = document.getElementById(route.anchor);
+        destination?.scrollIntoView();
+        destination?.focus();
+      });
+    } else if (!initialRender) {
+      window.scrollTo(0, 0);
+      root.querySelector("main h1")?.focus();
+    }
+
+    initialRender = false;
+  }
+
+  window.addEventListener("hashchange", render);
+  render();
+
+  return () => window.removeEventListener("hashchange", render);
+}

@@ -1,20 +1,22 @@
 # Roteiro
 
-O prompt de execução da Fase 1 define esta sequência de desenvolvimento:
+| Fase | Escopo                                       | Estado                             |
+| ---- | -------------------------------------------- | ---------------------------------- |
+| 0    | Documentação e fontes do projeto             | Concluída                          |
+| 1    | Fundação técnica                             | Concluída                          |
+| 2    | Design system e fundação visual              | Concluída                          |
+| 3    | Home definitiva e navegação principal        | Em validação nesta entrega         |
+| 4    | Experiência Infantil I                       | Futura                             |
+| 5    | Experiência Infantil II                      | Futura                             |
+| 6    | Animais e conteúdo educativo                 | Futuro                             |
+| 7    | Jogos                                        | Futuro                             |
+| 8    | Gamificação                                  | Futuro                             |
+| 9    | Área docente                                 | Futura                             |
+| 10   | Backend                                      | Futuro                             |
+| 11   | Acessibilidade, testes, performance e deploy | Evolução contínua e etapas futuras |
 
-0. Documentação
-1. Fundação técnica (fase atual)
-2. Design system
-3. Home
-4. Infantil I
-5. Infantil II
-6. Animais e conteúdo
-7. Jogos
-8. Gamificação
-9. Professores
-10. Backend
-11. Acessibilidade, testes, performance e deploy
+A Fase 3 entrega a Home pública, navegação principal e páginas placeholder para Infantil I, Infantil II e Educadores. Ela só será marcada como concluída após validação, publicação no GitHub e confirmação do deployment Vercel automático.
 
-O material de proposta também descreve uma visão de produto em três etapas: começar pelo público infantil e mascotes; ampliar recursos de acessibilidade; e integrar com escolas/divulgação. Essa visão não substitui nem define os critérios técnicos das fases acima.
+O material original também descreve uma visão em três etapas: começar pelo público infantil e mascotes; ampliar recursos de acessibilidade; e integrar com escolas/divulgação. Essa visão é contexto do projeto, não substitui os critérios técnicos deste roteiro.
 
-Escopo, ordem interna e critérios de saída além da Fase 1 ainda são TBD. Não antecipar design visual final nem funcionalidades completas nesta etapa.
+Não antecipar as experiências completas, jogos, gamificação, autenticação, backend, banco de produção ou área docente completa antes das respectivas fases.
