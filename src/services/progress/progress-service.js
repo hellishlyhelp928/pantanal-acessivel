@@ -26,7 +26,7 @@ function normalizeProgress(value) {
 }
 
 function unlock(progress) {
-  const unlocked = new Set(progress.achievements);
+  const unlocked = new Set();
   const hasActivity =
     progress.visitedTopics.length + progress.completedGames.length > 0;
   if (hasActivity) unlocked.add("first-discovery");

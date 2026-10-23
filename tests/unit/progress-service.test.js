@@ -72,6 +72,13 @@ describe("local progress service", () => {
     });
   });
 
+  it("derives awards from activity instead of trusting stored award IDs", () => {
+    const storage = memoryStorage({ achievements: ["challenge-keeper"] });
+    expect(createProgressService(storage).getProgress().achievements).toEqual(
+      [],
+    );
+  });
+
   it("keeps in-memory progress functional when storage is unavailable", () => {
     const service = createProgressService({
       get: () => null,
