@@ -15,7 +15,8 @@ describe("Infantil II discovery journey", () => {
     expect(markup).toContain("Fauna");
     expect(markup).toContain("Preservação");
     expect(markup).toContain("não um mapa geográfico");
-    expect(markup).toContain("Histórias e desafios virão depois");
+    expect(markup).toContain("Detetives do Pantanal");
+    expect(markup).toContain('href="#/jogos/observacao?origem=infantil-ii"');
     expect(markup).toContain('<ol class="discovery-trail__stops">');
     expect(markup).toContain('aria-pressed="false"');
     expect(markup).toContain('aria-controls="infantil-two-trail-detail"');

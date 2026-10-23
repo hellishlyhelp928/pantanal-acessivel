@@ -73,6 +73,14 @@ O catálogo usa uma composição de caderno de campo, com cards ilustrados, regi
 
 Os SVGs dos animais são formas abstratas criadas no repositório para dar corpo visual à estrutura. São placeholders, não imagens naturalistas nem mascotes definitivos. Fotos e referências visuais originais não foram reutilizadas enquanto licenças não forem confirmadas. A proveniência do conteúdo e dos ativos está em `docs/CONTENT_SOURCES.md`. O estilo específico do catálogo e sua validação com crianças são provisórios.
 
+### Minigames — fundação da Fase 7
+
+Infantil I apresenta “Encontre os pares”: seis cartas grandes mostram símbolos do conjunto SVG do projeto para água, vegetação e fauna. A tarefa é visual, sem texto como pista nem limite de tempo. Um par encontrado permanece aberto e recebe um sinal gráfico e estado acessível; o feedback também é anunciado em texto.
+
+Infantil II apresenta “Detetives do Pantanal”: a criança lê uma nota curta baseada numa observação registrada e escolhe, entre três cartões visuais, o tema correspondente. As opções são temas documentados, e cada nota mantém sua fonte. As respostas recebem feedback local e permitem avançar entre as notas; não há score, ranking, níveis ou progresso persistente.
+
+Os jogos usam as superfícies, raios, ícones e tokens existentes; o símbolo de associação foi acrescentado ao conjunto inline do projeto. No mobile estreito, as cartas ficam em duas colunas e alvos grandes; em tablets, Chromebooks e telas maiores, a composição passa para três colunas. Não há cronômetro, áudio, animação necessária ou asset externo. Os estados ficam na sessão atual e são reiniciados ao montar novamente a página. A apresentação dos jogos ainda precisa de avaliação com crianças.
+
 ## Estados e acessibilidade
 
 Controles devem comunicar estados default, hover, `focus-visible`, active e disabled. Hover é aplicado somente em dispositivos que o suportam; toque e teclado mantêm feedback equivalente. Botões usam HTML nativo, ícones decorativos são ocultados da árvore acessível e controles têm nomes acessíveis. O foco é destacado, alvos de toque são confortáveis, texto respeita zoom e a interface não comunica estado apenas por cor. Diálogo usa `<dialog>` nativo. Animações respeitam `prefers-reduced-motion`.

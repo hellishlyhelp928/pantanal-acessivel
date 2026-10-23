@@ -13,6 +13,12 @@ import {
   FaunaCatalogPage,
 } from "./pages/fauna/fauna-pages.js";
 import { getAnimalById } from "./data/animals.js";
+import {
+  InfantilIIObservationPage,
+  InfantilIMatchPage,
+  mountInfantilIIObservationPage,
+  mountInfantilIMatchPage,
+} from "./pages/games/game-pages.js";
 
 const routes = {
   inicio: {
@@ -79,6 +85,27 @@ export function routeForHash(hash = "") {
   const from = ["infantil-i", "infantil-ii"].includes(requestedOrigin)
     ? requestedOrigin
     : "";
+
+  const gameMatch = routePath.match(/^jogos\/(pares|observacao)$/);
+  if (gameMatch) {
+    const isInfantilI = gameMatch[1] === "pares";
+    const experience = isInfantilI ? "infantil-i" : "infantil-ii";
+    return {
+      key: `jogos/${gameMatch[1]}`,
+      page: isInfantilI ? InfantilIMatchPage : InfantilIIObservationPage,
+      mount: isInfantilI
+        ? mountInfantilIMatchPage
+        : mountInfantilIIObservationPage,
+      nav: "explorar",
+      from: requestedOrigin === experience ? experience : "",
+      title: isInfantilI
+        ? "Encontre os pares — Infantil I"
+        : "Detetives do Pantanal — Infantil II",
+      description: isInfantilI
+        ? "Combine figuras de água, vegetação e fauna em um jogo visual."
+        : "Associe observações documentadas do Pantanal a seus temas.",
+    };
+  }
 
   if (routePath === "fauna") {
     return { ...routes.fauna, key: "fauna", from };

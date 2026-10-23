@@ -63,7 +63,12 @@ export function InfantilIPage() {
           <a class="infantil-one__animals-link" data-infantil-i-animals-link href="#/fauna?origem=infantil-i" hidden>Conhecer os animais ${icon("arrow")}</a>
         </section>
       </div>
-      <p class="infantil-one__note">Uma exploração visual em construção. Os sons e conteúdos educativos serão adicionados quando houver materiais aprovados.</p>`,
+      <section class="infantil-one__game-entry" aria-labelledby="infantil-one-game-title">
+        <div class="infantil-one__game-entry-mark" aria-hidden="true">${icon("match")}</div>
+        <div><p class="eyebrow">Jogo visual</p><h2 id="infantil-one-game-title">Encontre os pares</h2><p>Combine figuras de água, plantas e animais.</p></div>
+        <a class="button button--primary" href="#/jogos/pares?origem=infantil-i">Jogar ${icon("arrow")}</a>
+      </section>
+      <p class="infantil-one__note">Este jogo não usa sons automáticos e pode ser jogado por toque ou teclado.</p>`,
       "infantil-one__container",
     )}
   </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p><a href="#/inicio">Voltar para o início</a></div></footer>`;

@@ -13,7 +13,7 @@ Esta é a visão apresentada nos documentos de proposta do projeto; objetivos pe
 - **Docentes e pedagogos:** apoio para apresentar o Pantanal em sala, com orientações, planos de aula e materiais pedagógicos, incluindo PDFs de cartilhas de educação ambiental.
 - **Comunidade escolar:** a proposta prevê uma página de apresentação/divulgação para atrair escolas e outros públicos; conteúdo e estratégia de marketing não estão definidos.
 
-As experiências acima são propostas documentadas, não telas implementadas nem especificações completas. A base da Fase 1 contém apenas uma Home temporária.
+As experiências acima descrevem a visão documentada, não especificações completas. A implementação atual inclui Home, explorações iniciais de Infantil I e II, registros contextuais de fauna e um primeiro jogo de pares/associação. Isso ainda não compõe as experiências completas: jogos adicionais, conteúdo revisado em maior profundidade e a área docente seguem em etapas futuras.
 
 ## Conteúdo e contexto ambiental
 

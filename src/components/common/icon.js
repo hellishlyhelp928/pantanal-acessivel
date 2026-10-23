@@ -2,6 +2,8 @@ const iconPaths = {
   marsh:
     '<path d="M4 19c3-2 5-2 8 0s5 2 8 0M4 15c3-2 5-2 8 0s5 2 8 0M8 11V5m0 3 3-2m-3 4L5 8"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+  match:
+    '<rect x="3.5" y="4.5" width="7" height="7" rx="2"/><rect x="13.5" y="12.5" width="7" height="7" rx="2"/><path d="M15 6h2m-9 12h2"/>',
   leaf: '<path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 8-8 8-16ZM5 20c3-5 6-7 11-10"/>',
   sound:
     '<path d="M4 10v4h4l5 4V6l-5 4H4Zm12-1a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/>',

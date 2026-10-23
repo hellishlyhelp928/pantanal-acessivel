@@ -35,7 +35,7 @@ export function InfantilIIPage() {
       `${DiscoveryTrail({ themes, id: "infantil-two-trail" })}
       <aside class="infantil-two__next" aria-labelledby="infantil-two-next-title">
         <span class="infantil-two__next-mark" aria-hidden="true">${icon("spark")}</span>
-        <div><p class="eyebrow">Mais adiante</p><h2 id="infantil-two-next-title">Histórias e desafios virão depois</h2><p>Esta trilha é um começo. Conteúdos guiados e atividades serão construídos em outras etapas.</p></div>
+        <div><p class="eyebrow">Primeiro desafio</p><h2 id="infantil-two-next-title">Detetives do Pantanal</h2><p>Ligue notas de observação aos temas de água, vegetação e fauna. As notas vêm dos materiais do projeto.</p><a class="button button--primary" href="#/jogos/observacao?origem=infantil-ii">Começar desafio ${icon("arrow")}</a></div>
       </aside>`,
       "infantil-two__content",
     )}

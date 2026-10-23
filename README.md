@@ -1,6 +1,6 @@
 # Pantanal Acessível
 
-Plataforma educativa infantil para aproximar a sala de aula do universo das crianças e convidá-las a descobrir e cuidar do Pantanal. A Home apresenta as experiências; Infantil I oferece escolhas visuais simples e Infantil II uma trilha conceitual de descoberta. O catálogo inicial de fauna apresenta registros de observação documentados, com proveniência e limites explícitos; ainda não contém fichas biológicas revisadas. O espaço docente segue em preparação. A visão e as decisões pendentes estão em `docs/PROJECT.md` e `docs/REQUIREMENTS.md`.
+Plataforma educativa infantil para aproximar a sala de aula do universo das crianças e convidá-las a descobrir e cuidar do Pantanal. A Home apresenta as experiências; Infantil I oferece escolhas visuais e um jogo de pares, enquanto Infantil II combina a trilha de descoberta com um desafio de observação. O catálogo inicial de fauna apresenta registros documentados, com proveniência e limites explícitos; ainda não contém fichas biológicas revisadas. O espaço docente segue em preparação. A visão e as decisões pendentes estão em `docs/PROJECT.md` e `docs/REQUIREMENTS.md`.
 
 ## Tecnologias e requisitos
 
@@ -33,7 +33,7 @@ npm run format:write
 ## Estrutura
 
 - `src/main.js` e `src/router.js`: entrada e navegação SPA por hash
-- `src/pages/` e `src/components/`: Home, Infantil I e II, catálogo/fichas contextuais de fauna, Educadores em preparação e componentes reutilizáveis
+- `src/pages/`, `src/components/` e `src/games/`: Home, Infantil I e II, minigames, catálogo/fichas contextuais de fauna, Educadores em preparação e componentes reutilizáveis
 - `src/styles/`: reset, tokens, tipografia, componentes, movimento e acessibilidade
 - `src/services/`: limites para storage local e áudio
 - `src/data/`: registros de fauna e tópicos com IDs de fonte e campos não verificados marcados como `TBD`

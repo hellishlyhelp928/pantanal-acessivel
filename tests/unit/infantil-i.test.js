@@ -14,6 +14,8 @@ describe("Infantil I visual exploration", () => {
     expect(markup).toContain('aria-label="Explorar Plantas"');
     expect(markup).toContain('aria-label="Explorar Animais"');
     expect(markup).toContain('href="#/fauna?origem=infantil-i"');
+    expect(markup).toContain('href="#/jogos/pares?origem=infantil-i"');
+    expect(markup).toContain("Encontre os pares");
     expect(markup).toContain('aria-live="polite"');
     expect(markup).toContain('class="skip-link"');
     expect(markup).not.toMatch(/autoplay|<audio|<video/i);
