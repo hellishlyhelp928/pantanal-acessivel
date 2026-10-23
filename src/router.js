@@ -13,7 +13,14 @@ import {
   FaunaCatalogPage,
 } from "./pages/fauna/fauna-pages.js";
 import { getAnimalById } from "./data/animals.js";
-import { ProgressPage } from "./pages/progress/progress-page.js";
+import {
+  ProgressPage,
+  mountProgressPage,
+} from "./pages/progress/progress-page.js";
+import {
+  AchievementCelebration,
+  mountAchievementCelebration,
+} from "./components/common/achievement-celebration.js";
 import {
   InfantilIIObservationPage,
   InfantilIMatchPage,
@@ -91,6 +98,7 @@ export function routeForHash(hash = "") {
     return {
       key: "jornada",
       page: ProgressPage,
+      mount: mountProgressPage,
       nav: "explorar",
       from,
       title: "Minha jornada — Pantanal Acessível",
@@ -167,12 +175,17 @@ export function mountRouter(root) {
     if (!route) return;
 
     cleanupPage?.();
-    root.innerHTML = route.page({
+    root.innerHTML = `${route.page({
       current: route.nav,
       from: route.from,
       animal: route.animal,
-    });
-    cleanupPage = route.mount?.(root) ?? null;
+    })}${AchievementCelebration()}`;
+    const cleanupRoute = route.mount?.(root);
+    const cleanupCelebration = mountAchievementCelebration(root);
+    cleanupPage = () => {
+      cleanupRoute?.();
+      cleanupCelebration();
+    };
     document.title = route.title;
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute("content", route.description);

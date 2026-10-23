@@ -1,7 +1,8 @@
 import { achievements } from "../../data/achievements.js";
 import { localStorageService } from "../storage/local-storage.js";
 
-export const PROGRESS_STORAGE_KEY = "pantanal-acessivel.progress.v1";
+export const PROGRESS_STORAGE_KEY = "pantanal-acessivel.progress.v2";
+export const LEGACY_PROGRESS_STORAGE_KEY = "pantanal-acessivel.progress.v1";
 export const progressTopics = ["water", "vegetation", "fauna", "preservation"];
 export const progressGames = ["visual-pairs", "observation-challenge"];
 
@@ -15,83 +16,127 @@ function uniqueAllowed(values, allowed) {
 function normalizeProgress(value) {
   const topicIds = new Set(progressTopics);
   const gameIds = new Set(progressGames);
-  const visitedTopics = uniqueAllowed(value?.visitedTopics, topicIds);
   return {
-    version: 1,
-    visitedTopics,
+    version: 2,
+    visitedTopics: uniqueAllowed(value?.visitedTopics, topicIds),
     completedGames: uniqueAllowed(value?.completedGames, gameIds),
-    discoveries: uniqueAllowed(value?.discoveries, topicIds),
-    achievements: uniqueAllowed(value?.achievements, achievementIds),
   };
 }
 
-function unlock(progress) {
-  const unlocked = new Set();
+function deriveAchievements(progress) {
+  const unlocked = [];
   const hasActivity =
     progress.visitedTopics.length + progress.completedGames.length > 0;
-  if (hasActivity) unlocked.add("first-discovery");
-  const topicAchievements = {
+  if (hasActivity) unlocked.push("first-discovery");
+
+  const byTopic = {
     water: "water-explorer",
     vegetation: "green-friend",
     fauna: "fauna-observer",
     preservation: "pantanal-caregiver",
   };
-  for (const topicId of progress.visitedTopics)
-    unlocked.add(topicAchievements[topicId]);
-  if (
-    progressGames.every((gameId) => progress.completedGames.includes(gameId))
-  ) {
-    unlocked.add("challenge-keeper");
+  for (const topicId of progress.visitedTopics) unlocked.push(byTopic[topicId]);
+  if (progressGames.every((id) => progress.completedGames.includes(id))) {
+    unlocked.push("challenge-keeper");
   }
-  const next = [...unlocked];
+  return unlocked.filter((id) => achievementIds.has(id));
+}
+
+function cloneProgress(progress) {
   return {
     ...progress,
-    achievements: next,
+    visitedTopics: [...progress.visitedTopics],
+    completedGames: [...progress.completedGames],
+    achievements: deriveAchievements(progress),
   };
 }
 
+function sameActivities(left, right) {
+  return (
+    left.visitedTopics.join("|") === right.visitedTopics.join("|") &&
+    left.completedGames.join("|") === right.completedGames.join("|")
+  );
+}
+
 export function createProgressService(storage = localStorageService) {
-  let progress = unlock(normalizeProgress(storage.get(PROGRESS_STORAGE_KEY)));
+  const currentValue = storage.get(PROGRESS_STORAGE_KEY);
+  const legacyValue = currentValue
+    ? null
+    : storage.get(LEGACY_PROGRESS_STORAGE_KEY);
+  let progress = normalizeProgress(currentValue ?? legacyValue);
+  const listeners = new Set();
 
-  function save() {
-    storage.set(PROGRESS_STORAGE_KEY, progress);
-  }
-
-  function update(mutator) {
-    const previous = new Set(progress.achievements);
-    const draft = normalizeProgress(progress);
-    mutator(draft);
-    progress = unlock(draft);
-    save();
-    return {
-      progress: getProgress(),
-      newAchievements: progress.achievements.filter((id) => !previous.has(id)),
-    };
+  if (!currentValue && legacyValue) {
+    const saved = storage.set(PROGRESS_STORAGE_KEY, progress);
+    if (saved) storage.remove(LEGACY_PROGRESS_STORAGE_KEY);
   }
 
   function getProgress() {
-    return structuredClone(progress);
+    return cloneProgress(progress);
+  }
+
+  function notify(event) {
+    const snapshot = {
+      ...event,
+      progress: getProgress(),
+      newAchievements: [...event.newAchievements],
+    };
+    for (const listener of listeners) {
+      try {
+        listener(snapshot);
+      } catch {
+        // A view listener must not prevent other subscribers from receiving updates.
+      }
+    }
+  }
+
+  function update(mutator, type) {
+    const previous = getProgress();
+    const next = normalizeProgress(progress);
+    mutator(next);
+    if (sameActivities(progress, next)) {
+      return { progress: getProgress(), newAchievements: [] };
+    }
+
+    progress = next;
+    storage.set(PROGRESS_STORAGE_KEY, progress);
+    const current = getProgress();
+    const previousAchievements = new Set(previous.achievements);
+    const newAchievements = current.achievements.filter(
+      (id) => !previousAchievements.has(id),
+    );
+    notify({ type, newAchievements });
+    return { progress: current, newAchievements };
   }
 
   return {
     getProgress,
+    subscribe(listener) {
+      if (typeof listener !== "function") {
+        throw new TypeError("Progress subscribers must be functions.");
+      }
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
     visitTopic(topicId) {
-      if (!progressTopics.includes(topicId))
+      if (!progressTopics.includes(topicId)) {
         return { progress: getProgress(), newAchievements: [] };
+      }
       return update((draft) => {
-        if (!draft.visitedTopics.includes(topicId))
+        if (!draft.visitedTopics.includes(topicId)) {
           draft.visitedTopics.push(topicId);
-        if (!draft.discoveries.includes(topicId))
-          draft.discoveries.push(topicId);
-      });
+        }
+      }, "topic-visited");
     },
     completeGame(gameId) {
-      if (!progressGames.includes(gameId))
+      if (!progressGames.includes(gameId)) {
         return { progress: getProgress(), newAchievements: [] };
+      }
       return update((draft) => {
-        if (!draft.completedGames.includes(gameId))
+        if (!draft.completedGames.includes(gameId)) {
           draft.completedGames.push(gameId);
-      });
+        }
+      }, "game-completed");
     },
   };
 }

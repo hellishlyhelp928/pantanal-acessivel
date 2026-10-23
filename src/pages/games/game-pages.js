@@ -68,14 +68,14 @@ function renderVisualPairs(state) {
           const topic = topicsById.get(card.topicId);
           const isOpen = isVisualPairCardOpen(state, card);
           const isMatched = state.matchedTopicIds.includes(card.topicId);
-          return `<li><button class="visual-pairs__card${isOpen ? " is-open" : ""}${isMatched ? " is-matched" : ""}" type="button" data-pair-card="${card.id}" aria-label="${isOpen ? `Carta ${index + 1}, ${topic.label}, aberta` : `Carta ${index + 1}, fechada`}" aria-pressed="${isOpen}">
-            <span class="visual-pairs__card-art" aria-hidden="true">${icon(isOpen ? topic.icon : "spark")}</span>
+          return `<li><button class="visual-pairs__card${isOpen ? " is-open" : ""}${isMatched ? " is-matched" : ""}" type="button" data-pair-card="${card.id}" aria-label="${isOpen ? `Carta ${index + 1}, ${topic.label}, aberta${isMatched ? ", par encontrado" : ""}` : `Carta ${index + 1}, fechada`}" aria-pressed="${isOpen}">
+            <span class="visual-pairs__card-flip" aria-hidden="true"><span class="visual-pairs__card-face visual-pairs__card-back">${icon("spark")}</span><span class="visual-pairs__card-face visual-pairs__card-front">${icon(topic.icon)}</span></span>
             ${isMatched ? '<span class="visual-pairs__matched-mark" aria-hidden="true">✓</span>' : ""}
           </button></li>`;
         })
         .join("")}
     </ul>
-    ${isComplete ? '<button class="button button--primary" type="button" data-pairs-restart>Jogar de novo</button>' : ""}
+    ${isComplete ? `<div class="visual-pairs__complete"><span class="visual-pairs__complete-seal" aria-hidden="true">${icon("spark")}</span><p><strong>Todos os pares encontrados!</strong><span>Você descobriu os símbolos do Pantanal.</span></p></div><button class="button button--primary" type="button" data-pairs-restart>Jogar de novo</button>` : ""}
     <p class="visual-pairs__legend">As figuras representam água, vegetação e fauna, temas do projeto.</p>
   </div>`;
 }
@@ -140,6 +140,7 @@ function renderObservationChallenge(state) {
   const challenge = state.challenges[state.activeIndex];
   if (!challenge || state.feedback === "complete") {
     return `<div class="observation-challenge observation-challenge--complete">
+      <span class="observation-challenge__complete-seal" aria-hidden="true">${icon("spark")}</span>
       <p class="eyebrow">Desafio concluído</p><h2>Você conectou as notas aos temas!</h2>
       <p>As observações vieram dos materiais do projeto.</p>
       <button class="button button--primary" type="button" data-observation-restart>Jogar de novo</button>
@@ -161,8 +162,8 @@ function renderObservationChallenge(state) {
       ? "Ver resultado"
       : "Próxima nota";
 
-  return `<article class="observation-challenge">
-    <p class="eyebrow">Nota de observação</p>
+  return `<article class="observation-challenge${state.feedback === "try-again" ? " has-retry" : ""}">
+    <p class="observation-challenge__notebook-label"><span aria-hidden="true">${icon("leaf")}</span><span class="eyebrow">Caderno de campo · Nota de observação</span></p>
     <blockquote tabindex="-1" data-observation-note>${challenge.note}</blockquote>
     <fieldset class="observation-challenge__fieldset">
       <legend>Qual tema combina com esta nota?</legend>

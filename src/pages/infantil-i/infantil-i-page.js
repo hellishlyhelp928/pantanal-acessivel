@@ -2,7 +2,10 @@ import { icon } from "../../components/common/icon.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { SkipLink } from "../../components/common/skip-link.js";
-import { JourneyProgress } from "../../components/common/journey-progress.js";
+import {
+  JourneyProgress,
+  mountJourneyProgress,
+} from "../../components/common/journey-progress.js";
 import { progressService } from "../../services/progress/progress-service.js";
 
 const explorations = [
@@ -117,6 +120,9 @@ export function mountInfantilIPage(root, progress = progressService) {
 
   buttons.forEach((button) => button.addEventListener("click", onChoose));
 
-  return () =>
+  const unsubscribeProgress = mountJourneyProgress(root, progress);
+  return () => {
     buttons.forEach((button) => button.removeEventListener("click", onChoose));
+    unsubscribeProgress();
+  };
 }

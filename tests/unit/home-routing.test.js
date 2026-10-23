@@ -74,6 +74,8 @@ describe("hash router", () => {
       innerHTML: "",
       querySelectorAll: () => [],
       querySelector: () => ({ focus }),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
     };
     const windowMock = {
       location: { hash: "" },
