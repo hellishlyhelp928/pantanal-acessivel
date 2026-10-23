@@ -13,6 +13,7 @@ import {
   FaunaCatalogPage,
 } from "./pages/fauna/fauna-pages.js";
 import { getAnimalById } from "./data/animals.js";
+import { ProgressPage } from "./pages/progress/progress-page.js";
 import {
   InfantilIIObservationPage,
   InfantilIMatchPage,
@@ -85,6 +86,18 @@ export function routeForHash(hash = "") {
   const from = ["infantil-i", "infantil-ii"].includes(requestedOrigin)
     ? requestedOrigin
     : "";
+
+  if (routePath === "jornada") {
+    return {
+      key: "jornada",
+      page: ProgressPage,
+      nav: "explorar",
+      from,
+      title: "Minha jornada — Pantanal Acessível",
+      description:
+        "Veja temas descobertos, desafios concluídos e selos educativos salvos neste dispositivo.",
+    };
+  }
 
   const gameMatch = routePath.match(/^jogos\/(pares|observacao)$/);
   if (gameMatch) {

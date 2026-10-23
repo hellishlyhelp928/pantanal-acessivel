@@ -8,6 +8,7 @@ import "./styles/components.css";
 import "./styles/infantil-two.css";
 import "./styles/content.css";
 import "./styles/games.css";
+import "./styles/progress.css";
 
 import { mountRouter } from "./router.js";
 

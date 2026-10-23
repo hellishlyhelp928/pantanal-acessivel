@@ -8,6 +8,8 @@ import { SkipLink } from "../../components/common/skip-link.js";
 import { WetlandIllustration } from "../../components/common/wetland-illustration.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
+import { JourneyProgress } from "../../components/common/journey-progress.js";
+import { progressService } from "../../services/progress/progress-service.js";
 
 const themes = pantanalTopics.map((topic) => ({
   ...topic,
@@ -33,6 +35,7 @@ export function InfantilIIPage() {
     </section>
     ${Container(
       `${DiscoveryTrail({ themes, id: "infantil-two-trail" })}
+      ${JourneyProgress({ variant: "infantil-ii" })}
       <aside class="infantil-two__next" aria-labelledby="infantil-two-next-title">
         <span class="infantil-two__next-mark" aria-hidden="true">${icon("spark")}</span>
         <div><p class="eyebrow">Primeiro desafio</p><h2 id="infantil-two-next-title">Detetives do Pantanal</h2><p>Ligue notas de observação aos temas de água, vegetação e fauna. As notas vêm dos materiais do projeto.</p><a class="button button--primary" href="#/jogos/observacao?origem=infantil-ii">Começar desafio ${icon("arrow")}</a></div>
@@ -42,6 +45,6 @@ export function InfantilIIPage() {
   </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p><a href="#/inicio">Voltar para o início</a></div></footer>`;
 }
 
-export function mountInfantilIIPage(root) {
-  return mountDiscoveryTrail(root, themes);
+export function mountInfantilIIPage(root, progress = progressService) {
+  return mountDiscoveryTrail(root, themes, progress);
 }

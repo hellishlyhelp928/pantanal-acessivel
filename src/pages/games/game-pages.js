@@ -4,6 +4,8 @@ import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { ContentSourceNote } from "../../components/content/content-source-note.js";
 import { pantanalTopics } from "../../data/pantanal-topics.js";
+import { getAchievement } from "../../data/achievements.js";
+import { progressService } from "../../services/progress/progress-service.js";
 import {
   advanceObservationChallenge,
   answerObservationChallenge,
@@ -46,7 +48,8 @@ function GameShell({
         <div data-game-content>${content}</div>
         <p class="game-feedback" data-game-announcement role="status" aria-live="polite" aria-atomic="true">${feedback}</p>
       </section>
-      <p class="game-page__note">Atividade desta visita: sem cronômetro, pontuação ou progresso salvo.</p>
+      <p class="game-page__note">Sem cronômetro ou pontuação. A conclusão fica registrada neste dispositivo.</p>
+      <a class="game-page__back" href="#/jornada?origem=${page.href.endsWith("infantil-i") ? "infantil-i" : "infantil-ii"}">Ver minha jornada</a>
       <a class="game-page__back game-page__back--bottom" href="${page.href}">Sair do jogo ${icon("arrow")}</a>`,
       "game-page__container",
     )}
@@ -90,7 +93,7 @@ export function InfantilIMatchPage({ from = "infantil-i" } = {}) {
   });
 }
 
-export function mountInfantilIMatchPage(root) {
+export function mountInfantilIMatchPage(root, progress = progressService) {
   let state = createVisualPairsState();
   const content = root.querySelector("[data-game-content]");
   const announcement = root.querySelector("[data-game-announcement]");
@@ -98,9 +101,20 @@ export function mountInfantilIMatchPage(root) {
   function onClick(event) {
     const cardButton = event.target.closest("[data-pair-card]");
     if (cardButton) {
+      const wasComplete = state.matchedTopicIds.length === 3;
       state = chooseVisualPairCard(state, cardButton.dataset.pairCard);
       content.innerHTML = renderVisualPairs(state);
-      announcement.textContent = state.message;
+      let reward = "";
+      if (!wasComplete && state.matchedTopicIds.length === 3) {
+        const result = progress.completeGame("visual-pairs");
+        reward = result.newAchievements
+          .map((id) => getAchievement(id)?.title)
+          .filter(Boolean)
+          .join(", ");
+      }
+      announcement.textContent = reward
+        ? `${state.message} Novo selo: ${reward}.`
+        : state.message;
       const restart = content.querySelector("[data-pairs-restart]");
       if (restart) restart.focus();
       else
@@ -175,7 +189,10 @@ export function InfantilIIObservationPage({ from = "infantil-ii" } = {}) {
   });
 }
 
-export function mountInfantilIIObservationPage(root) {
+export function mountInfantilIIObservationPage(
+  root,
+  progress = progressService,
+) {
   let state = createObservationChallengeState();
   const content = root.querySelector("[data-game-content]");
   const announcement = root.querySelector("[data-game-announcement]");
@@ -206,10 +223,18 @@ export function mountInfantilIIObservationPage(root) {
     if (event.target.closest("[data-observation-next]")) {
       state = advanceObservationChallenge(state);
       content.innerHTML = renderObservationChallenge(state);
-      announcement.textContent =
-        state.feedback === "complete"
-          ? "Desafio concluído. Você conectou as notas aos temas."
-          : "Próxima nota. Escolha o tema que combina com ela.";
+      if (state.feedback === "complete") {
+        const result = progress.completeGame("observation-challenge");
+        const reward = result.newAchievements
+          .map((id) => getAchievement(id)?.title)
+          .filter(Boolean)
+          .join(", ");
+        announcement.textContent = reward
+          ? `Desafio concluído. Você conectou as notas aos temas. Novo selo: ${reward}.`
+          : "Desafio concluído. Você conectou as notas aos temas.";
+      } else
+        announcement.textContent =
+          "Próxima nota. Escolha o tema que combina com ela.";
       const restart = content.querySelector("[data-observation-restart]");
       if (restart) restart.focus();
       else content.querySelector("[data-observation-note]")?.focus();

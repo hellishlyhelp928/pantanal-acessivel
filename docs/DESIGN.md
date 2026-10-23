@@ -57,7 +57,7 @@ A página `src/pages/home/home.js` combina esses elementos numa Home de produto:
 
 ### Infantil I — primeira interação visual
 
-A página usa uma composição de baixa densidade textual: um convite curto, uma cena abstrata provisória e três botões grandes de exploração (água, plantas e animais), com ícones SVG do conjunto comum. Ao selecionar uma opção, a cena muda e uma frase curta aparece na região de estado. Os rótulos acessíveis identificam as escolhas sem exigir leitura da criança. A seleção é transitória e não representa progresso ou gamificação. Não há ilustrações de espécies, personagem oficial, áudio ou conteúdo animal nesta etapa; adicionar mídia depende de curadoria e direitos aprovados. A página informa que esses materiais estão em preparação.
+A página usa uma composição de baixa densidade textual: um convite curto, uma cena abstrata provisória e três botões grandes de exploração (água, plantas e animais), com ícones SVG do conjunto comum. Ao selecionar uma opção, a cena muda e uma frase curta aparece na região de estado. Os rótulos acessíveis identificam as escolhas sem exigir leitura. Temas descobertos recebem um sinal de confirmação também descrito no rótulo e aparecem como símbolos preenchidos na coleção visual. Não há ilustrações de espécies, personagem oficial, áudio ou conteúdo animal novo; adicionar mídia depende de curadoria e direitos aprovados.
 
 No mobile, a cena ocupa primeiro a largura disponível e os três alvos permanecem lado a lado com ícones grandes; em telas estreitas, o texto dos rótulos pode quebrar sem reduzir os alvos. Em telas maiores, a cena e as escolhas ficam lado a lado. Foco visível, estados `aria-pressed`, feedback tátil/visual e `prefers-reduced-motion` seguem os padrões globais.
 
@@ -65,7 +65,7 @@ No mobile, a cena ocupa primeiro a largura disponível e os três alvos permanec
 
 Infantil II tem composição própria: um hero ilustrado, seguido de uma trilha conceitual de quatro paradas — Água, Vegetação, Fauna e Preservação — em uma lista ordenada. A trilha é uma jornada educativa abstrata, não um mapa geográfico nem uma sequência final de níveis. Selecionar uma parada revela uma pergunta breve de observação e marca o item como “Visto” durante a visita. As perguntas convidam a pensar; não substituem conteúdo educativo curado, que virá depois. Histórias, desafios completos, quizzes, mascotes e pontuação não são implementados.
 
-No mobile, as paradas formam um caminho vertical com alvos confortáveis; em tablet e telas maiores, organizam-se em duas colunas com linha sinuosa decorativa entre os pontos. A cena da jornada reutiliza a ilustração abstrata provisória existente. Estados usam `aria-pressed`, texto “Visto”, lista semântica, região de anúncio e foco padrão; a seleção da sessão fica na memória do componente e é descartada ao sair da rota. Não há áudio nem salvamento de progresso.
+No mobile, as paradas formam um caminho vertical com alvos confortáveis; em tablet e telas maiores, organizam-se em duas colunas com linha sinuosa decorativa entre os pontos. A cena da jornada reutiliza a ilustração abstrata provisória existente. Estados usam `aria-pressed`, texto “Visto”, lista semântica, região de anúncio e foco padrão. A marca “Visto” reflete temas guardados localmente, enquanto a contagem de paradas ainda é da visita atual.
 
 ### Fauna e registros educativos — fundação da Fase 6
 
@@ -75,9 +75,13 @@ Os SVGs dos animais são formas abstratas criadas no repositório para dar corpo
 
 ### Minigames — fundação da Fase 7
 
-Infantil I apresenta “Encontre os pares”: seis cartas grandes mostram símbolos do conjunto SVG do projeto para água, vegetação e fauna. A tarefa é visual, sem texto como pista nem limite de tempo. Um par encontrado permanece aberto e recebe um sinal gráfico e estado acessível; o feedback também é anunciado em texto.
+Infantil I apresenta “Encontre os pares”: seis cartas grandes mostram símbolos do conjunto SVG do projeto para água, vegetação e fauna. A tarefa é visual, sem texto como pista nem limite de tempo. Um par encontrado permanece aberto e recebe um sinal gráfico e estado acessível; a conclusão grava o jogo localmente e o feedback anuncia o selo novo, quando houver.
 
-Infantil II apresenta “Detetives do Pantanal”: a criança lê uma nota curta baseada numa observação registrada e escolhe, entre três cartões visuais, o tema correspondente. As opções são temas documentados, e cada nota mantém sua fonte. As respostas recebem feedback local e permitem avançar entre as notas; não há score, ranking, níveis ou progresso persistente.
+Infantil II apresenta “Detetives do Pantanal”: a criança lê uma nota curta baseada numa observação registrada e escolhe, entre três cartões visuais, o tema correspondente. As opções são temas documentados, e cada nota mantém sua fonte. As respostas recebem feedback local e permitem avançar entre as notas; a conclusão dos desafios fica registrada localmente. Não há score, ranking, XP ou níveis.
+
+### Gamificação local — Fase 8
+
+A primeira coleção contém seis selos: Primeira descoberta, Explorador das águas, Amigo da vegetação, Observador da fauna, Cuidador do Pantanal e Detetive de temas. Os selos representam exploração e conclusão educativa, não competição. Infantil I mostra três símbolos grandes de tema; Infantil II exibe o caminho, os dois desafios e a coleção completa. `#/jornada` apresenta um resumo em linguagem simples. Progresso geral é a soma de quatro temas e dois desafios; o painel simplificado de Infantil I mostra apenas os três temas visuais. Percentual, pontuação e comparação entre pessoas não são usados. Painéis e símbolos são provisórios e ainda precisam de avaliação com crianças.
 
 Os jogos usam as superfícies, raios, ícones e tokens existentes; o símbolo de associação foi acrescentado ao conjunto inline do projeto. No mobile estreito, as cartas ficam em duas colunas e alvos grandes; em tablets, Chromebooks e telas maiores, a composição passa para três colunas. Não há cronômetro, áudio, animação necessária ou asset externo. Os estados ficam na sessão atual e são reiniciados ao montar novamente a página. A apresentação dos jogos ainda precisa de avaliação com crianças.
 
@@ -96,4 +100,4 @@ O layout começa em mobile, suporta mobile estreito, mobile comum, tablet, noteb
 - Hierarquia final da Home e relação entre apresentação pública e entradas infantis.
 - Tratamento visual e navegação da futura área docente.
 - Ilustrações e fotografias finais, com origem, licenças e direitos confirmados.
-- Regras de progresso e feedback de atividades quando os fluxos forem especificados.
+- Validação dos selos e do resumo de progresso com crianças, famílias e docentes.

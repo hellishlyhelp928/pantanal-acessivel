@@ -1,6 +1,8 @@
 import { icon } from "./icon.js";
+import { progressService } from "../../services/progress/progress-service.js";
 
 export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
+  const visited = new Set(progressService.getProgress().visitedTopics);
   const stops = themes
     .map(
       (
@@ -11,7 +13,7 @@ export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
           <span class="discovery-trail__number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
           <span class="discovery-trail__icon" aria-hidden="true">${icon(iconName)}</span>
           <span class="discovery-trail__copy"><strong>${title}</strong><span>${hint}</span></span>
-          <span class="discovery-trail__visited" data-visited-marker hidden>Visto</span>
+          <span class="discovery-trail__visited" data-visited-marker${visited.has(themeId) ? "" : " hidden"}>Visto</span>
         </button>
         ${href ? `<a class="discovery-trail__action" data-trail-link="${themeId}" href="${href}" hidden>${actionLabel ?? "Explorar este tema"}</a>` : ""}
       </li>`,
@@ -40,12 +42,13 @@ export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
   </section>`;
 }
 
-export function mountDiscoveryTrail(root, themes) {
+export function mountDiscoveryTrail(root, themes, progress = progressService) {
   const buttons = [...root.querySelectorAll("[data-trail-theme]")];
   const detailTitle = root.querySelector("[data-trail-title]");
   const detailPrompt = root.querySelector("[data-trail-prompt]");
   const sessionStatus = root.querySelector("[data-trail-session]");
   const visited = new Set();
+  const alreadyVisited = new Set(progress.getProgress().visitedTopics);
 
   function onChoose(event) {
     const themeId = event.currentTarget.dataset.trailTheme;
@@ -57,19 +60,26 @@ export function mountDiscoveryTrail(root, themes) {
       const selected = button === event.currentTarget;
       button.setAttribute("aria-pressed", String(selected));
       const marker = button.querySelector("[data-visited-marker]");
-      if (marker) marker.hidden = !visited.has(button.dataset.trailTheme);
+      if (marker)
+        marker.hidden = !(
+          visited.has(button.dataset.trailTheme) ||
+          alreadyVisited.has(button.dataset.trailTheme)
+        );
       const action = root.querySelector(
         `[data-trail-link="${button.dataset.trailTheme}"]`,
       );
       if (action) action.hidden = !selected;
     }
 
+    const result = progress.visitTopic(themeId);
+
     if (detailTitle) detailTitle.textContent = theme.title;
     if (detailPrompt) detailPrompt.textContent = theme.prompt;
     if (sessionStatus) {
       const count = visited.size;
-      sessionStatus.textContent =
-        count === 1
+      sessionStatus.textContent = result.newAchievements.length
+        ? `${count === 1 ? "Primeira parada" : `${count} paradas`} nesta visita. Novo selo conquistado!`
+        : count === 1
           ? "Você abriu 1 parada nesta visita."
           : `Você abriu ${count} paradas nesta visita.`;
     }

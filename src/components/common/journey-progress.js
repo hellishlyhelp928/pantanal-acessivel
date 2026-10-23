@@ -1,0 +1,62 @@
+import { achievements } from "../../data/achievements.js";
+import { pantanalTopics } from "../../data/pantanal-topics.js";
+import {
+  progressGames,
+  progressService,
+} from "../../services/progress/progress-service.js";
+import { icon } from "./icon.js";
+
+function achievementSeal(achievement, earned) {
+  return `<li class="journey-progress__seal${earned ? " is-earned" : ""}" aria-label="${achievement.title}: ${earned ? "conquistada" : "ainda não conquistada"}">
+    <span class="journey-progress__seal-art" aria-hidden="true">${icon(achievement.icon)}</span>
+    <span>${achievement.title}</span>
+    <span class="journey-progress__seal-state">${earned ? "Conquistada" : "A descobrir"}</span>
+  </li>`;
+}
+
+export function JourneyProgress({
+  variant = "infantil-ii",
+  progress = progressService.getProgress(),
+} = {}) {
+  const compact = variant === "infantil-i";
+  const topics = compact
+    ? pantanalTopics.filter(({ id }) => id !== "preservation")
+    : pantanalTopics;
+  const earned = new Set(progress.achievements);
+  const found = topics.filter(({ id }) =>
+    progress.visitedTopics.includes(id),
+  ).length;
+  const total = topics.length + (compact ? 0 : progressGames.length);
+  const done =
+    topics.filter(({ id }) => progress.visitedTopics.includes(id)).length +
+    (compact
+      ? 0
+      : progress.completedGames.filter((id) => progressGames.includes(id))
+          .length);
+  const topicMarks = topics
+    .map((topic) => {
+      const visited = progress.visitedTopics.includes(topic.id);
+      return `<li class="journey-progress__stop${visited ? " is-complete" : ""}" aria-label="${topic.label}: ${visited ? "visitado" : "a explorar"}">
+      <span class="journey-progress__stop-icon" aria-hidden="true">${icon(topic.icon)}</span><span>${topic.label}</span><span class="journey-progress__stop-state">${visited ? "Descoberto" : "Explore"}</span>
+    </li>`;
+    })
+    .join("");
+
+  return `<section class="journey-progress${compact ? " journey-progress--compact" : ""}" aria-labelledby="journey-progress-title">
+    <div class="journey-progress__heading"><div><p class="eyebrow">Sua jornada</p><h2 id="journey-progress-title">${compact ? "Descobertas" : "Um caminho feito de descobertas"}</h2></div>
+      <span class="journey-progress__count" aria-label="${found} temas explorados">${icon("leaf")}<strong>${found}</strong><span>${compact ? "temas" : "temas explorados"}</span></span>
+    </div>
+    <div class="journey-progress__meter" role="progressbar" aria-label="Progresso da jornada" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-valuetext="${done} de ${total} etapas concluídas"><span style="--journey-progress: ${total ? (done / total) * 100 : 0}%"></span></div>
+    <ol class="journey-progress__path" aria-label="Temas da jornada">${topicMarks}</ol>
+    ${
+      compact
+        ? ""
+        : `<div class="journey-progress__games" aria-label="Desafios educativos">
+      <span class="journey-progress__game${progress.completedGames.includes("visual-pairs") ? " is-complete" : ""}">${icon("match")}<span>Encontre os pares</span><strong>${progress.completedGames.includes("visual-pairs") ? "Concluído" : "A explorar"}</strong></span>
+      <span class="journey-progress__game${progress.completedGames.includes("observation-challenge") ? " is-complete" : ""}">${icon("spark")}<span>Detetives do Pantanal</span><strong>${progress.completedGames.includes("observation-challenge") ? "Concluído" : "A explorar"}</strong></span>
+    </div>
+    <div class="journey-progress__collection"><h3>Selos de descoberta</h3><ul>${achievements.map((item) => achievementSeal(item, earned.has(item.id))).join("")}</ul></div>`
+    }
+    <a class="journey-progress__link" href="#/jornada?origem=${compact ? "infantil-i" : "infantil-ii"}">${compact ? "Ver minha jornada" : "Abrir minha jornada"} ${icon("arrow")}</a>
+  </section>`;
+}

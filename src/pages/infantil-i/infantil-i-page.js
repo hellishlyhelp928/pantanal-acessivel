@@ -2,6 +2,8 @@ import { icon } from "../../components/common/icon.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { SkipLink } from "../../components/common/skip-link.js";
+import { JourneyProgress } from "../../components/common/journey-progress.js";
+import { progressService } from "../../services/progress/progress-service.js";
 
 const explorations = [
   { id: "water", label: "Água", icon: "water", prompt: "Vamos olhar a água." },
@@ -20,6 +22,8 @@ const explorations = [
 ];
 
 function ExplorationChoices() {
+  const visited = new Set(progressService.getProgress().visitedTopics);
+  const topicId = { water: "water", plants: "vegetation", animals: "fauna" };
   return `<div class="infantil-one__choices" role="group" aria-label="Escolha o que explorar">
     ${explorations
       .map(
@@ -27,9 +31,10 @@ function ExplorationChoices() {
           id,
           label,
           icon: iconName,
-        }) => `<button class="infantil-one__choice infantil-one__choice--${id}" type="button" data-exploration="${id}" aria-label="Explorar ${label}" aria-pressed="false">
+        }) => `<button class="infantil-one__choice infantil-one__choice--${id}${visited.has(topicId[id]) ? " is-discovered" : ""}" type="button" data-exploration="${id}" aria-label="Explorar ${label}${visited.has(topicId[id]) ? ", descoberta registrada" : ""}" data-topic-id="${topicId[id]}" aria-pressed="false">
           <span class="infantil-one__choice-art" aria-hidden="true">${icon(iconName)}</span>
           <span class="infantil-one__choice-label">${label}</span>
+          <span class="infantil-one__discovered-mark" aria-hidden="true">${visited.has(topicId[id]) ? "✓" : ""}</span>
         </button>`,
       )
       .join("")}
@@ -68,13 +73,14 @@ export function InfantilIPage() {
         <div><p class="eyebrow">Jogo visual</p><h2 id="infantil-one-game-title">Encontre os pares</h2><p>Combine figuras de água, plantas e animais.</p></div>
         <a class="button button--primary" href="#/jogos/pares?origem=infantil-i">Jogar ${icon("arrow")}</a>
       </section>
-      <p class="infantil-one__note">Este jogo não usa sons automáticos e pode ser jogado por toque ou teclado.</p>`,
+      <p class="infantil-one__note">Este jogo não usa sons automáticos e pode ser jogado por toque ou teclado.</p>
+      ${JourneyProgress({ variant: "infantil-i" })}`,
       "infantil-one__container",
     )}
   </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p><a href="#/inicio">Voltar para o início</a></div></footer>`;
 }
 
-export function mountInfantilIPage(root) {
+export function mountInfantilIPage(root, progress = progressService) {
   const buttons = [...root.querySelectorAll("[data-exploration]")];
   const scene = root.querySelector("[data-scene]");
   const response = root.querySelector("[data-exploration-response]");
@@ -92,6 +98,21 @@ export function mountInfantilIPage(root) {
     scene?.setAttribute("data-scene", selected);
     if (response) response.textContent = choice.prompt;
     if (animalsLink) animalsLink.hidden = selected !== "animals";
+    const result = progress.visitTopic(
+      event.currentTarget.dataset.topicId ??
+        { water: "water", plants: "vegetation", animals: "fauna" }[selected],
+    );
+    event.currentTarget.classList?.add("is-discovered");
+    event.currentTarget.setAttribute(
+      "aria-label",
+      `Explorar ${choice.label}, descoberta registrada`,
+    );
+    const mark = event.currentTarget.querySelector?.(
+      ".infantil-one__discovered-mark",
+    );
+    if (mark) mark.textContent = "✓";
+    if (result.newAchievements.length && response)
+      response.textContent += " Um novo selo apareceu na sua jornada!";
   }
 
   buttons.forEach((button) => button.addEventListener("click", onChoose));

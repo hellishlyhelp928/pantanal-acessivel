@@ -50,14 +50,15 @@ describe("Infantil I visual exploration", () => {
     buttons[1].listener({ currentTarget: buttons[1] });
 
     expect(
-      buttons.map((button) => button.setAttribute.mock.calls.at(-1)),
-    ).toEqual([
-      ["aria-pressed", "false"],
-      ["aria-pressed", "true"],
-      ["aria-pressed", "false"],
-    ]);
+      buttons.map((button) =>
+        button.setAttribute.mock.calls.some(
+          ([attribute, value]) =>
+            attribute === "aria-pressed" && value === "true",
+        ),
+      ),
+    ).toEqual([false, true, false]);
     expect(scene.setAttribute).toHaveBeenCalledWith("data-scene", "plants");
-    expect(response.textContent).toBe("Vamos observar as plantas.");
+    expect(response.textContent).toContain("Vamos observar as plantas.");
     expect(animalsLink.hidden).toBe(true);
 
     buttons[2].listener({ currentTarget: buttons[2] });

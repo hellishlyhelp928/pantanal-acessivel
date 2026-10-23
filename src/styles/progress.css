@@ -1,0 +1,361 @@
+.journey-progress {
+  max-width: 64rem;
+  margin: var(--space-6) auto 0;
+  padding: clamp(var(--space-3), 4vw, var(--space-5));
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background:
+    radial-gradient(ellipse at 100% 0, var(--palette-sun-100), transparent 38%),
+    var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.journey-progress__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.journey-progress__heading .eyebrow {
+  margin-bottom: var(--space-1);
+  color: var(--color-secondary);
+}
+
+.journey-progress__heading h2 {
+  font-size: var(--font-size-h3);
+}
+
+.journey-progress__count {
+  display: grid;
+  min-width: 5rem;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: var(--space-2);
+  border-radius: var(--radius-medium);
+  background: var(--palette-leaf-100);
+  color: var(--color-primary-strong);
+  text-align: center;
+}
+
+.journey-progress__count .icon {
+  width: 1.5rem;
+}
+
+.journey-progress__count strong {
+  font-size: var(--font-size-h3);
+  line-height: 1;
+}
+
+.journey-progress__count > span {
+  max-width: 8ch;
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.journey-progress__meter {
+  overflow: hidden;
+  height: 0.9rem;
+  margin-block: var(--space-3);
+  border: 2px solid var(--color-primary-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-background);
+}
+
+.journey-progress__meter > span {
+  display: block;
+  width: var(--journey-progress);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-success);
+  transition: width var(--transition-medium);
+}
+
+.journey-progress__path {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-progress__stop {
+  display: grid;
+  min-width: 0;
+  min-height: 7rem;
+  align-content: center;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-medium);
+  color: var(--color-text-muted);
+  font-weight: 750;
+  text-align: center;
+}
+
+.journey-progress__stop.is-complete {
+  border-style: solid;
+  border-color: var(--color-success);
+  background: var(--color-surface-soft);
+  color: var(--color-primary-strong);
+}
+
+.journey-progress__stop-icon,
+.journey-progress__seal-art {
+  display: grid;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: var(--radius-organic);
+  background: var(--palette-water-100);
+  color: var(--color-primary-strong);
+}
+
+.journey-progress__stop-icon .icon,
+.journey-progress__seal-art .icon {
+  width: 1.5rem;
+}
+
+.journey-progress__stop-state {
+  font-size: var(--font-size-caption);
+  font-weight: 650;
+}
+
+.journey-progress__games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.journey-progress__game {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: 4.25rem;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-background);
+  font-weight: 750;
+}
+
+.journey-progress__game > .icon {
+  grid-row: span 2;
+  width: 1.75rem;
+  color: var(--color-secondary);
+}
+
+.journey-progress__game strong {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.journey-progress__game.is-complete strong {
+  color: var(--color-success);
+}
+
+.journey-progress__collection {
+  margin-top: var(--space-4);
+}
+
+.journey-progress__collection h3 {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-body);
+}
+
+.journey-progress__collection ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-progress__seal {
+  display: grid;
+  min-width: 0;
+  justify-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-background);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  font-weight: 750;
+  text-align: center;
+}
+
+.journey-progress__seal-art {
+  background: var(--color-disabled-surface);
+  color: var(--color-disabled-text);
+}
+
+.journey-progress__seal.is-earned {
+  border-color: var(--color-success);
+  background: var(--color-surface-soft);
+  color: var(--color-primary-strong);
+}
+
+.journey-progress__seal.is-earned .journey-progress__seal-art {
+  background: var(--palette-sun-100);
+  color: var(--color-primary-strong);
+  transform: rotate(-5deg);
+}
+
+.journey-progress__seal-state {
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.journey-progress__link {
+  display: inline-flex;
+  min-height: var(--touch-target-min);
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--color-primary-strong);
+  font-weight: 800;
+  text-underline-offset: 0.2em;
+}
+
+.journey-progress__link .icon {
+  width: 1.25rem;
+}
+
+.journey-progress--compact .journey-progress__path {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.journey-progress--compact .journey-progress__stop {
+  min-height: 6rem;
+  font-size: var(--font-size-caption);
+}
+
+.progress-page {
+  min-height: 70vh;
+  padding-block: var(--space-4) var(--space-8);
+  background: var(--color-background);
+}
+
+.progress-page__container {
+  max-width: var(--container-wide);
+}
+
+.progress-page__back {
+  display: inline-flex;
+  min-height: var(--touch-target-min);
+  align-items: center;
+  color: var(--color-primary-strong);
+  font-weight: 800;
+}
+
+.progress-page__heading {
+  max-width: var(--container-reading);
+  margin: var(--space-3) auto 0;
+  text-align: center;
+}
+
+.progress-page__heading .eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--color-secondary);
+}
+
+.progress-page__heading h1 {
+  font-size: var(--font-size-h2);
+}
+
+.progress-page__heading > p:last-child,
+.progress-page__privacy {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.progress-page .journey-progress {
+  margin-top: var(--space-4);
+}
+
+.journey-progress--compact .journey-progress__heading h2 {
+  font-size: var(--font-size-h3);
+}
+
+.infantil-one__choice {
+  position: relative;
+}
+
+.infantil-one__discovered-mark:not(:empty) {
+  position: absolute;
+  top: 0.35rem;
+  right: 0.4rem;
+  display: grid;
+  width: 1.55rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-success);
+  color: var(--palette-white);
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.infantil-one__choice.is-discovered .infantil-one__choice-art {
+  box-shadow: 0 0 0 3px var(--color-success);
+}
+
+@media (max-width: 38rem) {
+  .journey-progress__path {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey-progress--compact .journey-progress__path {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1);
+  }
+
+  .journey-progress--compact .journey-progress__stop {
+    min-height: 5.5rem;
+    padding: var(--space-1);
+    font-size: 0.8rem;
+  }
+
+  .journey-progress__games {
+    grid-template-columns: 1fr;
+  }
+
+  .journey-progress__collection ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 24rem) {
+  .journey-progress__heading {
+    align-items: flex-start;
+  }
+
+  .journey-progress__heading h2 {
+    font-size: 1.2rem;
+  }
+
+  .journey-progress__count {
+    min-width: 4.25rem;
+    padding: var(--space-1);
+  }
+
+  .journey-progress--compact .journey-progress__stop-icon {
+    width: 2.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-progress__meter > span,
+  .journey-progress__seal.is-earned .journey-progress__seal-art {
+    transition: none;
+    transform: none;
+  }
+}

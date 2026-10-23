@@ -10,7 +10,7 @@
 | 5    | Experiência Infantil II                      | Concluída                                        |
 | 6    | Animais e conteúdo educativo                 | Implementada; publicação não verificada          |
 | 7    | Jogos                                        | Implementada; publicação pendente de verificação |
-| 8    | Gamificação                                  | Futuro                                           |
+| 8    | Gamificação                                  | Implementada; publicação pendente de verificação |
 | 9    | Área docente                                 | Futura                                           |
 | 10   | Backend                                      | Futuro                                           |
 | 11   | Acessibilidade, testes, performance e deploy | Evolução contínua e etapas futuras               |
@@ -21,6 +21,8 @@ A Fase 6 implementa uma base data-driven de conteúdo com proveniência. A prime
 
 A Fase 7 adiciona um jogo visual de pares para Infantil I e uma atividade de associação de observações para Infantil II. Ambos usam dados/tópicos rastreados, têm estado somente em memória e não introduzem pontuação, níveis ou persistência. A publicação automática desta fase precisa ser confirmada após o push.
 
+A Fase 8 registra localmente IDs de temas visitados, descobertas, jogos concluídos e seis selos. Os jogos atualizam o mesmo serviço usado pelas jornadas; o estado é exibido em Infantil I, Infantil II e em `#/jornada`. Nenhum dado pessoal é armazenado. Não há conta, XP, ranking, sincronização ou pontuação. Se `localStorage` estiver indisponível, o estado funciona apenas durante a sessão. A publicação depende da validação do deployment após push.
+
 O material original também descreve uma visão em três etapas: começar pelo público infantil e mascotes; ampliar recursos de acessibilidade; e integrar com escolas/divulgação. Essa visão é contexto do projeto, não substitui os critérios técnicos deste roteiro.
 
-Não ampliar esta fundação para gamificação, autenticação, backend, banco de produção ou área docente completa antes das respectivas fases. Jogos completos e novas mecânicas também permanecem fora do escopo da primeira camada da Fase 7.
+Autenticação, backend, banco de produção e área docente completa permanecem em fases futuras. Jogos adicionais e mecânicas além dos dois desafios existentes também não fazem parte da Fase 8.
