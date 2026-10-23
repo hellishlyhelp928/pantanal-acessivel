@@ -5,8 +5,21 @@ const links = [
   { key: "sobre", label: "Sobre", href: "#/sobre" },
 ];
 
-export function Navigation({ current = "" } = {}) {
-  const items = links
+const homeLinks = [
+  { key: "inicio", label: "Início", href: "#/inicio" },
+  { key: "explorar", label: "Explorar", href: "#/explorar" },
+  { key: "jornada", label: "Jornada", href: "#/jornada" },
+  { key: "fauna", label: "Fauna", href: "#/fauna" },
+  {
+    key: "jogos",
+    label: "Jogos",
+    href: "#/jogos/pares?origem=infantil-i",
+  },
+  { key: "educadores", label: "Educadores", href: "#/educadores" },
+];
+
+export function Navigation({ current = "", variant = "" } = {}) {
+  const items = (variant === "home" ? homeLinks : links)
     .map(({ key, label, href }) => {
       const currentState =
         current === key
@@ -21,7 +34,7 @@ export function Navigation({ current = "" } = {}) {
     })
     .join("");
 
-  return `<nav class="navigation" aria-label="Navegação principal">
+  return `<nav class="navigation${variant === "home" ? " navigation--home" : ""}" aria-label="Navegação principal">
     <ul>${items}</ul>
   </nav>`;
 }

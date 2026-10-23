@@ -9,15 +9,20 @@ describe("product home", () => {
   it("introduces the product, its audiences, and its learning approach", () => {
     const markup = Home();
 
-    expect(markup).toContain("Uma plataforma educativa infantil");
-    expect(markup).toContain("Escolha sua experiência");
-    expect(markup).toContain("Infantil I");
-    expect(markup).toContain("Infantil II");
+    expect(markup).toContain("Um mundo");
+    expect(markup).toContain("Escolha sua aventura");
+    expect(markup).toContain("Pequenos Curiosos");
+    expect(markup).toContain("Exploradores do Pantanal");
     expect(markup).toContain("Conheça o Pantanal");
     expect(markup).toContain("Como aprendemos");
-    expect(markup).toContain("Para quem ensina");
+    expect(markup).toContain("Educadores também fazem parte");
     expect(markup).toContain('href="#/infantil-i"');
     expect(markup).toContain('href="#/infantil-ii"');
+    expect(markup).toContain('href="#/explorar"');
+    expect(markup).toContain(
+      'srcset="/src/assets/home/pantanal-landscape-mobile.webp"',
+    );
+    expect(markup).toContain('role="heading" aria-level="3"');
     expect(markup).not.toContain("Peças da interface");
     expect(markup).not.toContain('role="progressbar"');
     expect(markup).toContain('class="skip-link"');
@@ -35,6 +40,17 @@ describe("product home", () => {
     expect(Navigation({ current: "inicio" })).toContain(
       'href="#/inicio" aria-current="page"',
     );
+  });
+
+  it("uses home navigation routes that already exist", () => {
+    const navigation = Navigation({ current: "inicio", variant: "home" });
+
+    expect(navigation).toContain('class="navigation navigation--home"');
+    expect(navigation).toContain('href="#/jornada"');
+    expect(navigation).toContain('href="#/fauna"');
+    expect(navigation).toContain('href="#/jogos/pares?origem=infantil-i"');
+    expect(navigation).toContain('href="#/educadores"');
+    expect(navigation.match(/<li>/g) ?? []).toHaveLength(6);
   });
 });
 
@@ -94,9 +110,7 @@ describe("hash router", () => {
     vi.stubGlobal("requestAnimationFrame", (callback) => callback());
 
     const unmount = mountRouter(root);
-    expect(root.innerHTML).toContain(
-      "Um convite para conhecer e cuidar do Pantanal",
-    );
+    expect(root.innerHTML).toContain("Um mundo");
     expect(documentMock.title).toContain("descubra e cuide");
 
     windowMock.location.hash = "#/infantil-i";

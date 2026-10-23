@@ -6,10 +6,37 @@ test.beforeEach(async ({ page }) => {
   await page.reload();
 });
 
+test("Home hero and age paths lead to the existing experiences", async ({
+  page,
+}) => {
+  await expect(
+    page.getByRole("heading", { name: "Um mundo para descobrir" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: /Pequenos Curiosos/ }).click();
+  await expect(page).toHaveURL(/#\/infantil-i$/);
+  await expect(
+    page.getByRole("heading", { name: "Vamos descobrir?" }),
+  ).toBeVisible();
+
+  await page.goto("/#/inicio");
+  await page.getByRole("link", { name: /Exploradores do Pantanal/ }).click();
+  await expect(page).toHaveURL(/#\/infantil-ii$/);
+  await expect(
+    page.getByRole("heading", { name: "Uma jornada de descobertas" }),
+  ).toBeVisible();
+
+  await page.goto("/#/inicio");
+  await page.getByRole("link", { name: /Começar a explorar/ }).click();
+  await expect(page).toHaveURL(/#\/explorar$/);
+  await expect(
+    page.getByRole("heading", { name: "Escolha sua aventura" }),
+  ).toBeVisible();
+});
+
 test("Infantil I explores, finishes pairs, and restores its journey after reload", async ({
   page,
 }) => {
-  await page.getByRole("link", { name: /Escolha por onde começar/ }).click();
+  await page.getByRole("link", { name: /Começar a explorar/ }).click();
   await page.locator('a[href="#/infantil-i"]').click();
   await page.getByRole("button", { name: /Explorar Água/ }).click();
   const celebration = page.locator("[data-achievement-celebration]");
@@ -98,6 +125,16 @@ test("Infantil I, Infantil II, and pairs fit narrow mobile widths", async ({
       expect(dimensions.content, `${hash} at ${width}px`).toBeLessThanOrEqual(
         dimensions.viewport,
       );
+      if (hash === "#/inicio" && width < 704) {
+        const target = await page
+          .locator(".navigation--home a")
+          .first()
+          .evaluate((element) => element.getBoundingClientRect().height);
+        expect(
+          target,
+          `home navigation target at ${width}px`,
+        ).toBeGreaterThanOrEqual(44);
+      }
     }
   }
 });

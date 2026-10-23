@@ -1,119 +1,144 @@
-import { ExperiencePanel } from "../../components/common/experience-panel.js";
+import landscapeWide from "../../assets/home/pantanal-landscape-wide.webp";
+import landscapeMobile from "../../assets/home/pantanal-landscape-mobile.webp";
+import curiousSign from "../../assets/home/pequenos-curiosos-sign.webp";
+import explorerFieldbook from "../../assets/home/exploradores-fieldbook.webp";
 import { icon } from "../../components/common/icon.js";
-import { Section } from "../../components/common/section.js";
-import { WetlandIllustration } from "../../components/common/wetland-illustration.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { SkipLink } from "../../components/common/skip-link.js";
 
-const infantilI = ExperiencePanel({
-  id: "infantil-i",
-  age: "2–5 anos",
-  title: "Infantil I",
-  description:
-    "Uma trilha visual e sensorial, com imagens, sons e escolhas simples.",
-  variant: "senses",
-  href: "#/infantil-i",
-  actionLabel: "Entrar na experiência",
-  cues: [
-    { name: "leaf", label: "Olhar" },
-    { name: "sound", label: "Ouvir" },
-    { name: "marsh", label: "Explorar" },
-  ],
-});
+const learningSteps = [
+  {
+    icon: "water",
+    title: "Observar",
+    description: "Olhar com atenção a água, as plantas e os animais.",
+  },
+  {
+    icon: "leaf",
+    title: "Descobrir",
+    description: "Conhecer os ciclos e as relações da vida pantaneira.",
+  },
+  {
+    icon: "paw",
+    title: "Brincar",
+    description: "Aprender no seu ritmo com jogos e desafios.",
+  },
+  {
+    icon: "spark",
+    title: "Cuidar",
+    description: "Entender como proteger este bioma único.",
+  },
+];
 
-const infantilII = ExperiencePanel({
-  id: "infantil-ii",
-  age: "6–10 anos",
-  title: "Infantil II",
-  description:
-    "Uma trilha para explorar o Pantanal e aprender com novas descobertas.",
-  variant: "trail",
-  href: "#/infantil-ii",
-  actionLabel: "Entrar na experiência",
-  cues: [
-    { name: "marsh", label: "Explorar" },
-    { name: "spark", label: "Descobrir" },
-    { name: "leaf", label: "Aprender" },
-  ],
-});
+function AdventureChoice({ id, name, age, action, href, image }) {
+  return `<a class="adventure-choice adventure-choice--${id}" href="${href}" aria-labelledby="${id}-name ${id}-age ${id}-action">
+    <span class="adventure-choice__art"><img src="${image}" alt="" aria-hidden="true" loading="eager" /></span>
+    <span class="adventure-choice__copy">
+      <span class="adventure-choice__age" id="${id}-age">${age}</span>
+      <span class="adventure-choice__name" id="${id}-name" role="heading" aria-level="3">${name}</span>
+      <span class="adventure-choice__action" id="${id}-action">${action} ${icon("arrow")}</span>
+    </span>
+  </a>`;
+}
 
-const experiences = Section({
-  id: "experiencias",
-  eyebrow: "Escolha sua experiência",
-  title: "Um caminho para cada idade",
-  description:
-    "Explore do seu jeito. As experiências estão sendo preparadas para cada etapa da infância.",
-  className: "experience-section",
-  content: `<div class="experience-grid">${infantilI}${infantilII}</div>`,
-});
+const choices = [
+  AdventureChoice({
+    id: "pequenos-curiosos",
+    name: "Pequenos Curiosos",
+    age: "2–5 anos",
+    action: "Brincar e descobrir",
+    href: "#/infantil-i",
+    image: curiousSign,
+  }),
+  AdventureChoice({
+    id: "exploradores",
+    name: "Exploradores do Pantanal",
+    age: "6–10 anos",
+    action: "Iniciar expedição",
+    href: "#/infantil-ii",
+    image: explorerFieldbook,
+  }),
+].join("");
 
-const about = `<section class="pantanal-section" id="sobre" tabindex="-1" aria-labelledby="pantanal-title">
-  ${Container(
-    `<div class="pantanal-section__copy">
-      <p class="eyebrow">Conheça o Pantanal</p>
-      <h2 id="pantanal-title">Um lugar de água, vida e muitas relações.</h2>
-      <p>A proposta do Pantanal Acessível convida crianças a descobrir a fauna, a flora e a presença da água na paisagem, enquanto aprendem sobre o cuidado com o bioma.</p>
-      <p>Relatos de campo em Poconé e na Transpantaneira inspiram o olhar atento para a paisagem e suas mudanças ao longo do ano.</p>
-      <a class="text-link" href="#/explorar">Conheça as experiências <span aria-hidden="true">→</span></a>
-    </div>
-    <figure class="pantanal-section__art">
-      ${WetlandIllustration()}
-      <figcaption>Ilustração provisória inspirada em água e vegetação. Os mascotes ainda serão definidos.</figcaption>
-    </figure>`,
-    "pantanal-section__inner",
-  )}
-</section>`;
-
-const learning = Section({
-  id: "aprendizado",
-  eyebrow: "Como aprendemos",
-  title: "Curiosidade que vira cuidado",
-  description:
-    "A proposta combina experiências visuais, sonoras e lúdicas para aproximar as crianças da natureza.",
-  className: "learning-section",
-  content: `<ul class="learning-path" aria-label="Jeitos de aprender">
-      <li>${icon("leaf")}<span>Explorar</span></li>
-      <li>${icon("spark")}<span>Observar</span></li>
-      <li>${icon("sound")}<span>Ouvir</span></li>
-      <li>${icon("spark")}<span>Jogar</span></li>
-      <li>${icon("leaf")}<span>Descobrir</span></li>
-      <li>${icon("marsh")}<span>Cuidar</span></li>
-    </ul>`,
-});
-
-const educators = `<section class="educator-section" id="educadores" aria-labelledby="educator-title">
-  ${Container(
-    `<div class="educator-section__mark" aria-hidden="true">${icon("marsh")}</div>
-    <div class="educator-section__copy">
-      <p class="eyebrow">Para quem ensina</p>
-      <h2 id="educator-title">A sala de aula também faz parte da descoberta.</h2>
-      <p>A proposta prevê orientações, planos de aula e materiais pedagógicos de apoio para professores e pedagogos.</p>
-    </div>
-    <a class="button button--secondary educator-section__action" href="#/educadores">Conhecer o espaço docente <span aria-hidden="true">→</span></a>`,
-    "educator-section__inner",
-  )}
-</section>`;
+const learningMarkup = learningSteps
+  .map(
+    (
+      { icon: iconName, title, description },
+      index,
+    ) => `<li class="learning-step learning-step--${index + 1}">
+      <span class="learning-step__icon" aria-hidden="true">${icon(iconName)}</span>
+      <h3>${title}</h3>
+      <p>${description}</p>
+    </li>`,
+  )
+  .join("");
 
 export function Home({ current = "inicio" } = {}) {
-  const hero = `<section class="hero" id="inicio" aria-labelledby="hero-title">
-    ${Container(
-      `<div class="hero__copy">
-        <p class="eyebrow hero__eyebrow">Pantanal Acessível</p>
-        <h1 id="hero-title" tabindex="-1">Um convite para conhecer e cuidar do Pantanal.</h1>
-        <p class="hero__intro">Uma plataforma educativa infantil para descobrir o Pantanal com curiosidade, imaginação e cuidado pela natureza.</p>
-        <a class="button button--primary hero__action" href="#/explorar">Escolha por onde começar ${icon("arrow")}</a>
-        <p class="hero__audience">Experiências para crianças de 2 a 10 anos</p>
-      </div>
-      <figure class="hero__scene">
-        <div class="hero__art">${WetlandIllustration()}</div>
-        <figcaption class="hero__art-note"><span class="hero__art-dot" aria-hidden="true"></span><span>Paisagem provisória inspirada no Pantanal</span></figcaption>
-        <span class="hero__sticker" aria-hidden="true">${icon("spark")}<span>Olhar<br />curioso</span></span>
-      </figure>`,
-      "hero__inner",
-    )}
-  </section>`;
+  return `${SkipLink()}<div class="home-page">
+    ${Header({ current, variant: "home" })}
+    <main id="conteudo">
+      <div class="home-expedition">
+        <picture class="home-expedition__landscape" aria-hidden="true">
+          <source media="(max-width: 44rem)" srcset="${landscapeMobile}" />
+          <img src="${landscapeWide}" alt="" width="1536" height="1024" fetchpriority="high" />
+        </picture>
+        <div class="home-expedition__wash" aria-hidden="true"></div>
 
-  return `${SkipLink()}${Header({ current })}<main id="conteudo">${hero}${experiences}${about}${learning}${educators}</main>
-    <footer class="site-footer">${Container(`<a class="site-footer__brand" href="#/inicio">${icon("marsh")}<span>Pantanal Acessível</span></a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p><nav aria-label="Navegação do rodapé"><a href="#/inicio">Início</a><a href="#/explorar">Experiências</a><a href="#/educadores">Educadores</a></nav>`, "site-footer__inner")}</footer>`;
+        <section class="home-hero" id="inicio" aria-labelledby="hero-title">
+          ${Container(
+            `<div class="home-hero__copy">
+            <h1 id="hero-title" tabindex="-1">Um mundo<br class="home-hero__line-break" /> para descobrir</h1>
+            <p class="home-hero__intro">Explore o Pantanal, conheça sua natureza e descubra por que esse lugar precisa ser cuidado.</p>
+            <a class="home-hero__action" href="#/explorar">Começar a explorar ${icon("arrow")}</a>
+          </div>`,
+            "home-hero__inner",
+          )}
+        </section>
+
+        <section class="home-choices" id="experiencias" aria-labelledby="experience-title">
+          ${Container(
+            `<div class="home-choices__heading"><h2 id="experience-title">Escolha sua aventura</h2></div>
+            <div class="home-choices__grid">${choices}</div>`,
+            "home-choices__inner",
+          )}
+        </section>
+      </div>
+
+      <section class="home-learning" id="aprendizado" aria-labelledby="learning-title">
+        ${Container(
+          `<p class="home-learning__eyebrow">Pantanal Acessível</p>
+          <h2 id="learning-title">Como aprendemos</h2>
+          <ol class="learning-path" aria-label="Etapas para aprender explorando">${learningMarkup}</ol>
+          <aside class="home-about" id="sobre" tabindex="-1" aria-label="Conheça o Pantanal">
+            <p>Um bioma de água, vegetação e muitas formas de vida. Cada descoberta também convida a cuidar deste lugar.</p>
+          </aside>
+          <div class="home-bottom-cta">
+            <p>Pronto para começar sua jornada pelo Pantanal?</p>
+            <a href="#/explorar">Explorar experiências ${icon("arrow")}</a>
+          </div>`,
+          "home-learning__inner",
+        )}
+      </section>
+
+      <section class="home-educators" id="educadores" aria-labelledby="educator-title">
+        ${Container(
+          `<div class="home-educators__copy">
+          <p class="eyebrow">Para quem ensina</p>
+          <h2 id="educator-title">Educadores também fazem parte da descoberta.</h2>
+          <p>Um espaço de orientações e materiais pedagógicos está sendo preparado.</p>
+        </div>
+        <a class="home-educators__link" href="#/educadores">Conhecer o espaço de educadores ${icon("arrow")}</a>`,
+          "home-educators__inner",
+        )}
+      </section>
+    </main>
+    <footer class="home-footer">
+      ${Container(
+        `<a href="#/inicio" class="home-footer__brand">Pantanal Acessível</a>
+        <p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p>
+        <nav aria-label="Navegação do rodapé"><a href="#/inicio">Início</a><a href="#/explorar">Experiências</a><a href="#/educadores">Educadores</a></nav>`,
+        "home-footer__inner",
+      )}
+    </footer>
+  </div>`;
 }

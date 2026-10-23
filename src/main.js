@@ -5,6 +5,7 @@ import "./styles/global.css";
 import "./styles/accessibility.css";
 import "./styles/animations.css";
 import "./styles/components.css";
+import "./styles/home.css";
 import "./styles/infantil-two.css";
 import "./styles/content.css";
 import "./styles/games.css";
