@@ -10,7 +10,7 @@ export function Header({ current = "", variant = "" } = {}) {
 
   return `<header class="site-header${homeVariant ? " site-header--home" : ""}">
     ${Container(
-      `<a class="brand${homeVariant ? " brand--home" : ""}" href="#/inicio" aria-label="Pantanal Acessível — início">${brand}</a>${Navigation({ current, variant })}`,
+      `<a class="brand${homeVariant ? " brand--home" : ""}" href="#/inicio">${brand}</a>${Navigation({ current, variant })}`,
       "site-header__inner",
     )}
   </header>`;

@@ -1,0 +1,17 @@
+{
+  "name": "Pantanal Acessível",
+  "short_name": "Pantanal",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf8ed",
+  "theme_color": "#205f4c",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

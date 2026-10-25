@@ -13,12 +13,25 @@
   padding-block: var(--space-2);
 }
 
+.site-header:not(.site-header--home) {
+  padding-block: 0.75rem;
+}
+
 .site-header__inner {
   display: flex;
   min-height: 3.5rem;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+}
+
+.site-header:not(.site-header--home) .site-header__inner {
+  min-height: 4rem;
+  padding: 0.25rem 0.75rem 0.25rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--palette-paper-100);
+  box-shadow: var(--shadow-card);
 }
 
 .brand {
@@ -66,6 +79,10 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.navigation__mobile {
+  display: none;
 }
 
 .navigation a {
@@ -1293,13 +1310,62 @@
     width: 100%;
   }
 
-  .navigation ul {
-    gap: 0 var(--space-1);
+  .navigation__desktop {
+    display: none !important;
   }
 
-  .navigation a {
-    min-height: 2.9rem;
-    padding-inline: 0.65rem;
+  .navigation__mobile {
+    position: relative;
+    display: block;
+    width: fit-content;
+  }
+
+  .navigation__mobile summary {
+    display: flex;
+    min-height: var(--touch-target-min);
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-small);
+    background: var(--palette-water-100);
+    color: var(--color-text);
+    font-weight: 750;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .navigation__mobile summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .navigation__mobile summary .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .navigation__mobile[open] > ul {
+    position: absolute;
+    z-index: 10;
+    inset-block-start: calc(100% + var(--space-1));
+    inset-inline-start: 0;
+    display: grid;
+    min-width: 13rem;
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .navigation__mobile a {
+    width: 100%;
+  }
+
+  .navigation__mobile summary:focus-visible,
+  .navigation__mobile a:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
   }
 
   .hero {

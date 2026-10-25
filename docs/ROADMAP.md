@@ -26,6 +26,10 @@ A Fase 8 registra IDs locais de temas visitados e jogos concluídos; seis selos 
 
 A Fase 8.5 torna painéis de jornada reativos via subscriptions com cleanup, redesenha trilha/selos e feedback, e cobre persistência/fluxos principais com Playwright e Chromium local. Nenhuma nova mecânica de jogo ou funcionalidade docente entra nesta etapa. A publicação desta revisão depende da confirmação do deployment após o push.
 
+## Refinamento de produto e QA
+
+A revisão posterior à Fase 8.5 uniformiza os destinos da navegação e inclui hub de jogos, páginas de detalhe para os quatro temas de Infantil II, página Educadores com roteiro imprimível, rota Sobre, preferências de acessibilidade e 404. Corrige foco em Explorar, remove lacunas científicas da interface pública, centraliza footer e tokens de cor da Home, inclui fontes locais Fraunces/Work Sans e metadados básicos de compartilhamento. A fonte de fauna permanece deliberadamente pequena até conteúdo e mídia serem curados e licenciados; fotografia stock não foi adicionada sem licença verificável. Playwright e axe-core foram executados em Chromium: fluxos e matriz de larguras passaram; nenhuma violação WCAG A/AA automatizada apareceu nas páginas principais.
+
 O material original também descreve uma visão em três etapas: começar pelo público infantil e mascotes; ampliar recursos de acessibilidade; e integrar com escolas/divulgação. Essa visão é contexto do projeto, não substitui os critérios técnicos deste roteiro.
 
 Autenticação, backend, banco de produção e área docente completa permanecem em fases futuras. Jogos adicionais e mecânicas além dos dois desafios existentes também não fazem parte da Fase 8.

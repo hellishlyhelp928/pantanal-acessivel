@@ -6,6 +6,8 @@ import { icon } from "../../components/common/icon.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { SkipLink } from "../../components/common/skip-link.js";
+import { Footer } from "../../components/layout/footer.js";
+import { JaguarIllustration } from "../../components/common/jaguar-illustration.js";
 
 const learningSteps = [
   {
@@ -31,8 +33,8 @@ const learningSteps = [
 ];
 
 function AdventureChoice({ id, name, age, action, href, image }) {
-  return `<a class="adventure-choice adventure-choice--${id}" href="${href}" aria-labelledby="${id}-name ${id}-age ${id}-action">
-    <span class="adventure-choice__art"><img src="${image}" alt="" aria-hidden="true" loading="eager" /></span>
+  return `<a class="adventure-choice adventure-choice--${id}" href="${href}">
+    <span class="adventure-choice__art"><img src="${image}" alt="" aria-hidden="true" loading="eager" />${id === "exploradores" ? `<span class="adventure-choice__jaguar" aria-hidden="true">${JaguarIllustration()}</span>` : ""}</span>
     <span class="adventure-choice__copy">
       <span class="adventure-choice__age" id="${id}-age">${age}</span>
       <span class="adventure-choice__name" id="${id}-name" role="heading" aria-level="3">${name}</span>
@@ -87,15 +89,15 @@ export function Home({ current = "inicio" } = {}) {
         <section class="home-hero" id="inicio" aria-labelledby="hero-title">
           ${Container(
             `<div class="home-hero__copy">
-            <h1 id="hero-title" tabindex="-1">Um mundo<br class="home-hero__line-break" /> para descobrir</h1>
-            <p class="home-hero__intro">Explore o Pantanal, conheça sua natureza e descubra por que esse lugar precisa ser cuidado.</p>
+            <h1 id="hero-title" tabindex="-1">Onde a vida<br class="home-hero__line-break" /> acompanha as águas</h1>
+            <p class="home-hero__intro">Conheça as paisagens do Pantanal, observe como a água transforma o caminho e descubra as vidas que se encontram por aqui.</p>
             <a class="home-hero__action" href="#/explorar">Começar a explorar ${icon("arrow")}</a>
           </div>`,
             "home-hero__inner",
           )}
         </section>
 
-        <section class="home-choices" id="experiencias" aria-labelledby="experience-title">
+        <section class="home-choices" id="experiencias" tabindex="-1" aria-labelledby="experience-title">
           ${Container(
             `<div class="home-choices__heading"><h2 id="experience-title">Escolha sua aventura</h2></div>
             <div class="home-choices__grid">${choices}</div>`,
@@ -109,8 +111,8 @@ export function Home({ current = "inicio" } = {}) {
           `<p class="home-learning__eyebrow">Pantanal Acessível</p>
           <h2 id="learning-title">Como aprendemos</h2>
           <ol class="learning-path" aria-label="Etapas para aprender explorando">${learningMarkup}</ol>
-          <aside class="home-about" id="sobre" tabindex="-1" aria-label="Conheça o Pantanal">
-            <p>Um bioma de água, vegetação e muitas formas de vida. Cada descoberta também convida a cuidar deste lugar.</p>
+          <aside class="home-about" aria-label="Conheça o Pantanal">
+            <p>Em Poconé e na Transpantaneira, a paisagem observada no relatório do projeto muda com a água, alternando períodos de cheia e estiagem.</p>
           </aside>
           <div class="home-bottom-cta">
             <p>Pronto para começar sua jornada pelo Pantanal?</p>
@@ -120,25 +122,18 @@ export function Home({ current = "inicio" } = {}) {
         )}
       </section>
 
-      <section class="home-educators" id="educadores" aria-labelledby="educator-title">
+        <section class="home-educators" aria-labelledby="educator-title">
         ${Container(
           `<div class="home-educators__copy">
           <p class="eyebrow">Para quem ensina</p>
           <h2 id="educator-title">Educadores também fazem parte da descoberta.</h2>
-          <p>Um espaço de orientações e materiais pedagógicos está sendo preparado.</p>
+          <p>Encontre propostas de observação e materiais para conversar sobre o Pantanal em sala.</p>
         </div>
         <a class="home-educators__link" href="#/educadores">Conhecer o espaço de educadores ${icon("arrow")}</a>`,
           "home-educators__inner",
         )}
       </section>
     </main>
-    <footer class="home-footer">
-      ${Container(
-        `<a href="#/inicio" class="home-footer__brand">Pantanal Acessível</a>
-        <p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p>
-        <nav aria-label="Navegação do rodapé"><a href="#/inicio">Início</a><a href="#/explorar">Experiências</a><a href="#/educadores">Educadores</a></nav>`,
-        "home-footer__inner",
-      )}
-    </footer>
+    ${Footer({ variant: "home" })}
   </div>`;
 }

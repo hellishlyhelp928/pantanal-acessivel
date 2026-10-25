@@ -1,6 +1,6 @@
 # Dados locais
 
-- `animals.js`: registros contextuais de fauna com dados biológicos sem validação marcados como `TBD`.
+- `animals.js`: registros contextuais de fauna; campos sem suporte nas fontes são omitidos (`null`) e não aparecem como informação ao público.
 - `pantanal-topics.js`: notas de água, vegetação, fauna e preservação com IDs para as fontes internas.
 - `content-sources.js`: catálogo de proveniência para os IDs referenciados no conteúdo.
 

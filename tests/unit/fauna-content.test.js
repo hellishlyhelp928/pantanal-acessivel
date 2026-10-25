@@ -5,7 +5,7 @@ import { pantanalTopics } from "../../src/data/pantanal-topics.js";
 import { renderRoute, routeForHash } from "../../src/router.js";
 
 describe("Pantanal educational content", () => {
-  it("keeps animal records source-linked and marks unverified fields TBD", () => {
+  it("keeps animal observations source-linked without showing unsupported fields", () => {
     expect(animals.map((animal) => animal.commonName)).toEqual([
       "Jacaré",
       "Pato selvagem",
@@ -13,10 +13,9 @@ describe("Pantanal educational content", () => {
     for (const animal of animals) {
       expect(animal.sourceIds.length).toBeGreaterThan(0);
       expect(animal.sourceIds.every((id) => contentSources[id])).toBe(true);
-      expect(animal.scientificName).toBe("TBD");
-      expect(animal.habitat).toBe("TBD");
-      expect(animal.curiosity).toBe("TBD");
-      expect(animal.conservationNote).toBe("TBD");
+      expect(animal.habitat).toBeNull();
+      expect(animal.curiosity).toBeNull();
+      expect(animal.conservationNote).toBeNull();
       expect(animal.visual.kind).toBe("project-created-svg");
       expect(animal.visual.alt).toBeTruthy();
       expect(getAnimalById(animal.id)).toBe(animal);
@@ -46,13 +45,15 @@ describe("Pantanal educational content", () => {
     expect(catalog.markup).toContain("Pato selvagem");
     expect(catalog.markup).toContain("Água e baías");
     expect(catalog.markup).toContain("Um bioma, muitas relações");
+    expect(catalog.markup).not.toContain("TBD");
+    expect(catalog.markup).not.toContain("provisória");
     expect(catalog.markup).toContain("Voltar para Infantil I");
 
     const detail = renderRoute(
       "#/fauna/jacare-registro-de-campo?origem=infantil-i",
     );
     expect(detail.route.key).toBe("fauna/jacare-registro-de-campo");
-    expect(detail.markup).toContain("A fonte não identifica a espécie");
+    expect(detail.markup).toContain("sem atribuir uma espécie");
     expect(detail.markup).toContain("Ver origem deste conteúdo");
     expect(detail.markup).toContain('href="#/fauna?origem=infantil-i"');
     expect(detail.markup).toContain("Voltar para Infantil I");
@@ -64,6 +65,6 @@ describe("Pantanal educational content", () => {
       routeForHash("#/fauna/pato-selvagem-registro-de-campo?origem=infantil-ii")
         .from,
     ).toBe("infantil-ii");
-    expect(routeForHash("#/fauna/unknown-animal").key).toBe("inicio");
+    expect(routeForHash("#/fauna/unknown-animal").key).toBe("naoEncontrado");
   });
 });

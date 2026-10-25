@@ -2,7 +2,7 @@
 
 ## Direção e princípios
 
-A primeira direção visual combina vegetação, água e terra do Pantanal com uma interface calorosa de exploração. O tom é educativo, divertido e acolhedor, com áreas de cor generosas, ilustração orgânica e controles fáceis de reconhecer. A proposta da fonte original pede comunicação visual direta e fontes grandes; as referências fotográficas documentadas são contexto, não ativos aprovados. Não há personagem, espécie mascote, nome ou lore definidos. A ilustração provisória da Home é uma paisagem abstrata e os componentes deixam espaço para mascotes futuros.
+A primeira direção visual combina vegetação, água e terra do Pantanal com uma interface calorosa de exploração. O tom é educativo, divertido e acolhedor, com áreas de cor generosas, ilustração orgânica e controles fáceis de reconhecer. A proposta da fonte original pede comunicação visual direta e fontes grandes; as referências fotográficas documentadas são contexto, não ativos aprovados. Não há personagem oficial, nome ou lore definidos. A Home usa uma paisagem ilustrada com tuiuiú e, no livro de campo, um pequeno desenho de onça criado para o projeto; essa figura não é mascote oficial.
 
 Este sistema é uma base visual aprovada na Fase 2, ainda sujeita a avaliação com crianças, docentes e responsáveis. A Home agora apresenta o produto e oferece entradas às experiências. Infantil I (2–5 anos) tem um caminho visual com escolhas simples, sem pressupor leitura; Infantil II (6–10 anos) apresenta uma trilha de exploração com perguntas curtas e maior autonomia. Uma futura área docente deve ser funcional e informativa, mantendo a paleta e a linguagem de formas.
 
@@ -24,7 +24,7 @@ Escalas `--palette-*` representam brejo, água, argila, sol, folha, creme e bran
 
 ## Tipografia
 
-Usamos pilhas de fontes de sistema, sem download ou dependência externa: títulos arredondados e amigáveis com fallback sans-serif e corpo sans-serif de alta legibilidade. `--font-size-*`, `--font-family-*`, `--font-weight-*` e `--line-height-*` definem escala fluida e hierarquia. O corpo começa confortável para leitura, títulos têm limites responsivos e linhas de texto não ficam excessivamente largas. A escolha tipográfica é provisória; testar com o público infantil antes de fixá-la.
+Fraunces Variable é usada nos títulos editoriais e Work Sans Variable no corpo e controles; ambas são empacotadas localmente via Fontsource, sem chamada a Google Fonts no runtime. `--font-size-*`, `--font-family-*`, `--font-weight-*` e `--line-height-*` definem escala fluida e hierarquia. O corpo começa confortável para leitura, títulos têm limites responsivos e linhas de texto não ficam excessivamente largas. A combinação é uma decisão visual em avaliação, não uma identidade final aprovada por pesquisa com crianças.
 
 ## Tokens e layout
 
@@ -69,9 +69,9 @@ No mobile, os temas formam um caminho vertical com alvos confortáveis; em table
 
 ### Fauna e registros educativos — fundação da Fase 6
 
-O catálogo usa uma composição de caderno de campo, com cards ilustrados, registros de origem, tópicos sobre água, vegetação, fauna e preservação, e uma ficha individual sem parede de texto. Os itens atuais (“Jacaré” e “Pato selvagem”) são observações relatadas em material acadêmico, não identificações científicas. A interface afirma esse limite junto ao conteúdo e os campos não documentados permanecem `TBD` nos dados. A trilha Infantil II pode abrir o catálogo pela parada Fauna; Infantil I revela o acesso apenas após a escolha visual Animais.
+O catálogo usa uma composição de caderno de campo, com registros de origem, tópicos sobre água, vegetação, fauna e preservação, e ficha individual sem parede de texto. Os itens (“Jacaré” e “Pato selvagem”) são observações relatadas em material acadêmico, não identificações científicas. A interface deixa esse limite claro e omite atributos que a fonte não documenta. A parada Fauna de Infantil II abre sua nota própria e encaminha ao catálogo; Infantil I revela o acesso após a escolha visual Animais.
 
-Os SVGs dos animais são formas abstratas criadas no repositório para dar corpo visual à estrutura. São placeholders, não imagens naturalistas nem mascotes definitivos. Fotos e referências visuais originais não foram reutilizadas enquanto licenças não forem confirmadas. A proveniência do conteúdo e dos ativos está em `docs/CONTENT_SOURCES.md`. O estilo específico do catálogo e sua validação com crianças são provisórios.
+Os SVGs dos animais são figuras educativas estilizadas criadas no repositório; não são identificação naturalista nem mascote definitivo. Fotos e referências visuais originais não foram reutilizadas enquanto licenças não forem confirmadas. A proveniência do conteúdo e dos assets está em `docs/CONTENT_SOURCES.md`. A falta de fotografia licenciada limita a riqueza visual das páginas internas e requer curadoria antes de ampliar a biblioteca de mídia.
 
 ### Minigames — fundação da Fase 7
 
@@ -98,6 +98,18 @@ Controles devem comunicar estados default, hover, `focus-visible`, active e disa
 ## Responsividade
 
 O layout começa em mobile, suporta mobile estreito, mobile comum, tablet, notebook e desktop. Em telas pequenas os painéis empilham e a navegação quebra sem exigir hover; em telas maiores a composição ganha colunas e margens limitadas por container. Verificar conteúdo com zoom e larguras intermediárias ao adicionar componentes.
+
+### Refinamento das páginas internas
+
+As páginas internas usam o mesmo cabeçalho em painel claro arredondado da Home, preservando uma navegação simplificada fora da página inicial. O catálogo de fauna abre como página editorial de caderno de campo: texto e paisagem SVG abstrata compartilham a faixa de entrada, com a mesma ilustração vetorial provisória usada no projeto. A paisagem é decorativa nessa posição e não comunica informação científica.
+
+A navegação pública tem os mesmos oito destinos em todas as páginas: Início, Explorar, Jornada, Fauna, Jogos, Acessibilidade, Educadores e Sobre. Jogos abre um hub com as duas atividades implementadas. Educadores oferece um roteiro de observação imprimível, sem alegar que seja uma área docente completa. Cada parada de Infantil II tem página própria com resumo atribuído às fontes, pergunta de observação, fonte e navegação entre temas. Rotas desconhecidas exibem 404. A página de acessibilidade permite alto contraste, texto maior e redução de movimento, guardando essas preferências apenas neste dispositivo.
+
+Em telas estreitas a navegação usa um menu nativo `<details>` com alvos de toque amplos, reduzindo o cabeçalho sem ocultar destinos. Em telas maiores a lista de links segue visível. O desenho da onça é um símbolo SVG decorativo de autoria do projeto e não estabelece personagem/lore.
+
+Fraunces e Work Sans são dependências locais de fonte aberta. `tokens.css` é a fonte de cores; a Home não mantém uma segunda paleta local. A aplicação mantém metadados Open Graph, canonical, favicon SVG, Web Manifest, robots e sitemap; o hash router não permite canonical/SEO independente para cada experiência.
+
+Os jogos usam uma superfície de papel quente e cartas com verso texturizado por pontos gráficos discretos; o estado real continua expresso pelo botão, texto e anúncio acessível. A coleção de selos distingue itens ainda não conquistados por superfícies coloridas suaves e conquistados por aro, marca de confirmação e elevação discreta, mantendo nome e estado textual como informação principal. Essas escolhas aprimoram a apresentação sem mudar regras, estado, conteúdo ou comportamento das experiências.
 
 ## Decisões ainda abertas
 

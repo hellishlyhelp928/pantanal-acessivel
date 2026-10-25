@@ -1,6 +1,6 @@
 # Pantanal Acessível
 
-Plataforma educativa infantil para aproximar a sala de aula do universo das crianças e convidá-las a descobrir e cuidar do Pantanal. A Home apresenta as experiências; Infantil I oferece escolhas visuais e um jogo de pares, enquanto Infantil II combina a trilha de descoberta com um desafio de observação. Uma jornada local reúne temas visitados, jogos concluídos e seis selos educativos, sem conta ou dados pessoais. O catálogo inicial de fauna apresenta registros documentados, com proveniência e limites explícitos; ainda não contém fichas biológicas revisadas. O espaço docente segue em preparação. A visão e as decisões pendentes estão em `docs/PROJECT.md` e `docs/REQUIREMENTS.md`.
+Plataforma educativa infantil para aproximar crianças do Pantanal por observação, exploração e brincadeira. Infantil I oferece escolhas visuais e um jogo de pares; Infantil II tem trilha com páginas de campo por tema e um desafio de observação. Uma jornada local reúne visitas, jogos e seis selos, sem conta ou dados pessoais. O catálogo de fauna apresenta dois registros contextualizados por fontes locais, não fichas biológicas revisadas. Educadores encontram um roteiro de observação imprimível; a área docente completa continua futura.
 
 ## Tecnologias e requisitos
 
@@ -33,14 +33,16 @@ npm run format:write
 ## Estrutura
 
 - `src/main.js` e `src/router.js`: entrada e navegação SPA por hash
-- `src/pages/`, `src/components/` e `src/games/`: Home, Infantil I e II, minigames, catálogo/fichas contextuais de fauna, Educadores em preparação e componentes reutilizáveis
+- `src/pages/`, `src/components/` e `src/games/`: Home, Infantil I e II, minigames, catálogo/fichas contextuais de fauna, Educadores, acessibilidade e componentes reutilizáveis
 - `src/styles/`: reset, tokens, tipografia, componentes, movimento e acessibilidade
 - `src/services/`: limites para storage local, progresso reativo e áudio
-- `src/data/`: registros de fauna e tópicos com IDs de fonte e campos não verificados marcados como `TBD`
+- `src/data/`: registros de fauna e tópicos com IDs de fonte; informação sem respaldo é omitida da interface
 - `tests/unit/` e `tests/e2e/`: testes de serviço/componente/rota e fluxos de navegador
 - `docs/`: visão, requisitos, arquitetura e decisões pendentes
 
 `docs/CONTENT_SOURCES.md` registra a proveniência do conteúdo e o estado dos direitos dos assets. `docs/original/` contém as fontes fornecidas e deve permanecer somente leitura.
+
+O site oferece navegação uniforme entre Home, experiências, Jornada, Fauna, Jogos, Educadores, Sobre e Acessibilidade. Rotas hash desconhecidas exibem uma página de erro. Preferências de contraste, escala de texto e movimento reduzido são locais. Fraunces e Work Sans são empacotadas localmente. A imagem de compartilhamento reutiliza a ilustração da Home; não há fotografia externa licenciada nesta versão.
 
 O progresso usa a chave local `pantanal-acessivel.progress.v2` e guarda somente IDs de temas e jogos concluídos. Conquistas são calculadas a partir dessas atividades e não são persistidas em separado; visitar um tema também representa a descoberta nessa versão, evitando dados duplicados. Na primeira leitura, atividades reconhecidas da chave anterior `pantanal-acessivel.progress.v1` são migradas e a chave legada só é removida após gravação bem-sucedida. Não são armazenados nomes, idades, escolas, contas ou identificadores pessoais. O progresso não é sincronizado entre dispositivos; se o armazenamento local estiver indisponível, funciona somente durante a sessão atual.
 

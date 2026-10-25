@@ -20,7 +20,7 @@ Não houve consulta a fontes externas nesta entrega. Nomes científicos, habitat
 
 ## Registro de conteúdo
 
-Os dois registros da interface são observações contextuais (“Jacaré” e “Pato selvagem”), não uma afirmação de que exista identificação taxonômica suficiente para uma ficha definitiva. Os campos biológicos sem suporte permanecem como `TBD` no modelo `src/data/animals.js`. Os tópicos de água, vegetação, fauna e preservação estão em `src/data/pantanal-topics.js` e cada registro mantém `sourceIds` para rastreabilidade. O arquivo de dados aponta para `docs/original/text/geografia/Trabalho de geografia Poconé - parte 3.md`.
+Os dois registros da interface são observações contextuais (“Jacaré” e “Pato selvagem”), não uma afirmação de que exista identificação taxonômica suficiente para uma ficha definitiva. Campos sem suporte ficam ausentes/nulos no modelo `src/data/animals.js` e não são apresentados como conteúdo ao público. Os tópicos de água, vegetação, fauna e preservação estão em `src/data/pantanal-topics.js` e cada registro mantém `sourceIds` para rastreabilidade. O arquivo de dados aponta para `docs/original/text/geografia/Trabalho de geografia Poconé - parte 3.md`.
 
 O desafio de Infantil II reutiliza os resumos de água e baías, vegetação e fauna do arquivo `src/data/pantanal-topics.js`; as alternativas são esses mesmos temas, e não novas afirmações factuais. O jogo visual de Infantil I reutiliza apenas os ícones de tema, sem acrescentar conteúdo científico.
 
@@ -35,3 +35,9 @@ O desafio de Infantil II reutiliza os resumos de água e baías, vegetação e f
 | Assets externos                                                                            | Nenhum                                                                             | Nenhum conteúdo visual externo foi baixado ou incorporado.                               | Não aplicável.                                                                       |
 
 Este arquivo é o registro interno de proveniência. As referências completas e limitações devem ser revistas se o conteúdo for ampliado ou convertido em fichas educativas definitivas.
+
+As quatro imagens WebP já existentes em `src/assets/home/` são ilustrações fornecidas à aplicação, não fotografias stock: `pantanal-landscape-wide.webp`, `pantanal-landscape-mobile.webp`, `pequenos-curiosos-sign.webp` e `exploradores-fieldbook.webp`. A paisagem mostra uma ave pantaneira estilizada; o livro contém uma marca de pata genérica, não uma onça identificável. A origem/licença detalhada desses arquivos não está registrada nas fontes acessíveis; o uso é herdado e autoria/licença deve ser confirmada antes de redistribuição fora deste projeto. Nenhuma fotografia stock foi incorporada.
+
+O favicon é um SVG vetorial feito no projeto e o preview social reutiliza a ilustração local da Home. Fraunces Variable e Work Sans Variable são pacotes Fontsource locais sob SIL Open Font License 1.1; não há requisição a serviço externo de fontes.
+
+`src/components/common/jaguar-illustration.js` contém um desenho vetorial decorativo de onça-pintada feito para o livro de campo na Home. É uma ilustração de autoria do projeto, não uma imagem naturalista, mascote oficial ou afirmação educativa. `public/pantanal-social.webp` é uma cópia da paisagem ilustrada já usada na Home, para permitir que clientes de redes sociais obtenham um endereço público estável.

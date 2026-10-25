@@ -2,6 +2,7 @@ import { icon } from "../../components/common/icon.js";
 import { SkipLink } from "../../components/common/skip-link.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
+import { Footer } from "../../components/layout/footer.js";
 import { ContentSourceNote } from "../../components/content/content-source-note.js";
 import { pantanalTopics } from "../../data/pantanal-topics.js";
 import { getAchievement } from "../../data/achievements.js";
@@ -53,7 +54,7 @@ function GameShell({
       <a class="game-page__back game-page__back--bottom" href="${page.href}">Sair do jogo ${icon("arrow")}</a>`,
       "game-page__container",
     )}
-  </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p><a href="#/inicio">Voltar para o início</a></div></footer>`;
+  </main>${Footer()}`;
 }
 
 function renderVisualPairs(state) {

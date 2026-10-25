@@ -8,6 +8,7 @@ import { SkipLink } from "../../components/common/skip-link.js";
 import { WetlandIllustration } from "../../components/common/wetland-illustration.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
+import { Footer } from "../../components/layout/footer.js";
 import {
   JourneyProgress,
   mountJourneyProgress,
@@ -16,8 +17,8 @@ import { progressService } from "../../services/progress/progress-service.js";
 
 const themes = pantanalTopics.map((topic) => ({
   ...topic,
-  href: topic.id === "fauna" ? "#/fauna?origem=infantil-ii" : "",
-  actionLabel: "Conhecer os animais",
+  href: `#/infantil-ii/tema/${topic.id}`,
+  actionLabel: "Abrir caderno de campo",
 }));
 
 export function InfantilIIPage() {
@@ -31,7 +32,7 @@ export function InfantilIIPage() {
         </div>
         <figure class="infantil-two__landscape">
           ${WetlandIllustration()}
-          <figcaption>Uma paisagem ilustrada provisória para acompanhar a jornada.</figcaption>
+          <figcaption>Água, vegetação e campos se encontram na paisagem pantaneira.</figcaption>
         </figure>`,
         "infantil-two__hero-inner",
       )}
@@ -45,7 +46,7 @@ export function InfantilIIPage() {
       </aside>`,
       "infantil-two__content",
     )}
-  </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p><a href="#/inicio">Voltar para o início</a></div></footer>`;
+  </main>${Footer()}`;
 }
 
 export function mountInfantilIIPage(root, progress = progressService) {

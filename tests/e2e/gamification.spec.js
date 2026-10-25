@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
 
 test.beforeEach(async ({ page }) => {
   await page.goto("/");
@@ -10,7 +11,7 @@ test("Home hero and age paths lead to the existing experiences", async ({
   page,
 }) => {
   await expect(
-    page.getByRole("heading", { name: "Um mundo para descobrir" }),
+    page.getByRole("heading", { name: /Onde a vida acompanha as águas/ }),
   ).toBeVisible();
   await page.getByRole("link", { name: /Pequenos Curiosos/ }).click();
   await expect(page).toHaveURL(/#\/infantil-i$/);
@@ -108,7 +109,7 @@ test("Infantil II records its theme and completed field-notes challenge", async 
 test("Infantil I, Infantil II, and pairs fit narrow mobile widths", async ({
   page,
 }) => {
-  for (const width of [320, 360, 390, 768, 1024, 1280]) {
+  for (const width of [320, 360, 390, 768, 1024, 1280, 1366, 1920]) {
     await page.setViewportSize({ width, height: 800 });
     for (const hash of [
       "#/inicio",
@@ -116,6 +117,15 @@ test("Infantil I, Infantil II, and pairs fit narrow mobile widths", async ({
       "#/infantil-ii",
       "#/jogos/pares",
       "#/jogos/observacao",
+      "#/jogos",
+      "#/fauna",
+      "#/educadores",
+      "#/sobre",
+      "#/acessibilidade",
+      "#/jornada",
+      "#/infantil-ii/tema/water",
+      "#/fauna/jacare-registro-de-campo",
+      "#/rota-desconhecida",
     ]) {
       await page.goto(`/${hash}`);
       const dimensions = await page.evaluate(() => ({
@@ -127,16 +137,116 @@ test("Infantil I, Infantil II, and pairs fit narrow mobile widths", async ({
       );
       if (hash === "#/inicio" && width < 704) {
         const target = await page
-          .locator(".navigation--home a")
-          .first()
+          .locator(".navigation__mobile summary")
           .evaluate((element) => element.getBoundingClientRect().height);
         expect(
           target,
           `home navigation target at ${width}px`,
         ).toBeGreaterThanOrEqual(44);
+        await page.locator(".navigation__mobile summary").click();
+        await expect(
+          page.locator('.navigation__mobile a[href="#/jogos"]'),
+        ).toBeVisible();
       }
     }
   }
+});
+
+test("the shared navigation reaches games, Educadores, and an accessible 404", async ({
+  page,
+}) => {
+  await page.getByRole("link", { name: "Jogos", exact: true }).first().click();
+  await expect(page).toHaveURL(/#\/jogos$/);
+  await expect(
+    page.getByRole("heading", { name: "Jogos do Pantanal" }),
+  ).toBeVisible();
+  await page
+    .getByRole("link", { name: "Educadores", exact: true })
+    .first()
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Leve o Pantanal para a conversa." }),
+  ).toBeVisible();
+  await page.goto("/#/rota-desconhecida");
+  await expect(
+    page.getByRole("heading", { name: "Vamos voltar para a trilha?" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Voltar ao início" }).focus();
+  await expect(
+    page.getByRole("link", { name: "Voltar ao início" }),
+  ).toBeFocused();
+  await page.goto("/#fragmento-que-nao-existe");
+  await expect(
+    page.getByRole("heading", { name: "Vamos voltar para a trilha?" }),
+  ).toBeVisible();
+});
+
+test("topic records have useful detail routes and mark the topic visited", async ({
+  page,
+}) => {
+  await page.goto("/#/infantil-ii");
+  await page.getByRole("button", { name: /Água e baías/ }).click();
+  await page
+    .getByRole("link", { name: "Abrir caderno de campo" })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/#\/infantil-ii\/tema\/water$/);
+  await expect(
+    page.getByRole("heading", { name: "Água e baías" }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/baías são descritas como pontos rasos/),
+  ).toBeVisible();
+  await page.goBack();
+  await expect(
+    page.getByRole("button", { name: /Água e baías/ }),
+  ).toHaveAttribute("aria-pressed", "false");
+});
+
+test("accessibility preferences update the page and remain local", async ({
+  page,
+}) => {
+  await page.goto("/#/acessibilidade");
+  await page.getByLabel("Alto contraste").check();
+  await page.getByLabel("Texto maior").check();
+  await page.getByLabel("Reduzir movimento").check();
+  await expect(page.locator("html")).toHaveAttribute("data-contrast", "high");
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-text-scale",
+    "large",
+  );
+  await expect(page.locator("html")).toHaveAttribute("data-motion", "reduce");
+  await page.reload();
+  await expect(page.getByLabel("Alto contraste")).toBeChecked();
+  await expect(page.getByLabel("Texto maior")).toBeChecked();
+  await expect(page.getByLabel("Reduzir movimento")).toBeChecked();
+});
+
+test("the Educadores field guide opens the browser print flow", async ({
+  page,
+}) => {
+  await page.goto("/#/educadores");
+  await page.evaluate(() => {
+    Object.defineProperty(window, "print", {
+      configurable: true,
+      value: () => {
+        window.__printRequested = true;
+      },
+    });
+  });
+  await page.getByRole("button", { name: /Imprimir este roteiro/ }).click();
+  await expect
+    .poll(() => page.evaluate(() => window.__printRequested))
+    .toBe(true);
+});
+
+test("keyboard navigation can focus the in-page Explore destination", async ({
+  page,
+}) => {
+  await page.goto("/#/inicio");
+  await page.getByRole("link", { name: /Começar a explorar/ }).click();
+  await expect(page).toHaveURL(/#\/explorar$/);
+  await expect(page.locator("#experiencias")).toBeFocused();
 });
 
 test("reduced-motion keeps the completed-seal state without its animation", async ({
@@ -163,4 +273,31 @@ test("reduced-motion keeps the completed-seal state without its animation", asyn
   await expect(
     page.getByText("Conquistada", { exact: true }).first(),
   ).toBeVisible();
+});
+
+test("primary pages have no automated WCAG A/AA violations", async ({
+  page,
+}) => {
+  for (const hash of [
+    "#/inicio",
+    "#/infantil-i",
+    "#/infantil-ii",
+    "#/infantil-ii/tema/water",
+    "#/fauna",
+    "#/fauna/jacare-registro-de-campo",
+    "#/jogos",
+    "#/educadores",
+    "#/acessibilidade",
+    "#/sobre",
+    "#/rota-desconhecida",
+  ]) {
+    await page.goto(`/${hash}`);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(
+      results.violations,
+      `${hash}: ${results.violations.map(({ id }) => id).join(", ")}`,
+    ).toEqual([]);
+  }
 });

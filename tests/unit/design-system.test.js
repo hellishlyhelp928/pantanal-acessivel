@@ -39,7 +39,8 @@ describe("design system primitives", () => {
     });
     expect(panel).toContain('aria-labelledby="test-title"');
     expect(panel).toContain('href="#/infantil-i"');
-    expect(panel).toContain("Em preparação");
+    expect(panel).toContain("Entrar");
+    expect(panel).not.toContain("Em preparação");
     expect(panel).not.toMatch(/onça|jacaré|tucano|arara/i);
   });
 });

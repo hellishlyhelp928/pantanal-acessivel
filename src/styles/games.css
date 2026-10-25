@@ -26,7 +26,8 @@
 }
 
 .game-page__back--bottom {
-  margin-top: var(--space-4);
+  width: fit-content;
+  margin-top: var(--space-2);
 }
 
 .game-page__back .icon {
@@ -59,8 +60,11 @@
   margin-inline: auto;
   padding: clamp(var(--space-3), 5vw, var(--space-6));
   border: 1px solid var(--color-border);
-  border-radius: var(--radius-large);
-  background: var(--color-surface);
+  border-radius: var(--radius-large) var(--radius-medium) var(--radius-large)
+    var(--radius-medium);
+  background:
+    radial-gradient(ellipse at 100% 0, var(--palette-sun-100), transparent 32%),
+    var(--palette-paper-100);
   box-shadow: var(--shadow-card);
 }
 
@@ -140,7 +144,8 @@
   place-items: center;
   overflow: hidden;
   border: 3px solid var(--color-border);
-  border-radius: var(--radius-large);
+  border-radius: var(--radius-large) var(--radius-large) var(--radius-small)
+    var(--radius-large);
   backface-visibility: hidden;
   background:
     radial-gradient(circle at 75% 18%, var(--palette-sun-100), transparent 38%),
@@ -149,7 +154,18 @@
 }
 
 .visual-pairs__card-back {
+  border-color: var(--palette-water-600);
   background:
+    radial-gradient(
+      circle at 22% 24%,
+      var(--palette-white) 0 0.18rem,
+      transparent 0.22rem
+    ),
+    radial-gradient(
+      circle at 78% 76%,
+      var(--palette-white) 0 0.18rem,
+      transparent 0.22rem
+    ),
     radial-gradient(
       circle at 28% 78%,
       var(--palette-leaf-100),

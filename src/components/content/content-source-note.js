@@ -2,7 +2,7 @@ import { contentSources } from "../../data/content-sources.js";
 
 export function ContentSourceNote({
   sourceIds,
-  note = "Os detalhes biológicos ainda precisam de curadoria especializada.",
+  note = "A nota é uma paráfrase do material indicado acima.",
 }) {
   const references = sourceIds.map((id) => contentSources[id]).filter(Boolean);
   if (!references.length) return "";

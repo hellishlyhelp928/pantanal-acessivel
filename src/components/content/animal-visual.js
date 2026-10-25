@@ -20,10 +20,11 @@ export function AnimalVisual({ animal, className = "" }) {
   }
 
   return `<div class="animal-visual ${className}">
-    <svg viewBox="0 0 360 220" role="img" aria-label="${animal.visual.alt}" focusable="false">
+    <svg viewBox="0 0 360 220" role="img" aria-label="${escapeHTML(animal.visual.alt)}" focusable="false">
       <path class="animal-visual__waterline" d="M20 183c40-9 70 8 111 0s73-8 108 0 66-7 101 0"/>
       ${illustration}
     </svg>
-    <span class="animal-visual__caption">Ilustração provisória</span>
+    <span class="animal-visual__caption">Ilustração educativa</span>
   </div>`;
 }
+import { escapeHTML } from "../../utils/html.js";

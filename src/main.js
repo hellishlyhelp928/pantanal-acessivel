@@ -1,3 +1,5 @@
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/work-sans";
 import "./styles/reset.css";
 import "./styles/tokens.css";
 import "./styles/typography.css";
@@ -10,7 +12,10 @@ import "./styles/infantil-two.css";
 import "./styles/content.css";
 import "./styles/games.css";
 import "./styles/progress.css";
+import "./styles/information-pages.css";
+import "./styles/accessibility-page.css";
 
+import "./services/accessibility/accessibility-preferences.js";
 import { mountRouter } from "./router.js";
 
 const app = document.querySelector("#app");

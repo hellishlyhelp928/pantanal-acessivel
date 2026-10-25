@@ -37,11 +37,52 @@
   --color-border: #c8d7ca;
   --color-disabled-surface: #e6e8e2;
   --color-disabled-text: #59635d;
+  --color-tint-border: color-mix(
+    in srgb,
+    var(--palette-marsh-950) 18%,
+    transparent
+  );
+  --color-tint-clay: color-mix(
+    in srgb,
+    var(--palette-clay-700) 25%,
+    transparent
+  );
+  --color-overlay-paper: color-mix(
+    in srgb,
+    var(--palette-paper-100) 91%,
+    transparent
+  );
+  --color-overlay-paper-soft: color-mix(
+    in srgb,
+    var(--palette-paper-100) 85%,
+    transparent
+  );
+  --color-overlay-sun-soft: color-mix(
+    in srgb,
+    var(--palette-sun-100) 13%,
+    transparent
+  );
+  --color-overlay-sun-faint: color-mix(
+    in srgb,
+    var(--palette-sun-100) 6%,
+    transparent
+  );
+  --color-overlay-marsh: color-mix(
+    in srgb,
+    var(--palette-marsh-950) 22%,
+    transparent
+  );
+  --color-shadow-soft: color-mix(
+    in srgb,
+    var(--palette-marsh-950) 10%,
+    transparent
+  );
 
-  /* Typography: system fonts keep text readable without downloads. */
+  /* Typography: open variable fonts are bundled locally for reliable rendering. */
   --font-family-base:
-    system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-family-display: var(--font-family-base);
+    "Work Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --font-family-display: "Fraunces", Georgia, serif;
   --font-size-caption: 0.875rem;
   --font-size-body: 1rem;
   --font-size-lead: clamp(1.125rem, 2vw, 1.375rem);

@@ -1,0 +1,109 @@
+html[data-text-scale="large"] {
+  font-size: 112.5%;
+}
+
+html[data-contrast="high"] {
+  --color-text: var(--palette-marsh-950);
+  --color-text-muted: var(--palette-marsh-950);
+  --color-border: var(--palette-marsh-950);
+  --color-disabled-text: var(--palette-marsh-950);
+  --color-disabled-surface: var(--palette-white);
+}
+
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+.accessibility-page {
+  min-height: 70vh;
+  padding-block: var(--space-5) var(--space-8);
+  background: var(--color-background);
+}
+
+.accessibility-page__container {
+  max-width: var(--container-reading);
+}
+
+.accessibility-page__heading h1 {
+  font-size: var(--font-size-h2);
+}
+
+.accessibility-page__heading .eyebrow {
+  margin-bottom: var(--space-2);
+  color: var(--color-secondary);
+}
+
+.accessibility-page__heading > p:last-child {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lead);
+}
+
+.accessibility-settings {
+  margin-top: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.accessibility-settings__row {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.65fr) minmax(0, 1.35fr);
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+  padding-block: var(--space-3);
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.accessibility-settings__row legend {
+  float: left;
+  width: 100%;
+  font-weight: 800;
+}
+
+.accessibility-settings__row p {
+  color: var(--color-text-muted);
+}
+
+.accessibility-settings__row label {
+  display: flex;
+  min-height: var(--touch-target-min);
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.accessibility-settings__row input {
+  width: 1.35rem;
+  height: 1.35rem;
+  accent-color: var(--color-primary-strong);
+}
+
+.accessibility-settings > .button {
+  margin-top: var(--space-3);
+}
+
+.accessibility-settings__status {
+  min-height: 1.5em;
+  margin-top: var(--space-2);
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+@media (max-width: 35rem) {
+  .accessibility-settings__row {
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+  }
+}

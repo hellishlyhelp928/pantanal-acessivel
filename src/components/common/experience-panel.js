@@ -26,7 +26,6 @@ export function ExperiencePanel({
       <h3 id="${id}-title">${title}</h3>
       <p>${description}</p>
       <ul class="experience-panel__cues">${cueMarkup}</ul>
-      <span class="experience-panel__placeholder">Em preparação</span>
       ${actionMarkup}`;
 
   return Card({

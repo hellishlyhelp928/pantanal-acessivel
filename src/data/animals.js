@@ -2,41 +2,40 @@ export const animals = [
   {
     id: "jacare-registro-de-campo",
     commonName: "Jacaré",
-    scientificName: "TBD",
     category: "Fauna — observação registrada",
-    habitat: "TBD",
+    habitat: null,
     shortDescription:
       "O relatório da visita registra jacarés entre os animais observados em pontos de acúmulo de água na Transpantaneira.",
-    curiosity: "TBD",
-    conservationNote: "TBD",
+    curiosity: null,
+    conservationNote: null,
     sourceIds: ["geography-pocone-part-3"],
     visual: {
       assetId: "jacare-abstrato",
       kind: "project-created-svg",
-      alt: "Ilustração abstrata provisória de um jacaré; o relatório não identifica a espécie.",
-      status: "provisório; não é retrato de espécie identificada",
+      alt: "Ilustração educativa de um jacaré; o relatório não identifica a espécie.",
+      status:
+        "Ilustração criada pelo projeto; não representa uma espécie identificada",
     },
-    contentStatus: "registro contextual; ficha biológica pendente de curadoria",
+    contentStatus: "registro contextual citado em fonte do projeto",
   },
   {
     id: "pato-selvagem-registro-de-campo",
     commonName: "Pato selvagem",
-    scientificName: "TBD",
     category: "Fauna — observação registrada",
-    habitat: "TBD",
+    habitat: null,
     shortDescription:
       "O relatório da visita cita a observação de um pato selvagem, sem identificar a espécie.",
-    curiosity: "TBD",
-    conservationNote: "TBD",
+    curiosity: null,
+    conservationNote: null,
     sourceIds: ["geography-pocone-part-3"],
     visual: {
       assetId: "ave-abstrata",
       kind: "project-created-svg",
-      alt: "Ilustração abstrata provisória de uma ave aquática; a espécie não foi identificada no relatório.",
-      status: "provisório; não é retrato de espécie identificada",
+      alt: "Ilustração educativa de uma ave aquática; o relatório não identifica a espécie.",
+      status:
+        "Ilustração criada pelo projeto; não representa uma espécie identificada",
     },
-    contentStatus:
-      "registro contextual; identificação específica pendente de curadoria",
+    contentStatus: "registro contextual citado em fonte do projeto",
   },
 ];
 

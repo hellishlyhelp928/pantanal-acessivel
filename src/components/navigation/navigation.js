@@ -1,32 +1,25 @@
-const links = [
-  { key: "inicio", label: "Início", href: "#/inicio" },
-  { key: "explorar", label: "Explorar", href: "#/explorar" },
-  { key: "educadores", label: "Educadores", href: "#/educadores" },
-  { key: "sobre", label: "Sobre", href: "#/sobre" },
-];
+import { icon } from "../common/icon.js";
 
-const homeLinks = [
+const links = [
   { key: "inicio", label: "Início", href: "#/inicio" },
   { key: "explorar", label: "Explorar", href: "#/explorar" },
   { key: "jornada", label: "Jornada", href: "#/jornada" },
   { key: "fauna", label: "Fauna", href: "#/fauna" },
+  { key: "jogos", label: "Jogos", href: "#/jogos" },
   {
-    key: "jogos",
-    label: "Jogos",
-    href: "#/jogos/pares?origem=infantil-i",
+    key: "acessibilidade",
+    label: "Acessibilidade",
+    href: "#/acessibilidade",
   },
   { key: "educadores", label: "Educadores", href: "#/educadores" },
+  { key: "sobre", label: "Sobre", href: "#/sobre" },
 ];
 
 export function Navigation({ current = "", variant = "" } = {}) {
-  const items = (variant === "home" ? homeLinks : links)
+  const items = links
     .map(({ key, label, href }) => {
       const currentState =
-        current === key
-          ? ["explorar", "sobre"].includes(key)
-            ? "location"
-            : "page"
-          : "";
+        current === key ? (key === "explorar" ? "location" : "page") : "";
       const currentAttribute = currentState
         ? ` aria-current="${currentState}"`
         : "";
@@ -34,7 +27,9 @@ export function Navigation({ current = "", variant = "" } = {}) {
     })
     .join("");
 
-  return `<nav class="navigation${variant === "home" ? " navigation--home" : ""}" aria-label="Navegação principal">
-    <ul>${items}</ul>
+  const home = variant === "home";
+  return `<nav class="navigation${home ? " navigation--home" : ""}" aria-label="Navegação principal">
+    <ul class="navigation__desktop">${items}</ul>
+    <details class="navigation__mobile"><summary>${icon("menu")}<span>Menu</span></summary><ul>${items}</ul></details>
   </nav>`;
 }

@@ -9,11 +9,12 @@ describe("product home", () => {
   it("introduces the product, its audiences, and its learning approach", () => {
     const markup = Home();
 
-    expect(markup).toContain("Um mundo");
+    expect(markup).toContain("Onde a vida");
     expect(markup).toContain("Escolha sua aventura");
     expect(markup).toContain("Pequenos Curiosos");
     expect(markup).toContain("Exploradores do Pantanal");
-    expect(markup).toContain("Conheça o Pantanal");
+    expect(markup).toContain("Ilustração educativa de uma onça-pintada");
+    expect(markup).toContain("paisagens do Pantanal");
     expect(markup).toContain("Como aprendemos");
     expect(markup).toContain("Educadores também fazem parte");
     expect(markup).toContain('href="#/infantil-i"');
@@ -36,7 +37,7 @@ describe("product home", () => {
     expect(navigation).toContain('href="#/explorar" aria-current="location"');
     expect(navigation).toContain('href="#/educadores"');
     expect(navigation).toContain('href="#/sobre"');
-    expect(navigation.match(/<li>/g) ?? []).toHaveLength(4);
+    expect(navigation.match(/<li>/g) ?? []).toHaveLength(16);
     expect(Navigation({ current: "inicio" })).toContain(
       'href="#/inicio" aria-current="page"',
     );
@@ -48,9 +49,9 @@ describe("product home", () => {
     expect(navigation).toContain('class="navigation navigation--home"');
     expect(navigation).toContain('href="#/jornada"');
     expect(navigation).toContain('href="#/fauna"');
-    expect(navigation).toContain('href="#/jogos/pares?origem=infantil-i"');
+    expect(navigation).toContain('href="#/jogos"');
     expect(navigation).toContain('href="#/educadores"');
-    expect(navigation.match(/<li>/g) ?? []).toHaveLength(6);
+    expect(navigation.match(/<li>/g) ?? []).toHaveLength(16);
   });
 });
 
@@ -59,10 +60,12 @@ describe("hash router", () => {
     ["", "inicio", undefined],
     ["#/inicio", "inicio", undefined],
     ["#/explorar", "explorar", "experiencias"],
-    ["#/sobre", "sobre", "sobre"],
+    ["#/sobre", "sobre", undefined],
     ["#/infantil-i", "infantil-i", undefined],
     ["#/infantil-ii", "infantil-ii", undefined],
     ["#/educadores", "educadores", undefined],
+    ["#/jogos", "jogos", undefined],
+    ["#/acessibilidade", "acessibilidade", undefined],
   ])("resolves %s to the %s page", (hash, key, anchor) => {
     const route = routeForHash(hash);
     expect(route.key).toBe(key);
@@ -110,7 +113,7 @@ describe("hash router", () => {
     vi.stubGlobal("requestAnimationFrame", (callback) => callback());
 
     const unmount = mountRouter(root);
-    expect(root.innerHTML).toContain("Um mundo");
+    expect(root.innerHTML).toContain("Onde a vida");
     expect(documentMock.title).toContain("descubra e cuide");
 
     windowMock.location.hash = "#/infantil-i";
@@ -131,15 +134,49 @@ describe("hash router", () => {
     expect(windowMock.removeEventListener).toHaveBeenCalledOnce();
   });
 
-  it("renders the Educadores placeholder with a home link", () => {
+  it("renders a useful Educadores guide with a home link", () => {
     const hash = "#/educadores";
-    const text = "professores e pedagogos";
-    const status = "está sendo preparada";
+    const text = "Leve o Pantanal para a conversa.";
+    const activity = "Olhar, perguntar, relacionar";
     const { markup } = renderRoute(hash);
 
     expect(markup).toContain(text);
-    expect(markup).toContain(status);
+    expect(markup).toContain(activity);
+    expect(markup).toContain("data-print-guide");
     expect(markup).toContain('href="#/inicio"');
     expect(markup).toContain('class="skip-link"');
+  });
+
+  it("provides a games hub, topic details, accessibility settings, and a 404", () => {
+    expect(renderRoute("#/jogos").markup).toContain("Jogos do Pantanal");
+    expect(renderRoute("#/infantil-ii/tema/water").markup).toContain(
+      "Água e baías",
+    );
+    expect(renderRoute("#/acessibilidade").markup).toContain(
+      "Ajuste a leitura ao seu jeito.",
+    );
+    expect(renderRoute("#/rota-que-nao-existe").markup).toContain(
+      "Esse caminho não está disponível",
+    );
+  });
+
+  it("does not expose development placeholders on public routes", () => {
+    const paths = [
+      "#/inicio",
+      "#/infantil-i",
+      "#/infantil-ii",
+      "#/infantil-ii/tema/water",
+      "#/fauna",
+      "#/jogos",
+      "#/educadores",
+      "#/acessibilidade",
+      "#/sobre",
+      "#/rota-inexistente",
+    ];
+    for (const path of paths) {
+      expect(renderRoute(path).markup).not.toMatch(
+        /\bTBD\b|provisóri[oa]|em preparação|está sendo preparada/i,
+      );
+    }
   });
 });

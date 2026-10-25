@@ -6,8 +6,11 @@ import { ContentSourceNote } from "../../components/content/content-source-note.
 import { TopicCard } from "../../components/content/topic-card.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
+import { Footer } from "../../components/layout/footer.js";
 import { SkipLink } from "../../components/common/skip-link.js";
+import { WetlandIllustration } from "../../components/common/wetland-illustration.js";
 import { icon } from "../../components/common/icon.js";
+import { escapeHTML } from "../../utils/html.js";
 
 const origins = {
   "infantil-i": { href: "#/infantil-i", label: "Infantil I" },
@@ -26,7 +29,7 @@ function Breadcrumbs({ current, from }) {
 }
 
 function SourceContext() {
-  return `<p class="fauna-page__source-context">Os textos contam o que está registrado nas fontes do projeto. Eles não substituem uma ficha científica revisada.</p>`;
+  return `<p class="fauna-page__source-context">Cada nota indica sua origem. Os desenhos são representações educativas e não identificam espécies.</p>`;
 }
 
 export function FaunaCatalogPage({ from = "" } = {}) {
@@ -34,9 +37,12 @@ export function FaunaCatalogPage({ from = "" } = {}) {
     ${Container(
       `${Breadcrumbs({ current: "Animais", from })}
       <header class="fauna-page__heading">
-        <p class="eyebrow">Caderno de campo</p>
-        <h1 tabindex="-1">Animais do Pantanal</h1>
-        <p>Conheça registros citados nos materiais do projeto. Por enquanto, temos poucas observações e algumas identificações ainda precisam de pesquisa.</p>
+        <div class="fauna-page__heading-copy">
+          <p class="eyebrow">Caderno de campo</p>
+          <h1 tabindex="-1">Animais do Pantanal</h1>
+          <p>Abra o caderno de campo e conheça observações citadas nos materiais do projeto.</p>
+        </div>
+        <div class="fauna-page__heading-art" aria-hidden="true">${WetlandIllustration()}</div>
       </header>
       <section class="fauna-page__animal-section" aria-labelledby="fauna-list-title">
         <div class="fauna-page__section-heading"><p class="eyebrow">Registros disponíveis</p><h2 id="fauna-list-title">Quem apareceu no relatório?</h2></div>
@@ -50,7 +56,7 @@ export function FaunaCatalogPage({ from = "" } = {}) {
       <a class="fauna-page__return" href="${returnExperience(from).href}">Voltar para ${returnExperience(from).label} ${icon("arrow")}</a>`,
       "fauna-page__container",
     )}
-  </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p><a href="#/inicio">Voltar para o início</a></div></footer>`;
+  </main>${Footer()}`;
 }
 
 export function AnimalDetailPage({ animal, from = "" } = {}) {
@@ -69,9 +75,9 @@ export function AnimalDetailPage({ animal, from = "" } = {}) {
         <div class="animal-detail__visual-wrap">${AnimalVisual({ animal, className: "animal-detail__visual" })}<span class="animal-detail__status">Registro de observação</span></div>
         <div class="animal-detail__copy">
           <p class="eyebrow">Fauna <span aria-hidden="true">·</span> Pantanal</p>
-          <h1 tabindex="-1">${animal.commonName}</h1>
-          <p class="animal-detail__description">${animal.shortDescription}</p>
-          <p class="animal-detail__caveat">A fonte não identifica a espécie nem descreve alimentação, comportamento ou estado de conservação. Esses dados ficam em pesquisa.</p>
+          <h1 tabindex="-1">${escapeHTML(animal.commonName)}</h1>
+          <p class="animal-detail__description">${escapeHTML(animal.shortDescription)}</p>
+          <p class="animal-detail__caveat">O registro conta o que foi observado, sem atribuir uma espécie ou características que a fonte não informa.</p>
           ${sourceNote}
         </div>
       </article>
@@ -79,5 +85,5 @@ export function AnimalDetailPage({ animal, from = "" } = {}) {
       <a class="animal-detail-page__experience" href="${returnExperience(from).href}">Voltar para ${returnExperience(from).label}</a>`,
       "animal-detail-page__container",
     )}
-  </main><footer class="site-footer"><div class="container site-footer__inner"><a class="site-footer__brand" href="#/inicio">Pantanal Acessível</a><p>Uma proposta educativa para descobrir e cuidar do Pantanal.</p><a href="#/inicio">Voltar para o início</a></div></footer>`;
+  </main>${Footer()}`;
 }

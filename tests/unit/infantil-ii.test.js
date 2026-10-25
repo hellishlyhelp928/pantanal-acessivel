@@ -21,7 +21,7 @@ describe("Infantil II discovery journey", () => {
     expect(markup).toContain('aria-pressed="false"');
     expect(markup).toContain('aria-controls="infantil-two-trail-detail"');
     expect(markup).toContain('data-trail-session role="status"');
-    expect(markup).toContain('href="#/fauna?origem=infantil-ii"');
+    expect(markup).toContain('href="#/infantil-ii/tema/fauna"');
     expect(markup).toContain("Pular para o conteúdo");
     expect(markup).not.toMatch(/autoplay|<audio|<video|ranking|pontuação/i);
   });
