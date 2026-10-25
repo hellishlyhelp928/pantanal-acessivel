@@ -11,7 +11,7 @@ O roteador atualiza página, título e descrição, restaura foco no título em 
 - `src/pages/home/home.js`: Home pública com proposta, experiências, conteúdo editorial breve, filosofia de aprendizagem e chamada à área docente.
 - `src/pages/infantil-i/infantil-i-page.js`: experiência visual inicial de Infantil I, com escolhas de exploração, paisagem abstrata e selos locais resumidos.
 - `src/pages/infantil-ii/infantil-ii-page.js`: página de jornada exploratória para Infantil II, com perguntas de observação curtas.
-- `src/pages/educators/educators-page.js`: roteiro de conversa com observações atribuídas ao relatório de Poconé/Transpantaneira e impressão pelo navegador; ainda não é uma área docente completa.
+- `src/pages/educators/educators-page.js`: área docente com orientações por faixa etária, sugestões de mediação, roteiro imprimível, índice dos recursos disponíveis e itens que aguardam curadoria.
 - `src/pages/games/games-hub-page.js`: entrada compartilhada que encaminha para os dois jogos existentes.
 - `src/pages/accessibility/accessibility-page.js`: controles funcionais de contraste, escala de texto e movimento reduzido.
 - `src/pages/about/about-page.js` e `src/pages/not-found-page.js`: apresentação editorial do projeto e rota de erro.

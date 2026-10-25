@@ -12,7 +12,7 @@
 | 7    | Jogos                                        | Implementada; publicação pendente de verificação |
 | 8    | Gamificação                                  | Implementada; publicação pendente de verificação |
 | 8.5  | Refinamento visual, UX e feedback            | Implementada; publicação pendente de verificação |
-| 9    | Área docente                                 | Futura                                           |
+| 9    | Área docente                                 | Concluída                                        |
 | 10   | Backend                                      | Futuro                                           |
 | 11   | Acessibilidade, testes, performance e deploy | Evolução contínua e etapas futuras               |
 
@@ -25,6 +25,8 @@ A Fase 7 adiciona um jogo visual de pares para Infantil I e uma atividade de ass
 A Fase 8 registra IDs locais de temas visitados e jogos concluídos; seis selos são derivados dessas atividades. O armazenamento v2 migra `visitedTopics` e `completedGames` válidos da v1, sem conservar `discoveries` redundante ou `achievements` como fonte independente. Nenhum dado pessoal é armazenado. Não há conta, XP, ranking, sincronização ou pontuação. Se `localStorage` estiver indisponível, o estado funciona apenas durante a sessão. A publicação depende da validação do deployment após push.
 
 A Fase 8.5 torna painéis de jornada reativos via subscriptions com cleanup, redesenha trilha/selos e feedback, e cobre persistência/fluxos principais com Playwright e Chromium local. Nenhuma nova mecânica de jogo ou funcionalidade docente entra nesta etapa. A publicação desta revisão depende da confirmação do deployment após o push.
+
+A Fase 9 oferece orientações para usar Infantil I e II, sugestões de mediação ligadas ao conteúdo existente, roteiro de conversa imprimível, índice de experiências/jogos/fauna/jornada e indicação de materiais que aguardam curadoria. A página não adiciona login, dados de turma, planos de aula validados nem PDFs sem direitos confirmados.
 
 ## Refinamento de produto e QA
 

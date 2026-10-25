@@ -165,8 +165,17 @@ test("the shared navigation reaches games, Educadores, and an accessible 404", a
     .first()
     .click();
   await expect(
-    page.getByRole("heading", { name: "Leve o Pantanal para a conversa." }),
+    page.getByRole("heading", {
+      name: "Planeje uma conversa com o Pantanal.",
+    }),
   ).toBeVisible();
+  await page.getByRole("link", { name: "Experiências por idade" }).click();
+  await expect(page).toHaveURL(/#educators-experiences$/);
+  await expect(
+    page.getByRole("heading", {
+      name: "Duas experiências, jeitos diferentes de explorar",
+    }),
+  ).toBeInViewport();
   await page.goto("/#/rota-desconhecida");
   await expect(
     page.getByRole("heading", { name: "Vamos voltar para a trilha?" }),
@@ -238,6 +247,10 @@ test("the Educadores field guide opens the browser print flow", async ({
   await expect
     .poll(() => page.evaluate(() => window.__printRequested))
     .toBe(true);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".educators-page__printable")).toBeVisible();
+  await expect(page.locator(".educators-page__hero")).toBeHidden();
+  await page.emulateMedia({ media: "screen" });
 });
 
 test("keyboard navigation can focus the in-page Explore destination", async ({

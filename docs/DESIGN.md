@@ -105,6 +105,8 @@ As páginas internas usam o mesmo cabeçalho em painel claro arredondado da Home
 
 A navegação pública tem os mesmos oito destinos em todas as páginas: Início, Explorar, Jornada, Fauna, Jogos, Acessibilidade, Educadores e Sobre. Jogos abre um hub com as duas atividades implementadas. Educadores oferece um roteiro de observação imprimível, sem alegar que seja uma área docente completa. Cada parada de Infantil II tem página própria com resumo atribuído às fontes, pergunta de observação, fonte e navegação entre temas. Rotas desconhecidas exibem 404. A página de acessibilidade permite alto contraste, texto maior e redução de movimento, guardando essas preferências apenas neste dispositivo.
 
+A área docente usa composição editorial mais sóbria que as experiências infantis: anotação de campo, orientações separadas por público, sequência de mediação e índice de materiais em linhas. O roteiro tem folha imprimível própria. Uma nota final separa claramente recursos presentes do que ainda aguarda revisão curricular, de conteúdo e de direitos.
+
 Em telas estreitas a navegação usa um menu nativo `<details>` com alvos de toque amplos, reduzindo o cabeçalho sem ocultar destinos. Em telas maiores a lista de links segue visível. O desenho da onça é um símbolo SVG decorativo de autoria do projeto e não estabelece personagem/lore.
 
 Fraunces e Work Sans são dependências locais de fonte aberta. `tokens.css` é a fonte de cores; a Home não mantém uma segunda paleta local. A aplicação mantém metadados Open Graph, canonical, favicon SVG, Web Manifest, robots e sitemap; o hash router não permite canonical/SEO independente para cada experiência.

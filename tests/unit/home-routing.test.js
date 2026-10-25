@@ -136,13 +136,16 @@ describe("hash router", () => {
 
   it("renders a useful Educadores guide with a home link", () => {
     const hash = "#/educadores";
-    const text = "Leve o Pantanal para a conversa.";
-    const activity = "Olhar, perguntar, relacionar";
+    const text = "Planeje uma conversa com o Pantanal.";
+    const activity = "Observar, perguntar, relacionar";
     const { markup } = renderRoute(hash);
 
     expect(markup).toContain(text);
     expect(markup).toContain(activity);
     expect(markup).toContain("data-print-guide");
+    expect(markup).toContain("Recursos disponíveis no site");
+    expect(markup).toContain("Planos de aula completos");
+    expect(markup).toContain('href="#/jornada"');
     expect(markup).toContain('href="#/inicio"');
     expect(markup).toContain('class="skip-link"');
   });

@@ -95,7 +95,7 @@ const routes = {
     nav: "educadores",
     title: "Educadores — Pantanal Acessível",
     description:
-      "Roteiro de observação e apoio para conversar sobre o Pantanal em sala de aula.",
+      "Orientações para usar as experiências do Pantanal Acessível, sugestões de mediação e um roteiro de conversa imprimível.",
   },
   jogos: {
     page: GamesHubPage,

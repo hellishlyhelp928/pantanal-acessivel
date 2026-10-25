@@ -1,6 +1,6 @@
 # Pantanal Acessível
 
-Plataforma educativa infantil para aproximar crianças do Pantanal por observação, exploração e brincadeira. Infantil I oferece escolhas visuais e um jogo de pares; Infantil II tem trilha com páginas de campo por tema e um desafio de observação. Uma jornada local reúne visitas, jogos e seis selos, sem conta ou dados pessoais. O catálogo de fauna apresenta dois registros contextualizados por fontes locais, não fichas biológicas revisadas. Educadores encontram um roteiro de observação imprimível; a área docente completa continua futura.
+Plataforma educativa infantil para aproximar crianças do Pantanal por observação, exploração e brincadeira. Infantil I oferece escolhas visuais e um jogo de pares; Infantil II tem trilha com páginas de campo por tema e um desafio de observação. Uma jornada local reúne visitas, jogos e seis selos, sem conta ou dados pessoais. O catálogo de fauna apresenta dois registros contextualizados por fontes locais, não fichas biológicas revisadas. A área docente orienta o uso das experiências, oferece sugestões de mediação e um roteiro imprimível; planos de aula completos, PDFs e alinhamento curricular ainda dependem de curadoria.
 
 ## Tecnologias e requisitos
 
