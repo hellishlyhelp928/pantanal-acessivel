@@ -14,6 +14,7 @@ import "./styles/games.css";
 import "./styles/progress.css";
 import "./styles/information-pages.css";
 import "./styles/accessibility-page.css";
+import "./styles/editorial.css";
 
 import "./services/accessibility/accessibility-preferences.js";
 import { mountRouter } from "./router.js";

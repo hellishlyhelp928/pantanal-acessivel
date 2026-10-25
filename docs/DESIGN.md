@@ -121,3 +121,11 @@ Os jogos usam uma superfície de papel quente e cartas com verso texturizado por
 - Tratamento visual e navegação da futura área docente.
 - Ilustrações e fotografias finais, com origem, licenças e direitos confirmados.
 - Validação dos selos e do resumo de progresso com crianças, famílias e docentes.
+
+## Fase 9.5 — direção editorial e natureza
+
+A composição passa a usar margens editoriais, placas de observação grandes, papel de campo, separadores finos e menos superfícies elevadas. A paleta foi recalibrada em `tokens.css`: verde de margem, azul de água, argila, palha e céu. Fraunces e Work Sans continuam locais. `editorial.css` é a camada final compartilhada de composição por domínio; não muda contratos dos componentes, rotas ou estado. Seus estilos são limitados à tela para preservar a folha docente de impressão.
+
+Infantil I tem fundo de céu e cena ampliada com os dois SVGs educativos existentes, sem novos fatos ou áudio. A seleção continua nos botões nativos grandes; figuras decorativas não duplicam anúncios. Infantil II abre uma composição editorial com ilustração panorâmica recortada, notas de campo e paradas em papel. A Jornada usa um rio conceitual contínuo entre ilhas, sem coordenadas geográficas. Fauna organiza pranchas grandes assimétricas; jogos usam mesa de brincadeira e folha de observação; Educadores mantém sobriedade editorial. Nenhuma regra ou persistência foi alterada.
+
+Fotografia real permanece pendente: o acesso à fonte externa foi bloqueado e nenhuma licença pôde ser verificada. `src/assets/photography/README.md` documenta os espaços, cortes e requisitos de aquisição. A mídia atual continua sendo ilustração, não fotografia nem identificação naturalista. O redesign não substitui avaliação com crianças/docentes ou curadoria de mídia.

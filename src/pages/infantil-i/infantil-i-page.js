@@ -1,3 +1,5 @@
+import { AnimalVisual } from "../../components/content/animal-visual.js";
+import { animals } from "../../data/animals.js";
 import { icon } from "../../components/common/icon.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
@@ -47,6 +49,7 @@ function ExplorationChoices() {
 
 function Scene() {
   return `<div class="infantil-one__scene" data-scene="welcome" aria-hidden="true">
+    <div class="infantil-one__scene-animals">${animals.map((animal) => AnimalVisual({ animal, className: "infantil-one__scene-animal" })).join("")}</div>
     <span class="infantil-one__scene-sun"></span>
     <span class="infantil-one__scene-hill"></span>
     <span class="infantil-one__scene-water"></span>

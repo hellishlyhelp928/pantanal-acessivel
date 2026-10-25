@@ -2,21 +2,21 @@
   color-scheme: light;
 
   /* Palette: marsh, river, clay and dry-season light. */
-  --palette-marsh-950: #153b31;
-  --palette-marsh-800: #205f4c;
-  --palette-marsh-600: #33806a;
-  --palette-water-800: #15566a;
-  --palette-water-600: #287b8b;
-  --palette-water-100: #dceff0;
-  --palette-clay-700: #8b452f;
-  --palette-clay-600: #a85a25;
-  --palette-clay-100: #f3e2d5;
-  --palette-paper-100: #fff4df;
-  --palette-sky-100: #d9eff0;
-  --palette-sun-500: #f2bd4e;
-  --palette-sun-100: #fff0c2;
-  --palette-leaf-100: #e7f0e4;
-  --palette-cream-100: #fbf8ed;
+  --palette-marsh-950: #183c36;
+  --palette-marsh-800: #28584a;
+  --palette-marsh-600: #62836a;
+  --palette-water-800: #245a68;
+  --palette-water-600: #438b99;
+  --palette-water-100: #deece9;
+  --palette-clay-700: #85452e;
+  --palette-clay-600: #a84d24;
+  --palette-clay-100: #ecddce;
+  --palette-paper-100: #f6edda;
+  --palette-sky-100: #dae9e8;
+  --palette-sun-500: #e6ac3e;
+  --palette-sun-100: #f5e6b7;
+  --palette-leaf-100: #e1e7d7;
+  --palette-cream-100: #f4f1e7;
   --palette-white: #ffffff;
   --palette-danger-800: #9d2e25;
 
@@ -105,6 +105,12 @@
   --container-wide: 76rem;
   --page-gutter: clamp(1rem, 4vw, 2.5rem);
   --touch-target-min: 2.75rem;
+
+  /* Editorial materials: floodplain light, field paper and ink. */
+  --surface-field-paper: var(--palette-paper-100);
+  --rule-field: 1px solid var(--color-border);
+  --shadow-paper: 0.3rem 0.4rem 0 var(--color-tint-border);
+  --radius-sheet: 0.2rem;
 
   /* Shape and depth. */
   --radius-small: 0.75rem;

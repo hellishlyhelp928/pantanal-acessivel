@@ -43,3 +43,7 @@ As quatro imagens WebP já existentes em `src/assets/home/` são ilustrações f
 O favicon é um SVG vetorial feito no projeto e o preview social reutiliza a ilustração local da Home. Fraunces Variable e Work Sans Variable são pacotes Fontsource locais sob SIL Open Font License 1.1; não há requisição a serviço externo de fontes.
 
 `src/components/common/jaguar-illustration.js` contém um desenho vetorial decorativo de onça-pintada feito para o livro de campo na Home. É uma ilustração de autoria do projeto, não uma imagem naturalista, mascote oficial ou afirmação educativa. `public/pantanal-social.webp` é uma cópia da paisagem ilustrada já usada na Home, para permitir que clientes de redes sociais obtenham um endereço público estável.
+
+## Mídia na Fase 9.5
+
+Nenhuma fonte científica ou fotografia externa foi adicionada. A cena de Infantil I reutiliza os SVGs de jacaré/ave já registrados; a abertura de Infantil II reutiliza a ilustração WebP da Home. São representações educativas, sem inferência de espécie. O acesso à Wikimedia Commons foi bloqueado por 403 CONNECT em 25/10/2026; o inventário para futura aquisição licenciada está em `src/assets/photography/README.md`.

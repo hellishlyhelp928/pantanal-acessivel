@@ -49,3 +49,5 @@ Não há backend, autenticação, banco de produção ou sincronização remota.
 ## Ferramentas e validação
 
 Node.js/npm, Vite, ESLint, Prettier, Vitest e Playwright. `npm test` cobre serviços, dados, rotas e renderização; `npm run test:e2e` cobre jornadas, configurações, rotas e larguras no Chromium instalado (configurável por `PANTANAL_CHROMIUM_EXECUTABLE`). As URLs hash compartilham metadados de página, mas não criam páginas rastreáveis separadas; canonical aponta à raiz. Há Open Graph, favicon, manifest, robots e sitemap apenas para a entrada pública.
+
+A Fase 9.5 mantém os contratos de render/mount e serviços. `src/styles/editorial.css`, importado após os estilos de domínio, concentra o acabamento editorial compartilhado em mídia de tela; a impressão continua no CSS docente. Infantil I reutiliza `AnimalVisual` decorativamente dentro da cena, e Infantil II reutiliza o WebP panorâmico existente. Nenhum novo acesso a storage, rota ou regra de jogo foi introduzido.

@@ -35,3 +35,7 @@ A revisão posterior à Fase 8.5 uniformiza os destinos da navegação e inclui 
 O material original também descreve uma visão em três etapas: começar pelo público infantil e mascotes; ampliar recursos de acessibilidade; e integrar com escolas/divulgação. Essa visão é contexto do projeto, não substitui os critérios técnicos deste roteiro.
 
 Autenticação, backend, banco de produção e área docente completa permanecem em fases futuras. Jogos adicionais e mecânicas além dos dois desafios existentes também não fazem parte da Fase 8.
+
+### Fase 9.5 — redesign editorial do frontend
+
+Composição por público, nova calibração de tokens, cena infantil ampliada, caderno de expedição, pranchas de fauna, rio conceitual de jornada e superfícies editoriais. Fotografia real aguarda licença e proveniência verificadas; os espaços de substituição estão documentados em `src/assets/photography/README.md`. A Fase 10 não foi iniciada.

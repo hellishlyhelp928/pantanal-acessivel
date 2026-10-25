@@ -25,3 +25,11 @@ final result: passed
 - A tipografia usa fontes locais de sistema; pode variar um pouco entre plataformas.
 - Os ícones da seção educativa seguem o conjunto leve já existente no projeto, portanto não reproduzem literalmente os desenhos de binóculos e lupa do mockup.
 - Aves e animais nas ilustrações são elementos artísticos gerados, não conteúdo educativo ou identificação de espécie.
+
+## Fase 9.5 — 25/10/2026
+
+Revisão visual em Chromium antes de editar: Home, Infantil I, Infantil II, Jornada, catálogo, jogos, Educadores, Sobre e Acessibilidade; ficha de animal revisada com seu identificador completo. Problemas: painéis brancos elevados repetidos, ícones pequenos, trilha e catálogo visualmente semelhantes a grids de aplicação. O redesign usa composição editorial com panorama recortado na Home, cenário sensorial no Infantil I, abertura de caderno no Infantil II, rio conceitual na jornada e pranchas assimétricas na fauna.
+
+Screenshots locais antes/depois em `/tmp/phase95/` (artefatos temporários do ambiente, não baseline versionado). Inspeção final da Home/Infantil II em 1366px e Infantil I selecionado em 320px. Overflow inicial da cena em 320px corrigido com largura explícita e min-width. Matriz E2E: 320, 360, 390, 768, 1024, 1280, 1366 e 1920px, em 14 rotas, sem overflow. Os 11 E2E passaram, incluindo teclado, reduced motion, impressão, persistência e axe nas páginas principais. 55 testes unitários, lint, build e formatação aprovados. Isso não equivale a teste em dispositivos físicos ou auditoria manual completa WCAG.
+
+Fotografia real ainda pendente: acesso externo bloqueado; nenhuma licença externa foi presumida. Nenhuma mudança em regras, serviços, storage ou fontes originais.

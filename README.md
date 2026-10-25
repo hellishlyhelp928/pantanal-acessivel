@@ -49,3 +49,5 @@ O progresso usa a chave local `pantanal-acessivel.progress.v2` e guarda somente 
 Para executar os fluxos de navegador E2E com Chromium: `npm run test:e2e`. O padrão do ambiente usa `/usr/bin/chromium`; ajuste `PANTANAL_CHROMIUM_EXECUTABLE` quando o executável estiver em outro caminho.
 
 Consulte [PROJECT](docs/PROJECT.md), [REQUIREMENTS](docs/REQUIREMENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DESIGN](docs/DESIGN.md), [ACCESSIBILITY](docs/ACCESSIBILITY.md), [DATABASE](docs/DATABASE.md) e [ROADMAP](docs/ROADMAP.md). As transcrições e o manifesto das fontes do projeto estão em `docs/original/`; trate esses arquivos como somente leitura.
+
+O redesign da Fase 9.5 usa composição editorial, paleta de margem/água/argila e ilustrações existentes, preservando os serviços e jogos. Fotografia real ainda depende de aquisição com licença verificável; os enquadramentos e requisitos estão em `src/assets/photography/README.md`.

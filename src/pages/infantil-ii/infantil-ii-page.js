@@ -5,7 +5,7 @@ import {
 import { icon } from "../../components/common/icon.js";
 import { pantanalTopics } from "../../data/pantanal-topics.js";
 import { SkipLink } from "../../components/common/skip-link.js";
-import { WetlandIllustration } from "../../components/common/wetland-illustration.js";
+import landscapeWide from "../../assets/home/pantanal-landscape-wide.webp";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { Footer } from "../../components/layout/footer.js";
@@ -31,7 +31,7 @@ export function InfantilIIPage() {
           <p>Explore temas do Pantanal, observe com atenção e siga suas perguntas.</p>
         </div>
         <figure class="infantil-two__landscape">
-          ${WetlandIllustration()}
+          <img src="${landscapeWide}" alt="" width="1536" height="1024" />
           <figcaption>Água, vegetação e campos se encontram na paisagem pantaneira.</figcaption>
         </figure>`,
         "infantil-two__hero-inner",
