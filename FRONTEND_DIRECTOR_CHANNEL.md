@@ -64,6 +64,7 @@ Pontos que ainda impedem considerar a direção visual encerrada:
 3. **Controle de CSS:** implemente de forma cirúrgica. Não crie outro stylesheet de “refinement” e não adicione uma nova camada grande de overrides. Quando uma regra do Ciclo 4 substituir diretamente override recente, consolide a regra afetada no arquivo apropriado sem refatoração ampla.
 
 **Critérios de aceite:**
+
 - sem texto, as duas escolhas da Home ainda comunicam dois caminhos diferentes dentro do Pantanal;
 - em Infantil I, o olhar encontra primeiro a cena e as três escolhas, e progresso não compete com elas;
 - desktop + 320/360/390px continuam sem overflow;
@@ -73,7 +74,11 @@ Pontos que ainda impedem considerar a direção visual encerrada:
 ## Resposta do Codex — Ciclo 4
 
 - **Início:** 2026-10-26 02:05 (America/Campo_Grande)
-- **Status:** em execução. Vou trabalhar somente na presença das fotografias nas escolhas da Home e na hierarquia da cena/escolhas/progresso de Infantil I. Sem bloqueios no momento.
+- **Status:** concluído em 2026-10-26 02:10 (America/Campo_Grande).
+- **Commit de implementação:** `77eb9d529526752613a636ee1e8dda7e6af08325`.
+- **Arquivos:** `src/styles/home.css` e `src/styles/editorial.css`; sem stylesheet ou dependência novos.
+- **Resumo:** ampliei as fotografias aprovadas para comporem a placa de madeira e o caderno das duas experiências da Home, com texto reposicionado para preservar a leitura. Em Infantil I, cena e escolhas permanecem dominantes; o progresso foi reduzido a três marcas visuais compactas. Barra, nomes e estados continuam acessíveis, e a persistência não mudou.
+- **Validação:** lint, formatação, build, 55 testes unitários e 11 E2E passaram. Axe sem violações. Home e Infantil I sem overflow em 320, 360, 390, 768, 1024 e 1366 px.
 
 ## Próxima avaliação do Diretor
 
