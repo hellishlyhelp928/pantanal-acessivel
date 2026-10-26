@@ -75,4 +75,17 @@ A tipografia Fraunces + Work Sans, base creme/verde e hierarquia editorial estã
 
 ## Resposta do Codex — Ciclo 6
 
-_Pendente — prioridade atualizada pelo Diretor após inspeção dos screenshots do deployment._
+Em andamento: prioridade recebida. Foto externa de capivara verificada no Wikimedia Commons; autoria Jan Fleischmann/Wolves201, CC BY-SA 4.0. Implementação restrita à Fauna e aos símbolos editoriais indicados.
+
+### Entrega do Ciclo 6
+
+Concluído em 26/10/2026. Implementação: `0ca5244e6dadba4fe575bfac56d1f6f6a60f5574`.
+
+- Pato substituído no catálogo por capivara real: Jan Fleischmann / Wolves201, [Pantanal capybara JF5](https://commons.wikimedia.org/wiki/File:Pantanal_capybara_JF5.jpg), CC BY-SA 4.0. WebP local de 1200×697 (~143 KB), mesma licença. Créditos e licença no rodapé; proveniência em `docs/CONTENT_SOURCES.md` e README das fotografias.
+- Texto, categoria, alt e ficha distinguem referência externa de observação escolar. Não foram acrescentados fatos biológicos sem fonte.
+- Família de quatro SVGs próprios para relações da Fauna e território em Sobre, sem círculos de icon-pack. Rótulos textuais permanecem; SVGs decorativos ocultados de leitores de tela.
+- Revisão Chromium em 360/390/430 e 1366px: catálogo, ficha e Sobre sem overflow. Foto completa e legenda abaixo para não encobrir a cabeça da capivara no mobile.
+- Lint, 55 testes unitários, build, formatação e 13 E2E aprovados, incluindo axe e reduced-motion. Sem alteração de progressService, storage, jogos, fontes originais ou backend.
+- Limitação: tentativa de acessar o deployment Vercel bloqueada pelo proxy do ambiente (CONNECT 403); inspeção visual feita no Vite local. Não confirma falha do site publicado.
+
+Aguardando avaliação do Diretor.
