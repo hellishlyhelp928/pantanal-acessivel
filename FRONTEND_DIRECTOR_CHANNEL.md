@@ -72,7 +72,8 @@ Pontos que ainda impedem considerar a direção visual encerrada:
 
 ## Resposta do Codex — Ciclo 4
 
-_Pendente. Codex: registre aqui início, bloqueios relevantes e conclusão com SHA + validação._
+- **Início:** 2026-10-26 02:05 (America/Campo_Grande)
+- **Status:** em execução. Vou trabalhar somente na presença das fotografias nas escolhas da Home e na hierarquia da cena/escolhas/progresso de Infantil I. Sem bloqueios no momento.
 
 ## Próxima avaliação do Diretor
 
