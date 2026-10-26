@@ -2,23 +2,26 @@
   color-scheme: light;
 
   /* Palette: marsh, river, clay and dry-season light. */
-  --palette-marsh-950: #183c36;
-  --palette-marsh-800: #28584a;
-  --palette-marsh-600: #62836a;
-  --palette-water-800: #245a68;
-  --palette-water-600: #438b99;
-  --palette-water-100: #deece9;
-  --palette-clay-700: #85452e;
-  --palette-clay-600: #a84d24;
-  --palette-clay-100: #ecddce;
-  --palette-paper-100: #f6edda;
-  --palette-sky-100: #dae9e8;
-  --palette-sun-500: #e6ac3e;
-  --palette-sun-100: #f5e6b7;
-  --palette-leaf-100: #e1e7d7;
-  --palette-cream-100: #f4f1e7;
+  --palette-marsh-950: #145a4a;
+  --palette-marsh-800: #145a4a;
+  --palette-marsh-600: #a7d53c;
+  --palette-water-800: #176c78;
+  --palette-water-600: #176c78;
+  --palette-water-100: #5cc8d7;
+  --palette-clay-700: #69351f;
+  --palette-clay-600: #f47a32;
+  --palette-clay-100: #a95632;
+  --palette-paper-100: #f7f2df;
+  --palette-sky-100: #5cc8d7;
+  --palette-sun-500: #ffd447;
+  --palette-sun-100: #ffd447;
+  --palette-leaf-100: #a7d53c;
+  --palette-cream-100: #f7f2df;
   --palette-white: #ffffff;
-  --palette-danger-800: #9d2e25;
+  --palette-danger-800: #e94f37;
+  --palette-orange-500: #f47a32;
+  --palette-red-500: #e94f37;
+  --palette-cyan-400: #5cc8d7;
 
   /* Semantic colors. */
   --color-primary: var(--palette-marsh-800);
@@ -29,10 +32,10 @@
   --color-surface: var(--palette-white);
   --color-surface-soft: var(--palette-leaf-100);
   --color-text: var(--palette-marsh-950);
-  --color-text-muted: #4b6259;
+  --color-text-muted: #23463b;
   --color-success: var(--palette-marsh-800);
-  --color-warning: #704600;
-  --color-danger: var(--palette-danger-800);
+  --color-warning: #69351f;
+  --color-danger: #9d2e25;
   --color-focus: #713f00;
   --color-border: #c8d7ca;
   --color-disabled-surface: #e6e8e2;

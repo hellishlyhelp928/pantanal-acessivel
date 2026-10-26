@@ -1,6 +1,70 @@
 /* Phase 9.5: a shared editorial finish over the existing domain components.
    Screen-only so the educator worksheet retains its isolated print layout. */
 @media screen {
+  .brand__name--home .brand__line--top {
+    color: var(--palette-clay-700);
+  }
+  .home-expedition .home-hero__action,
+  .home-expedition .adventure-choice__action,
+  .home-bottom-cta a {
+    color: #102f29;
+  }
+  .home-educators .eyebrow,
+  .home-educators__inner > * {
+    color: #102f29;
+  }
+  .infantil-one__heading .eyebrow,
+  .infantil-two__eyebrow {
+    color: #145a4a;
+  }
+  .infantil-one__heading > p:last-child,
+  .infantil-one__note {
+    color: #145a4a;
+  }
+  .infantil-one__choice--animals {
+    color: #102f29;
+  }
+  .infantil-two__landscape figcaption {
+    color: #102f29;
+  }
+  .discovery-trail__copy > span,
+  .journey-progress__stop {
+    color: #102f29;
+  }
+  .journey-progress__stop:nth-child(3),
+  .journey-progress__seal:nth-child(3n) {
+    background: var(--palette-sun-500);
+  }
+  .infantil-two__next {
+    background: var(--palette-sun-500);
+    color: #102f29;
+  }
+  .infantil-two__next * {
+    color: #102f29;
+  }
+  .infantil-two__next .button {
+    background: var(--palette-orange-500);
+    color: #102f29;
+  }
+  .site-footer__inner > p,
+  .site-footer .photo-credits summary {
+    color: #23463b;
+  }
+  .navigation__desktop a[aria-current="page"] {
+    color: #102f29;
+  }
+  .brand__line--top,
+  .eyebrow {
+    color: var(--palette-clay-700);
+  }
+  .home-hero__action,
+  .home-bottom-cta a,
+  .adventure-choice__action,
+  .button--primary,
+  .journey-progress__link,
+  .discovery-trail__action {
+    color: var(--palette-marsh-950);
+  }
   .site-header:not(.site-header--home) {
     background: var(--color-background);
   }
@@ -782,6 +846,129 @@
 .journey-progress__count .symbol-art {
   width: 3rem;
   height: 3rem;
+}
+
+/* Make the children's areas readable and playful at a glance. */
+@media screen {
+  .infantil-one {
+    background: var(--palette-sky-100);
+  }
+  .infantil-one__heading h1,
+  .infantil-two__hero-copy h1,
+  .progress-page__heading h1 {
+    font-size: clamp(2.75rem, 7vw, 5.5rem);
+  }
+  .infantil-one__choice {
+    min-height: 11rem;
+    border: 0.2rem solid var(--palette-white);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 850;
+    box-shadow: 0 0.4rem 0 var(--palette-water-800);
+  }
+  .infantil-one__choice--water {
+    background: var(--palette-water-100);
+  }
+  .infantil-one__choice--plants {
+    background: var(--palette-leaf-100);
+  }
+  .infantil-one__choice--animals {
+    background: var(--palette-clay-600);
+  }
+  .infantil-one__choice[aria-pressed="true"] {
+    border-color: var(--palette-marsh-950);
+    box-shadow:
+      0 0 0 0.25rem var(--palette-sun-500),
+      0 0.4rem 0 var(--palette-water-800);
+    transform: translateY(-0.2rem) rotate(-1deg);
+  }
+  .infantil-one__game-entry {
+    background: var(--palette-sun-500);
+  }
+  .infantil-two__hero {
+    background: var(--palette-marsh-950);
+    color: var(--palette-paper-100);
+  }
+  .infantil-two__hero-copy .eyebrow,
+  .infantil-two__hero-copy > p:last-child {
+    color: var(--palette-paper-100);
+  }
+  .discovery-trail__map {
+    background: var(--palette-water-100);
+    border: 0.25rem solid var(--palette-water-800);
+    border-radius: var(--radius-large);
+  }
+  .discovery-trail__button {
+    min-height: 7rem;
+    background: var(--palette-paper-100);
+    font-size: var(--font-size-body);
+  }
+  .discovery-trail__button[aria-pressed="true"] {
+    background: var(--palette-sun-500);
+    box-shadow: 0 0 0 0.25rem var(--palette-orange-500);
+  }
+  .journey-progress {
+    background: var(--palette-paper-100);
+    border: 0.2rem solid var(--palette-marsh-800);
+  }
+  .journey-progress__meter {
+    height: 1.15rem;
+    background: var(--palette-white);
+  }
+  .journey-progress__meter > span {
+    background: var(--palette-orange-500);
+  }
+  .journey-progress__stop:nth-child(1) {
+    background: var(--palette-water-100);
+  }
+  .journey-progress__stop:nth-child(2) {
+    background: var(--palette-leaf-100);
+  }
+  .journey-progress__stop:nth-child(3) {
+    background: var(--palette-clay-600);
+  }
+  .journey-progress__stop:nth-child(4) {
+    background: var(--palette-sun-500);
+  }
+  .games-hub__art {
+    background: var(--palette-water-100);
+  }
+  .games-hub__game--field .games-hub__art {
+    background: var(--palette-sun-500);
+  }
+  .visual-pairs__card {
+    min-height: 8rem;
+  }
+  .visual-pairs__card-back {
+    background: var(--palette-water-100);
+  }
+  .achievement-celebration {
+    background: var(--palette-sun-500);
+    color: var(--palette-marsh-950);
+  }
+  .infantil-one__choice,
+  .discovery-trail__button,
+  .visual-pairs__card,
+  .journey-progress__seal-art {
+    transition:
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+  .infantil-one__choice:active,
+  .discovery-trail__button:active,
+  .visual-pairs__card:active {
+    transform: scale(0.97);
+  }
+  @media (max-width: 44rem) {
+    .infantil-one__choice {
+      min-height: 9rem;
+    }
+    .discovery-trail__button {
+      min-height: 6.5rem;
+    }
+    .visual-pairs__card {
+      min-height: 7rem;
+    }
+  }
 }
 @media screen and (max-width: 44rem) {
   .discovery-trail__route-symbol {
