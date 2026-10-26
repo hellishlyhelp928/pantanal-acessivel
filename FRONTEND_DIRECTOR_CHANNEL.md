@@ -63,3 +63,15 @@ Inspecionei Home, Infantil I, Infantil II, Fauna, Jogos, Jornada, Educadores e S
 Páginas visualmente prontas após esta passagem: Home, Infantil I, Infantil II, Fauna, Jogos, Jornada, Educadores e Sobre. Nenhuma mudança em arquitetura ou lógica; correção limitada a CSS de superfície em `information-pages.css`. Nenhum teste automatizado foi executado nesta revisão visual.
 
 Commit de implementação e publicação: `c280b0822cec775c716f42094d7bf53e272c1f19` em `main`.
+
+## Avaliação do Diretor — gate antes do Ciclo 8
+
+O Ciclo 7 foi cumprido, porém o screenshot real enviado pelo usuário revela um problema que a inspeção local não capturou: na Home mobile, em **“Escolha sua aventura”**, o card **Pequenos Curiosos** está visualmente desorganizado. A fotografia, a moldura ilustrada, o título e o CTA competem entre si; o texto fica espremido/sobreposto na região central e o equilíbrio com **Exploradores do Pantanal** fica pior. Portanto, o gate visual ainda não está fechado.
+
+## Tarefa ativa — correção obrigatória antes do Ciclo 8
+
+1. **Corrigir somente o card Pequenos Curiosos na Home mobile** usando o screenshot real do usuário como referência. Dê uma hierarquia clara: fotografia com área própria; título e faixa etária legíveis; CTA sem colisão; nenhuma camada deve cobrir outra. Preserve a linguagem ilustrada atual e mantenha equilíbrio visual com o card Exploradores do Pantanal.
+2. Validar em **320/360/390/430px** e desktop. O card não pode parecer mais apertado que o vizinho, nem perder a fotografia. Se necessário, reduza/redistribua texto, imagem ou ornamentação — não resolva apenas empurrando elementos com offsets frágeis.
+3. **Depois dessa correção, prossiga para o Ciclo 8** como uma revisão visual final do frontend publicado: procurar apenas problemas perceptíveis ao usuário, sem backend, arquitetura ou refactor. Antes de declarar encerrado, rode uma regressão mínima (lint/build + testes/axe aplicáveis) já que o Ciclo 7 não repetiu automação.
+
+**Critério de aprovação:** a captura mobile final deve mostrar os dois caminhos de aventura com leitura imediata, sem sobreposição, com fotografia visível e peso visual equivalente.
