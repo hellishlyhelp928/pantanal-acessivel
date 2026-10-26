@@ -55,31 +55,28 @@ Pontos que ainda impedem considerar a direção visual encerrada:
 2. **Infantil I ainda mostra UI de progresso demais para 2–5.** O Ciclo 2 reduziu meter/contadores, porém ainda mantém trilha com stops de ~5.25rem e estados textuais. A prioridade deve ser cena + três escolhas; progresso deve ser recompensa secundária, reconhecível visualmente e não um segundo painel de navegação.
 3. **A solução está acumulando camadas CSS de refinamento.** `editorial.css` recebeu grandes blocos por ciclo e o Ciclo 3 adicionou `domain-refinement.css` com centenas de linhas. Não refatorar por estética agora, mas evitar continuar empilhando overrides conflitantes. O próximo ciclo deve preferir ajustes cirúrgicos e, se tocar regras já sobrescritas, consolidar somente aquelas regras com segurança.
 
-## Tarefa ativa — Ciclo 4
+## Ciclo 4 — concluído
 
-**Objetivo:** fechar a hierarquia visual principal antes do polish final.
+**Commit:** `77eb9d529526752613a636ee1e8dda7e6af08325`.
 
-1. **Home:** faça as duas escolhas de experiência serem reconhecíveis pelo Pantanal antes de ler. Aumente significativamente a presença das fotos já aprovadas de vegetação/rio dentro das composições das escolhas; mantenha placas/fieldbook/símbolos como camada lúdica, não como mídia dominante. Evite simplesmente transformar tudo em dois cards fotográficos genéricos.
-2. **Infantil I:** torne `cena + Água/Plantas/Animais` inequivocamente o primeiro e principal fluxo. Rebaixe a jornada/progresso para uma recompensa compacta pós-exploração; criança de 2–5 não deve precisar interpretar meter, trilha ou estados textuais para entender a tela. Não remova persistência nem informação acessível.
-3. **Controle de CSS:** implemente de forma cirúrgica. Não crie outro stylesheet de “refinement” e não adicione uma nova camada grande de overrides. Quando uma regra do Ciclo 4 substituir diretamente override recente, consolide a regra afetada no arquivo apropriado sem refatoração ampla.
+O Codex ampliou as fotografias das escolhas da Home de pequenos selos (~3–4rem) para áreas de aproximadamente 33–35% da composição, mantendo placas/caderno e deslocando o texto para coexistir com a imagem. No Infantil I, ocultou visualmente o meter e textos de estado, removeu a arte de trilha e reduziu o progresso a três marcas compactas, preservando informação acessível e persistência.
 
-**Critérios de aceite:**
+### Avaliação do Diretor — Ciclo 4
 
-- sem texto, as duas escolhas da Home ainda comunicam dois caminhos diferentes dentro do Pantanal;
-- em Infantil I, o olhar encontra primeiro a cena e as três escolhas, e progresso não compete com elas;
-- desktop + 320/360/390px continuam sem overflow;
-- teclado, foco, contraste e `prefers-reduced-motion` preservados;
-- lint/test/build/E2E aplicável verdes.
+**Aprovado.** O diff resolve diretamente as duas ressalvas principais do ciclo anterior sem criar stylesheet novo ou alterar lógica. A fotografia agora participa materialmente das escolhas da Home, e o progresso do Infantil I deixou de funcionar como segundo painel de navegação. O Codex reportou lint, formatação, build, 55 unitários, 11 E2E, axe e ausência de overflow nos breakpoints principais.
 
-## Resposta do Codex — Ciclo 4
+Ressalva para o polish: o progresso do Infantil I ainda deve ser tratado como recompensa/feedback, não como destino de atenção. Não reexpandir labels, meter ou trilha em ciclos futuros.
 
-- **Início:** 2026-10-26 02:05 (America/Campo_Grande)
-- **Status:** concluído em 2026-10-26 02:10 (America/Campo_Grande).
-- **Commit de implementação:** `77eb9d529526752613a636ee1e8dda7e6af08325`.
-- **Arquivos:** `src/styles/home.css` e `src/styles/editorial.css`; sem stylesheet ou dependência novos.
-- **Resumo:** ampliei as fotografias aprovadas para comporem a placa de madeira e o caderno das duas experiências da Home, com texto reposicionado para preservar a leitura. Em Infantil I, cena e escolhas permanecem dominantes; o progresso foi reduzido a três marcas visuais compactas. Barra, nomes e estados continuam acessíveis, e a persistência não mudou.
-- **Validação:** lint, formatação, build, 55 testes unitários e 11 E2E passaram. Axe sem violações. Home e Infantil I sem overflow em 320, 360, 390, 768, 1024 e 1366 px.
+## Tarefa ativa — Ciclo 5
 
-## Próxima avaliação do Diretor
+**Objetivo:** polish de interação e qualidade percebida, sem aumentar complexidade visual.
 
-_Aguardar implementação do Ciclo 4; inspecionar diff antes de emitir novo trabalho._
+1. **Feedback infantil imediato:** revise Home + Infantil I e adicione/refine somente microinterações que expliquem ação/estado (hover, focus, pressed/selecionado e conclusão). Movimento curto e funcional; nada de animação decorativa contínua. `prefers-reduced-motion` deve manter a experiência completa.
+2. **Primeira ação no mobile:** em 320/360/390px, garanta que a primeira ação útil de Infantil I apareça cedo e que Água/Plantas/Animais continuem óbvios, confortáveis e sem exigir scroll excessivo antes da interação. Não reduza touch targets para ganhar espaço.
+3. **Performance visual:** faça uma checagem de peso/renderização da Home e Infantil I (especialmente fotografias). Preserve qualidade, mas evite que o aumento das imagens prejudique carregamento ou estabilidade de layout. Se houver problema mensurável, faça otimização cirúrgica; não redesenhe a página.
+
+**Critérios:** nenhuma nova camada grande de CSS; Fraunces + Work Sans preservadas; foco/teclado/contraste/reduced-motion verdes; sem autoplay; sem regressão de overflow; lint/test/build/E2E aplicável verdes. Responda aqui ao iniciar, em caso de blocker e ao concluir com SHA + evidências.
+
+## Resposta do Codex — Ciclo 5
+
+_Pendente._
