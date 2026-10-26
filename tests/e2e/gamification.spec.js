@@ -120,6 +120,8 @@ test("Infantil I, Infantil II, and pairs fit narrow mobile widths", async ({
       "#/jogos",
       "#/fauna",
       "#/educadores",
+      "#/educadores/entrar",
+      "#/educadores/criar-conta",
       "#/sobre",
       "#/acessibilidade",
       "#/jornada",
@@ -354,6 +356,8 @@ test("primary pages have no automated WCAG A/AA violations", async ({
     "#/fauna/jacare-registro-de-campo",
     "#/jogos",
     "#/educadores",
+    "#/educadores/entrar",
+    "#/educadores/criar-conta",
     "#/acessibilidade",
     "#/sobre",
     "#/rota-desconhecida",
@@ -367,4 +371,44 @@ test("primary pages have no automated WCAG A/AA violations", async ({
       `${hash}: ${results.violations.map(({ id }) => id).join(", ")}`,
     ).toEqual([]);
   }
+});
+
+test("Home offers account-free student access and teacher sign-in/signup", async ({
+  page,
+}) => {
+  await page.getByRole("link", { name: /Sou aluno/ }).click();
+  await expect(page).toHaveURL(/#\/explorar$/);
+  await page.getByRole("link", { name: /Pequenos Curiosos/ }).click();
+  await expect(page).toHaveURL(/#\/infantil-i$/);
+
+  await page.goto("/#/inicio");
+  await page.getByRole("link", { name: /Sou aluno/ }).click();
+  await page.getByRole("link", { name: /Exploradores do Pantanal/ }).click();
+  await expect(page).toHaveURL(/#\/infantil-ii$/);
+
+  await page.goto("/#/inicio");
+  await page.getByRole("link", { name: /Sou professor/ }).click();
+  await expect(page).toHaveURL(/#\/educadores\/entrar$/);
+  await expect(
+    page.getByRole("heading", { name: "Entrar no caderno" }),
+  ).toBeVisible();
+  await expect(
+    page
+      .getByRole("status")
+      .filter({ hasText: "ainda precisa ser configurada" }),
+  ).toBeVisible();
+  await expect(page.getByRole("button", { name: "Entrar" })).toBeDisabled();
+
+  await page.getByRole("link", { name: /Criar conta docente/ }).click();
+  await expect(page).toHaveURL(/#\/educadores\/criar-conta$/);
+  await expect(page.getByLabel("Como devemos chamar você?")).toBeVisible();
+  await expect(page.getByLabel("Confirme a senha")).toBeVisible();
+
+  await page.goto("/#/educadores");
+  await expect(
+    page.getByRole("heading", { name: "Planeje uma conversa com o Pantanal." }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Criar conta docente" }),
+  ).toBeVisible();
 });

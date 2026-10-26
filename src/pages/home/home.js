@@ -127,15 +127,28 @@ export function Home({ current = "inicio" } = {}) {
         )}
       </section>
 
-        <section class="home-educators" aria-labelledby="educator-title">
+        <section class="home-audience" aria-labelledby="audience-title">
         ${Container(
-          `<div class="home-educators__copy">
-          <p class="eyebrow">Para quem ensina</p>
-          <h2 id="educator-title">Educadores também fazem parte da descoberta.</h2>
-          <p>Encontre propostas de observação e materiais para conversar sobre o Pantanal em sala.</p>
-        </div>
-        <a class="home-educators__link" href="#/educadores">Conhecer o espaço de educadores ${icon("arrow")}</a>`,
-          "home-educators__inner",
+          `<header class="home-audience__heading">
+          <p class="eyebrow">Uma entrada para cada jornada</p>
+          <h2 id="audience-title">Você vem descobrir ou ensinar?</h2>
+        </header>
+        <div class="home-audience__paths">
+          <article class="home-audience__path home-audience__path--student">
+            <p class="eyebrow">Sem conta · escolha por idade</p>
+            <h3>Sou aluno</h3>
+            <p>Escolha Pequenos Curiosos ou Exploradores do Pantanal para começar.</p>
+            <a href="#/explorar" aria-label="Sou aluno: escolher minha experiência">Escolher minha experiência ${icon("arrow")}</a>
+          </article>
+          <article class="home-audience__path home-audience__path--teacher">
+            <p class="eyebrow">Acesso docente</p>
+            <h3>Sou professor</h3>
+            <p>Entre ou crie uma conta docente. O espaço pedagógico continua público.</p>
+            <a href="#/educadores/entrar" aria-label="Sou professor: entrar ou criar conta">Entrar ou criar conta ${icon("arrow")}</a>
+            <a class="home-audience__secondary" href="#/educadores">Conhecer o espaço de educadores</a>
+          </article>
+        </div>`,
+          "home-audience__inner",
         )}
       </section>
     </main>

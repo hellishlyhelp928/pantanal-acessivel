@@ -8,7 +8,10 @@ O dicionário preliminar lista entidades `Aluno`, `Infantil_I`, `Infantil_II` e 
 
 ## Estado atual
 
-- A Fase 1 não implementa banco, backend, autenticação, ranking ou cadastro.
+- A Fase 10A adiciona uma migration PostgreSQL para `public.teacher_profiles`, com UUID referenciando `auth.users`, nome de exibição e timestamps. Um trigger cria o perfil no signup e RLS limita consulta/edição ao próprio docente.
+- A migration não cria aluno, turma, ranking, progresso remoto, métrica de acesso nem perfil infantil.
+- Supabase Auth usa PKCE e persiste somente sessão docente no navegador. O frontend usa a chave pública `anon`/publishable; uma chave `service_role` nunca deve ser exposta.
+- O código e o SQL estão preparados, mas precisam de projeto Supabase conectado e migration aplicada antes da autenticação real.
 - Preferências locais podem usar `src/services/storage/`; componentes não acessam `localStorage` diretamente.
 - Animais, quizzes, conquistas e materiais educativos só devem entrar em `src/data/` depois de aprovados e referenciados.
-- Banco, entidades, relações, campos, sincronização, retenção e proteção de dados permanecem TBD. Qualquer tratamento futuro de dados de crianças requer decisões explícitas de produto e privacidade.
+- Turmas, sincronização, retenção/exclusão de dados docentes e permissões futuras permanecem TBD. Qualquer tratamento futuro de dados de crianças requer decisões explícitas de produto e privacidade.

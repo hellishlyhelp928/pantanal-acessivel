@@ -16,10 +16,12 @@ describe("product home", () => {
     expect(markup).toContain("Ilustração educativa de uma onça-pintada");
     expect(markup).toContain("paisagens do Pantanal");
     expect(markup).toContain("Como aprendemos");
-    expect(markup).toContain("Educadores também fazem parte");
+    expect(markup).toContain("Sou aluno");
+    expect(markup).toContain("Sou professor");
     expect(markup).toContain('href="#/infantil-i"');
     expect(markup).toContain('href="#/infantil-ii"');
     expect(markup).toContain('href="#/explorar"');
+    expect(markup).toContain('href="#/educadores/entrar"');
     expect(markup).toContain(
       'srcset="/src/assets/photography/panorama-mobile.webp"',
     );
@@ -64,6 +66,8 @@ describe("hash router", () => {
     ["#/infantil-i", "infantil-i", undefined],
     ["#/infantil-ii", "infantil-ii", undefined],
     ["#/educadores", "educadores", undefined],
+    ["#/educadores/entrar", "educadores/entrar", undefined],
+    ["#/educadores/criar-conta", "educadores/criar-conta", undefined],
     ["#/jogos", "jogos", undefined],
     ["#/acessibilidade", "acessibilidade", undefined],
   ])("resolves %s to the %s page", (hash, key, anchor) => {
@@ -148,6 +152,26 @@ describe("hash router", () => {
     expect(markup).toContain('href="#/jornada"');
     expect(markup).toContain('href="#/inicio"');
     expect(markup).toContain('class="skip-link"');
+    expect(markup).toContain('href="#/educadores/entrar"');
+    expect(markup).toContain('href="#/educadores/criar-conta"');
+  });
+
+  it("renders accessible teacher sign-in and signup forms without protecting Educadores", () => {
+    const signIn = renderRoute("#/educadores/entrar");
+    const signup = renderRoute("#/educadores/criar-conta");
+    const publicEducators = renderRoute("#/educadores");
+
+    expect(signIn.markup).toContain("Entrar no caderno");
+    expect(signIn.markup).toContain('type="email"');
+    expect(signIn.markup).toContain('autocomplete="current-password"');
+    expect(signup.markup).toContain("Criar conta docente");
+    expect(signup.markup).toContain('name="displayName"');
+    expect(signup.markup).toContain('name="confirmPassword"');
+    expect(signup.markup).toContain("Crianças não precisam de conta");
+    expect(publicEducators.markup).toContain(
+      "Planeje uma conversa com o Pantanal.",
+    );
+    expect(publicEducators.route.mount).toBeTypeOf("function");
   });
 
   it("provides a games hub, topic details, accessibility settings, and a 404", () => {

@@ -16,6 +16,7 @@ import "./styles/information-pages.css";
 import "./styles/accessibility-page.css";
 import "./styles/editorial.css";
 import "./styles/domain-refinement.css";
+import "./styles/auth.css";
 
 import "./services/accessibility/accessibility-preferences.js";
 import { mountRouter } from "./router.js";

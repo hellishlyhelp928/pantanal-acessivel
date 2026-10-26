@@ -40,10 +40,21 @@ As anotações e atividades sobre a PPI e a palestra de carreira documentam o co
 - Objetivos pedagógicos específicos, sequenciamento de conteúdo, fontes editoriais e critérios de sucesso.
 - Mapa final de páginas, fluxos de navegação e diferenças detalhadas entre Infantil I e Infantil II.
 - Mascotes, espécies a apresentar, arquivos de áudio, narração, direitos/licenças de mídia e comportamento do áudio.
-- Mecânicas dos jogos, pontuação, ranking, conquistas e se/como contas de alunos serão usadas.
-- Escopo, fluxo e permissões da área docente; a proposta menciona cadastro opcional para liberar materiais, sem detalhar autenticação.
+- Mecânicas além dos jogos atuais, pontuação competitiva e ranking.
+- Permissões de futuras ferramentas docentes; a área atual continua pública e não exige conta.
 - Estratégia de divulgação, análise de acesso e eventual coleta de dados, especialmente para crianças.
 - Identidade visual final, padrões de acessibilidade a adotar e requisitos de acessibilidade universal.
-- Backend, sincronização, banco de produção, retenção e proteção dos dados.
+- Retenção/exclusão de dados docentes, sincronização e permissões das futuras áreas autenticadas.
+
+## Escopo confirmado da Fase 10A
+
+- Home pública com escolha explícita `Sou aluno` / `Sou professor`.
+- Alunos seguem para Infantil I/II sem conta, login ou perfil.
+- Somente docentes usam Supabase Auth por e-mail/senha, com telas de entrar e criar conta.
+- PostgreSQL guarda perfil docente mínimo ligado ao usuário Auth; RLS permite que cada docente acesse o próprio perfil.
+- A página `#/educadores` permanece pública; nenhuma rota atual requer sessão.
+- Progresso infantil continua local e nenhuma atividade ou identificação de criança é enviada ao backend.
+
+A fundação de Auth e a migration SQL estão no projeto. Configurar o projeto Supabase, variáveis de ambiente e aplicar a migration são etapas operacionais ainda necessárias para validar credenciais reais.
 
 Catálogo completo, jogos, gamificação, login, backend, banco de produção e as áreas completas de alunos e professores permanecem fora da Fase 1.

@@ -13,7 +13,8 @@
 | 8    | Gamificação                                  | Implementada; publicação pendente de verificação |
 | 8.5  | Refinamento visual, UX e feedback            | Implementada; publicação pendente de verificação |
 | 9    | Área docente                                 | Concluída                                        |
-| 10   | Backend                                      | Futuro                                           |
+| 10A  | Entrada de públicos e Auth docente           | Fundação pronta; projeto/migration pendentes     |
+| 10B  | Backend, turmas e sincronização              | Futuro                                           |
 | 11   | Acessibilidade, testes, performance e deploy | Evolução contínua e etapas futuras               |
 
 A Fase 3 entrega a Home pública e a navegação principal. A Fase 4 entrega a exploração visual inicial de Infantil I. A Fase 5 entrega uma trilha conceitual para Infantil II, com quatro temas e perguntas de observação; temas visitados são registrados pelo serviço local de progresso. A confirmação da publicação automática no Vercel ainda faz parte da validação desta entrega.
@@ -34,8 +35,12 @@ A revisão posterior à Fase 8.5 uniformiza os destinos da navegação e inclui 
 
 O material original também descreve uma visão em três etapas: começar pelo público infantil e mascotes; ampliar recursos de acessibilidade; e integrar com escolas/divulgação. Essa visão é contexto do projeto, não substitui os critérios técnicos deste roteiro.
 
-Autenticação, backend, banco de produção e área docente completa permanecem em fases futuras. Jogos adicionais e mecânicas além dos dois desafios existentes também não fazem parte da Fase 8.
+Turmas, ranking, sincronização de progresso, backend de conteúdo e área docente complexa permanecem futuros. A fundação de autenticação docente está detalhada abaixo.
 
 ### Fase 9.5 — redesign editorial do frontend
 
-Composição por público, nova calibração de tokens, cena infantil ampliada, caderno de expedição, pranchas de fauna, rio conceitual de jornada e superfícies editoriais. Fotografia real aguarda licença e proveniência verificadas; os espaços de substituição estão documentados em `src/assets/photography/README.md`. A Fase 10 não foi iniciada.
+Composição por público, nova calibração de tokens, cena infantil ampliada, caderno de expedição, pranchas de fauna, rio conceitual de jornada e superfícies editoriais. Fotografia real aguarda licença e proveniência verificadas; os espaços de substituição estão documentados em `src/assets/photography/README.md`.
+
+### Fase 10A — entrada de aluno/professor e fundação de autenticação
+
+A Home oferece `Sou aluno` para seguir diretamente às experiências sem conta e `Sou professor` para autenticação tradicional. Docentes podem entrar/criar conta via Supabase Auth; `teacher_profiles` guarda apenas UUID, nome de exibição e timestamps, com RLS por usuário. Educadores continua público e nenhuma rota atual exige sessão. O progresso infantil continua local. Antes de testar credenciais reais, conecte o projeto, configure `VITE_SUPABASE_URL`/`VITE_SUPABASE_ANON_KEY` e aplique a migration; consulte `docs/SUPABASE_SETUP.md`.

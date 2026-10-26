@@ -4,6 +4,8 @@ import { Header } from "../../components/layout/header.js";
 import { SkipLink } from "../../components/common/skip-link.js";
 import { Container } from "../../components/layout/container.js";
 import { icon } from "../../components/common/icon.js";
+import { escapeHTML } from "../../utils/html.js";
+import { teacherAuthService } from "../../services/auth/teacher-auth-service.js";
 
 const mediationPrompts = [
   {
@@ -102,6 +104,12 @@ export function EducadoresPage() {
           <h1 tabindex="-1">Planeje uma conversa com o Pantanal.</h1>
           <p>Encontre caminhos para usar as experiências do site, observar registros do projeto e abrir perguntas com a turma.</p>
           <a class="educators-page__hero-link" href="#educators-resources">Explorar os recursos disponíveis ${icon("arrow")}</a>
+          <div class="educators-page__account-actions">
+            <div class="educators-page__account" data-teacher-account role="status" aria-live="polite" hidden></div>
+            <p>O acesso docente prepara ferramentas futuras; os recursos desta página continuam públicos.</p>
+            <a href="#/educadores/entrar">Entrar</a>
+            <a href="#/educadores/criar-conta">Criar conta docente</a>
+          </div>
         </div>
         <div class="educators-page__hero-mark" aria-hidden="true">${TopicPhotograph("water")}</div>
       </header>
@@ -201,7 +209,74 @@ export function EducadoresPage() {
 
 export function mountEducadoresPage(root) {
   const printButton = root.querySelector("[data-print-guide]");
+  const account = root.querySelector("[data-teacher-account]");
   const onPrint = () => window.print();
   printButton?.addEventListener("click", onPrint);
-  return () => printButton?.removeEventListener("click", onPrint);
+  let alive = true;
+  let profileRequest = 0;
+
+  async function renderAccount(session) {
+    const request = ++profileRequest;
+    if (!account) return;
+    if (!session?.user) {
+      account.hidden = true;
+      account.textContent = "";
+      return;
+    }
+
+    account.hidden = false;
+    account.textContent = "Carregando seu perfil docente…";
+    try {
+      const profile = await teacherAuthService.getTeacherProfile(
+        session.user.id,
+      );
+      if (!alive || request !== profileRequest) return;
+      account.innerHTML = `<span>Conectado como ${escapeHTML(profile?.display_name || "Professor(a)")}.</span> <button class="button button--secondary" type="button" data-teacher-sign-out>Encerrar sessão</button>`;
+    } catch {
+      if (!alive || request !== profileRequest) return;
+      account.textContent =
+        "Sua sessão está ativa, mas não foi possível carregar o perfil docente.";
+    }
+  }
+
+  function onAuthChange(_event, session) {
+    queueMicrotask(() => {
+      if (alive) void renderAccount(session);
+    });
+  }
+
+  async function onAccountClick(event) {
+    if (!event.target.closest("[data-teacher-sign-out]")) return;
+    const button = event.target.closest("[data-teacher-sign-out]");
+    button.disabled = true;
+    button.textContent = "Encerrando…";
+    try {
+      await teacherAuthService.signOut();
+      if (account) {
+        account.hidden = true;
+        account.textContent = "Sessão encerrada.";
+      }
+    } catch {
+      button.disabled = false;
+      button.textContent = "Tentar encerrar sessão";
+    }
+  }
+
+  const unsubscribeAuth = teacherAuthService.isConfigured()
+    ? teacherAuthService.onAuthStateChange(onAuthChange)
+    : () => {};
+  if (teacherAuthService.isConfigured()) {
+    void teacherAuthService
+      .getSession()
+      .then(renderAccount)
+      .catch(() => {});
+  }
+  account?.addEventListener("click", onAccountClick);
+
+  return () => {
+    alive = false;
+    unsubscribeAuth();
+    account?.removeEventListener("click", onAccountClick);
+    printButton?.removeEventListener("click", onPrint);
+  };
 }

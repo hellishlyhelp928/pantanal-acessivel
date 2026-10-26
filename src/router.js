@@ -2,6 +2,10 @@ import {
   EducadoresPage,
   mountEducadoresPage,
 } from "./pages/educators/educators-page.js";
+import {
+  TeacherAuthPage,
+  mountTeacherAuthPage,
+} from "./pages/educators/teacher-auth-page.js";
 import { AboutPage } from "./pages/about/about-page.js";
 import { Home } from "./pages/home/home.js";
 import { GamesHubPage } from "./pages/games/games-hub-page.js";
@@ -96,6 +100,22 @@ const routes = {
     title: "Educadores — Pantanal Acessível",
     description:
       "Orientações para usar as experiências do Pantanal Acessível, sugestões de mediação e um roteiro de conversa imprimível.",
+  },
+  "educadores/entrar": {
+    page: () => TeacherAuthPage({ mode: "signin" }),
+    mount: (root) => mountTeacherAuthPage(root, "signin"),
+    nav: "educadores",
+    title: "Entrar como professor — Pantanal Acessível",
+    description:
+      "Acesso docente do Pantanal Acessível. Crianças não precisam criar conta.",
+  },
+  "educadores/criar-conta": {
+    page: () => TeacherAuthPage({ mode: "signup" }),
+    mount: (root) => mountTeacherAuthPage(root, "signup"),
+    nav: "educadores",
+    title: "Criar conta docente — Pantanal Acessível",
+    description:
+      "Crie uma conta de professor para futuras ferramentas docentes do Pantanal Acessível.",
   },
   jogos: {
     page: GamesHubPage,
