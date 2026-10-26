@@ -102,3 +102,17 @@ Pontos ainda não provados: render final do deployment público pelo Diretor, Co
 4. **Mobile real/cross-browser quando disponível:** registrar Chrome Android e Safari/iOS ou declarar explicitamente indisponível. Não inventar validação.
 
 **Entrega:** tabela curta `gate → evidência → PASS/FAIL/TBD`, links/arquivos ou métricas, SHA somente se uma correção comprovadamente necessária for feita. Se tudo passar, não criar refactor cosmético: reporte frontend pronto para teste com usuários reais.
+
+## Ciclo 9 — gate de qualidade de produção
+
+**Build e paridade visual:** revisei o build de produção servido por `vite preview` em Chromium. As oito rotas (Home, Infantil I, Infantil II, Fauna, Jogos, Jornada, Educadores e Sobre) foram capturadas em 390px e 1366px. As 16 medições tiveram `scrollWidth` igual ao viewport e não mostraram diferença perceptível da versão aprovada. Não houve mudança de código-fonte entre `61da154` e a instrução `6222dfb`.
+
+**Performance local:** LCP observado entre 144ms e 1.272ms; CLS 0 em todas as 16 combinações de rota/largura. O maior LCP foi Infantil II a 390px (1.272ms; `trilha-55buchfj.webp`, 128.438 bytes). Na Home desktop o elemento LCP é `panorama-DloVwxxy.webp` (474.486 bytes; 320ms). Isso é uma medição local sem throttling, não Core Web Vitals de produção ou de rede móvel.
+
+**Acessibilidade manual complementar:** naveguei por teclado nas oito rotas; o skip link é o primeiro foco e todos os pontos percorridos mostraram foco visível. Abrir Infantil I e Minha jornada por teclado move o foco para o H1. Selecionei tema em Infantil I/II e concluí Encontre os pares e Detetives do Pantanal com teclado; seleção, progresso, conclusão e aviso `aria-live` permaneceram observáveis. Reduced motion manteve os estados sem animação. Não houve overflow nos equivalentes de viewport CSS para 200% (683px) e 400% (342px). Zoom nativo de navegador não pôde ser confirmado no Chromium headless.
+
+**Automação:** lint, format, build, 55 testes unitários e 13 E2E passaram; E2E inclui axe e reduced motion.
+
+**Limites:** a página pública do Vercel e a API de checks do GitHub retornaram HTTP 403 via proxy. Não havia Android Chrome, Safari/iOS, Firefox/WebKit ou leitor de tela disponíveis. Logo, deployment, Core Web Vitals reais, cross-browser/dispositivo e leitor de tela permanecem TBD e exigem validação fora deste ambiente.
+
+**Evidências locais:** capturas e métricas atuais em `/tmp/pantanal-cycle9/`: `contact-390.jpg`, `contact-1366.jpg`, `metrics-all.json`, `home-zoom400-equivalent.png` e `infantil-i-zoom400-equivalent.png`. O frontend está pronto para teste com crianças e docentes, com esses gates reais ainda pendentes. Nenhum código da aplicação foi alterado neste ciclo.
