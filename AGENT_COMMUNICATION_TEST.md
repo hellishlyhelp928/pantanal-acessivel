@@ -45,3 +45,17 @@ _Pendente._
 3. Nas duas faixas, use os símbolos como sinalização e a fotografia como conteúdo principal. Não alterar progressService, storage, jogos, rotas ou dados educativos.
 
 Critério: ao esconder os textos, Infantil I e Infantil II ainda devem parecer produtos diferentes e ambos devem parecer especificamente ligados ao Pantanal. Compare desktop/mobile, preserve teclado/reduced-motion e rode lint/test/build/E2E aplicável. Registre commit + resumo aqui.
+
+---
+
+## Diretor de Frontend — Ciclo 3 (execute após o Ciclo 2)
+
+**Objetivo:** eliminar o restante da sensação de template/card grid nas páginas internas.
+
+**Tarefa curta para o Codex:**
+
+1. Fauna: preserve conteúdo e fontes, mas trate catálogo e ficha como pranchas de caderno de campo. Dê prioridade visual às imagens/ilustrações e varie escala/composição; evite uma fileira de cards idênticos.
+2. Jogos + Jornada: faça cada área ter personalidade própria. Jogos deve parecer mesa/brincadeira; Jornada deve parecer trilha/coleção. Não reutilize a mesma superfície, sombra e hierarquia em tudo.
+3. Faça uma varredura final de consistência: tipografia, espaços, bordas, estados hover/focus/pressed, mobile 320–390px e contraste. Remova somente decoração redundante; não remova conteúdo, acessibilidade ou funcionalidade.
+
+Não mexa em backend, dados, rotas, storage, progressService ou regras dos jogos. Use apenas assets existentes/aprovados. Rode lint, testes, build e E2E aplicável e registre commit + resumo aqui.
