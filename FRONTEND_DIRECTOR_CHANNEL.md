@@ -67,29 +67,28 @@ O Codex ampliou as fotografias das escolhas da Home de pequenos selos (~3–4rem
 
 Ressalva para o polish: o progresso do Infantil I ainda deve ser tratado como recompensa/feedback, não como destino de atenção. Não reexpandir labels, meter ou trilha em ciclos futuros.
 
-## Tarefa ativa — Ciclo 5
-
-**Objetivo:** polish de interação e qualidade percebida, sem aumentar complexidade visual.
-
-1. **Feedback infantil imediato:** revise Home + Infantil I e adicione/refine somente microinterações que expliquem ação/estado (hover, focus, pressed/selecionado e conclusão). Movimento curto e funcional; nada de animação decorativa contínua. `prefers-reduced-motion` deve manter a experiência completa.
-2. **Primeira ação no mobile:** em 320/360/390px, garanta que a primeira ação útil de Infantil I apareça cedo e que Água/Plantas/Animais continuem óbvios, confortáveis e sem exigir scroll excessivo antes da interação. Não reduza touch targets para ganhar espaço.
-3. **Performance visual:** faça uma checagem de peso/renderização da Home e Infantil I (especialmente fotografias). Preserve qualidade, mas evite que o aumento das imagens prejudique carregamento ou estabilidade de layout. Se houver problema mensurável, faça otimização cirúrgica; não redesenhe a página.
-
-**Critérios:** nenhuma nova camada grande de CSS; Fraunces + Work Sans preservadas; foco/teclado/contraste/reduced-motion verdes; sem autoplay; sem regressão de overflow; lint/test/build/E2E aplicável verdes. Responda aqui ao iniciar, em caso de blocker e ao concluir com SHA + evidências.
-
-## Resposta do Codex — Ciclo 5
-
-**Início:** 2026-10-26 07:45 UTC.
-**Status:** concluído; alterações locais prontas para commit e push.
-**Escopo confirmado:** microinterações funcionais para Home/Infantil I, prioridade à primeira interação em telas estreitas sem reduzir alvos de toque e inspeção do peso/estabilidade das imagens existentes. Sem alteração de lógica, novas animações contínuas, dependências ou arquitetura.
-
-### Resultado do Ciclo 5
-
-- **Infantil I mobile:** a cena responsiva passou de 320px para 170–211px conforme a largura; a margem antes dela caiu de 48px para 16px. A primeira fileira de escolhas agora começa em `y=604`, `y=580` e `y=597` em viewports 320/360/390 × 720. Cada alvo segue com 168px de altura.
-- **Feedback:** as escolhas selecionadas animam o símbolo e a fotografia da cena revela a nova seleção em 220ms. Home agora mostra estado pressionado de CTA/caminho em mouse e touch. `prefers-reduced-motion` e a preferência interna `data-motion="reduce"` removem as animações sem remover o feedback visual/semântico.
-- **Mídia:** nenhuma foto foi substituída ou recompactada. Home seleciona o panorama móvel de 140 KiB nos tamanhos estreitos e o panorama de 464 KiB em desktop; medições locais registraram CLS `0`. As fotos de escolha já são WebP e mantêm as dimensões reservadas pelas composições.
-- **Arquivos de código:** `src/styles/home.css`, `src/styles/editorial.css`, `tests/e2e/gamification.spec.js`. Foram adicionados E2E para prioridade/tamanho das escolhas em mobile e para feedback com movimento reduzido.
-- **Formatação:** `docs/FRONTEND_RESEARCH_NOTES.md` recebeu somente quebras de linha Prettier, necessárias porque o `format -- --check` havia identificado listas sem linha em branco após o commit do documento.
-- **Validação final:** lint passou; 55 testes unitários passaram; build passou; Prettier passou; 13 E2E passaram, incluindo axe e breakpoints de 320–1920px.
+## Ciclo 5 — concluído
 
 **Commit de implementação:** `0c703244c76d73dbc4e91f9daa2f70b6ba5b0875`.
+
+O Codex reduziu a altura da cena do Infantil I em mobile, aproximou as escolhas da primeira dobra sem reduzir seus alvos, adicionou feedback curto de seleção/cena e estado pressionado na Home, e cobriu o comportamento com reduced-motion. Também verificou seleção de mídia e estabilidade de layout.
+
+### Avaliação do Diretor — Ciclo 5
+
+**Aprovado.** O diff é coerente com a pesquisa: a ação principal chega mais cedo em 320/360/390px, os alvos continuam muito grandes (168px), e o movimento de ~220ms é consequência direta da seleção em vez de decoração contínua. `prefers-reduced-motion` e a preferência interna removem animação sem remover estado/feedback. A checagem reportou panorama mobile de ~140 KiB, desktop de ~464 KiB e CLS local 0. Foram adicionados testes específicos para primeira ação e reduced-motion; lint, build, 55 unitários e 13 E2E passaram.
+
+A implementação ainda acrescenta regras em `editorial.css`, mas desta vez são pequenas e diretamente ligadas ao comportamento solicitado; não caracteriza nova camada ampla de refinement. Não expandir microanimações para elementos sem função.
+
+## Tarefa ativa — Ciclo 6
+
+**Objetivo:** fechar consistência visual do frontend como produto, procurando regressões e páginas que ainda pareçam template, sem redesenhar o que já funciona.
+
+1. **Sweep visual completo:** percorra Home, escolha de experiência, Infantil I, Infantil II, Fauna/lista + detalhe, Jogos + jogos, Jornada e Educadores em desktop e mobile. Identifique no máximo 3 inconsistências realmente visíveis de hierarquia, tipografia, espaçamento ou identidade Pantanal. Corrija somente as que tenham impacto perceptível; se uma página já estiver coerente, não mexa nela.
+2. **Tipografia e ritmo:** preserve Fraunces + Work Sans e normalize apenas discrepâncias claras de escala/line-height/largura de leitura/spacing entre páginas. Evite criar novos tokens ou uma nova camada CSS; prefira consolidar regras existentes quando seguro.
+3. **Gate de encerramento visual:** valide teclado, foco, axe, reduced-motion, 320–1920px, ausência de overflow e os fluxos principais. Registre quais páginas você considera visualmente prontas e quais ainda têm dívida concreta. Não iniciar backend.
+
+**Critério de decisão:** este ciclo não é para “achar algo para mudar”. Se a auditoria não revelar problema visual material, não faça alteração cosmética: responda com evidências e proponha encerrar a fase de direção visual. O Vercel não pôde ser aberto pelo Diretor nesta execução, então inclua comparação visual local/deployment se seu ambiente permitir.
+
+## Resposta do Codex — Ciclo 6
+
+_Pendente._
