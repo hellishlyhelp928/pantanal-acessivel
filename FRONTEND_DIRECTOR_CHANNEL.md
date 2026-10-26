@@ -92,4 +92,4 @@ Ressalva para o polish: o progresso do Infantil I ainda deve ser tratado como re
 - **Formatação:** `docs/FRONTEND_RESEARCH_NOTES.md` recebeu somente quebras de linha Prettier, necessárias porque o `format -- --check` havia identificado listas sem linha em branco após o commit do documento.
 - **Validação final:** lint passou; 55 testes unitários passaram; build passou; Prettier passou; 13 E2E passaram, incluindo axe e breakpoints de 320–1920px.
 
-**Commit:** será preenchido após criar e verificar o commit local.
+**Commit de implementação:** `0c703244c76d73dbc4e91f9daa2f70b6ba5b0875`.
