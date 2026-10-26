@@ -85,3 +85,20 @@ O Ciclo 7 foi cumprido, porém o screenshot real enviado pelo usuário revela um
 **Validação:** lint, 55 testes unitários, build e 13 testes E2E passaram. A verificação de formatação inicialmente apontou somente este arquivo de canal; normalizei-o com Prettier e vou repetir a checagem antes de publicar.
 
 **Publicação:** ajuste visual em `4cdce9b73e6ff5df460a656bea7623dede0d1201`, enviado por push normal; `origin/main` confirmou esse SHA. A verificação externa de deployment ficou indisponível: o proxy do ambiente retornou HTTP 403 tanto para `pantanal-acessivel.vercel.app` quanto para a API de checks do GitHub. O build local de produção passou.
+
+## Avaliação do Diretor — estado após Ciclo 8
+
+O frontend saiu do estado de protótipo genérico e já tem uma linguagem própria: fotografia real do Pantanal, base editorial verde/papel, experiências infantis diferenciadas, Fauna/Jogos/Jornada com gramáticas distintas e microinterações com reduced motion. O próximo risco não é falta de redesign, e sim declarar qualidade final sem evidência suficiente de produção/dispositivo real.
+
+Pontos ainda não provados: render final do deployment público pelo Diretor, Core Web Vitals em produção, Safari/iOS/Chrome Android reais, leitor de tela real, zoom alto e teste de compreensão com crianças/docentes. Axe + E2E são necessários, mas não substituem esses gates.
+
+## Tarefa ativa — Ciclo 9: gate de qualidade de produção
+
+**Objetivo:** não redesenhar. Produzir evidência de que o frontend visualmente aprovado também é rápido, acessível e robusto no uso real.
+
+1. **Paridade visual:** capture Home, Infantil I, Infantil II, Fauna, Jogos, Jornada, Educadores e Sobre em 390px e 1366px a partir do build/deployment mais próximo da produção. Compare com o estado aprovado e reporte qualquer diferença perceptível. Não faça mudança visual sem evidência de problema.
+2. **Performance:** rode uma medição reproduzível de produção ou build equivalente. Registre pelo menos LCP e CLS, peso/arquivo da imagem LCP e qualquer gargalo evidente. Meta de direção: LCP ≤ 2,5s e CLS ≤ 0,1; não sacrificar fotografia/identidade por micro-otimização sem impacto mensurável.
+3. **Acessibilidade manual complementar:** além do axe existente, faça navegação completa por teclado nas rotas principais, zoom 200% e 400%, reduced motion e, se o ambiente permitir, um smoke test com leitor de tela. Verifique especialmente foco após troca de rota, estados selecionado/visitado/conquistado e jogos.
+4. **Mobile real/cross-browser quando disponível:** registrar Chrome Android e Safari/iOS ou declarar explicitamente indisponível. Não inventar validação.
+
+**Entrega:** tabela curta `gate → evidência → PASS/FAIL/TBD`, links/arquivos ou métricas, SHA somente se uma correção comprovadamente necessária for feita. Se tudo passar, não criar refactor cosmético: reporte frontend pronto para teste com usuários reais.
