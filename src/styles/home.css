@@ -786,9 +786,9 @@
   }
 
   .adventure-choice__copy {
-    width: min(65%, 17rem);
+    width: min(55%, 17rem);
     min-height: 8rem;
-    margin-inline-start: 33%;
+    margin-inline-start: 42%;
     padding: 0.55rem 0.7rem;
     border-radius: 1rem;
     background: var(--color-overlay-paper-soft);
@@ -797,8 +797,8 @@
   }
 
   .adventure-choice--exploradores .adventure-choice__copy {
-    width: min(65%, 17rem);
-    margin-inline-start: 33%;
+    width: min(55%, 17rem);
+    margin-inline-start: 42%;
   }
 
   .adventure-choice__name {
