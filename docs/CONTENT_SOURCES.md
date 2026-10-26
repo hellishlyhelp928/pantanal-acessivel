@@ -51,3 +51,7 @@ Nenhuma fonte científica ou fotografia externa foi adicionada. A cena de Infant
 ## Atualização fotográfica — 26/10/2026
 
 O acesso à Wikimedia voltou a funcionar. Três fotografias recebidas nos ZIPs e uma fotografia de jacaré obtida da Wikimedia substituem mídia abstrata nas áreas de paisagem/temas/jogos. Autores, páginas originais, licenças e transformações estão em `src/assets/photography/README.md` e `src/data/photographs.js`; créditos públicos ficam no rodapé. As derivadas mantêm as licenças das fotos. Essa revisão de mídia não adiciona afirmações científicas nem transforma a espécie fotografada na identificação do animal do relatório. Demais imagens fornecidas continuam fora da versão pública enquanto a licença não for verificada.
+
+## Símbolos fornecidos pelo usuário — 26/10/2026
+
+A família de 11 símbolos do `Pictures.zip` foi recebida como JPG 2048×2048 com fundo branco. Foram recortados e convertidos para WebP; o fundo branco contíguo foi removido para uso em superfícies diversas. Símbolos incorporados no projeto: água, vegetação, fauna genérica, cuidado, observação, descoberta, quebra-cabeça, pares e trilha/jornada. Arquivos redundantes da trilha foram mantidos como duas composições para usos diferentes. Direitos/licença, ferramenta e autoria de geração não vieram nos metadados/ZIP: uso no site foi solicitado pelo usuário; proveniência/licença externa continua TBD. Não se atribui espécie à pegada.

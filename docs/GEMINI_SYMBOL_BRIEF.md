@@ -49,3 +49,7 @@ Setas, fechar, menu, imprimir, áudio, checagem e controles de acessibilidade co
 ## 6. Entrega e revisão
 
 Enviar arquivos separados, mais uma prancha de referência, sem logotipo fictício. Guardar os prompts e registrar que a arte foi gerada por IA, ferramenta/data e termos aplicáveis. Antes de incorporar: conferir transparência, legibilidade em 32/64px, coerência, contraste e semelhanças indevidas; remover metadados desnecessários; otimizar SVG/PNG e criar alternativas textuais conforme o contexto. A aplicação deve continuar compreensível sem animação e com teclado/leitor de tela.
+
+## Família recebida e incorporada
+
+O projeto recebeu uma prancha de 11 símbolos em `Pictures.zip` e incorporou seus recortes em `src/assets/symbols/`. Os JPGs têm fundo branco opaco; o site usa derivados WebP com o branco conectado às bordas removido. Os nomes cobrem água, vegetação, fauna, observar, descobrir, pares, quebra-cabeça, cuidar, proteger e duas cenas de jornada. A prancha é suficiente para esta etapa visual; o prompt acima fica como referência para pedir refinamentos futuros (por exemplo transparência original e versão vetorial). Os símbolos não substituem fotos documentais nem ícones de controles funcionais.

@@ -3,6 +3,7 @@ import landscapeMobile from "../../assets/photography/panorama-mobile.webp";
 import curiousSign from "../../assets/home/pequenos-curiosos-sign.webp";
 import explorerFieldbook from "../../assets/home/exploradores-fieldbook.webp";
 import { icon } from "../../components/common/icon.js";
+import { SymbolArt } from "../../components/common/symbol-art.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { SkipLink } from "../../components/common/skip-link.js";
@@ -68,7 +69,7 @@ const learningMarkup = learningSteps
       { icon: iconName, title, description },
       index,
     ) => `<li class="learning-step learning-step--${index + 1}">
-      <span class="learning-step__icon" aria-hidden="true">${icon(iconName)}</span>
+      <span class="learning-step__icon" aria-hidden="true">${SymbolArt({ water: "water", leaf: "plants", paw: "fauna", spark: "care" }[iconName])}</span>
       <h3>${title}</h3>
       <p>${description}</p>
     </li>`,

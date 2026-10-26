@@ -1,4 +1,4 @@
-import { TopicPhotograph } from "../content/topic-photograph.js";
+import { SymbolArt } from "./symbol-art.js";
 import { achievements } from "../../data/achievements.js";
 import { pantanalTopics } from "../../data/pantanal-topics.js";
 import {
@@ -9,7 +9,7 @@ import { icon } from "./icon.js";
 
 function achievementSeal(achievement, earned) {
   return `<li class="journey-progress__seal${earned ? " is-earned" : ""}" aria-label="${achievement.title}: ${earned ? "conquistada" : "ainda não conquistada"}">
-    <span class="journey-progress__seal-art journey-progress__seal-art--${achievement.id}" aria-hidden="true">${icon(achievement.icon)}</span>
+    <span class="journey-progress__seal-art journey-progress__seal-art--${achievement.id}" aria-hidden="true">${SymbolArt(achievement.id === "water-explorer" ? "water" : achievement.id === "green-friend" ? "plants" : achievement.id === "fauna-observer" ? "fauna" : achievement.id === "challenge-keeper" ? "observe" : achievement.id === "pantanal-caregiver" ? "care" : "discover")}</span>
     <span>${achievement.title}</span>
     <span class="journey-progress__seal-state">${earned ? "Conquistada" : "A descobrir"}</span>
   </li>`;
@@ -39,14 +39,14 @@ export function JourneyProgress({
     .map((topic) => {
       const visited = progress.visitedTopics.includes(topic.id);
       return `<li class="journey-progress__stop${visited ? " is-complete" : ""}" aria-label="${topic.label}: ${visited ? "visitado" : "a explorar"}">
-      <span class="journey-progress__stop-icon" aria-hidden="true">${TopicPhotograph(topic.id)}</span><span>${topic.label}</span><span class="journey-progress__stop-state">${visited ? "Descoberto" : "Explore"}</span>
+      <span class="journey-progress__stop-icon" aria-hidden="true">${SymbolArt(topic.id === "water" ? "water" : topic.id === "vegetation" ? "plants" : topic.id === "fauna" ? "fauna" : "protect")}</span><span>${topic.label}</span><span class="journey-progress__stop-state">${visited ? "Descoberto" : "Explore"}</span>
     </li>`;
     })
     .join("");
 
   return `<section class="journey-progress${compact ? " journey-progress--compact" : ""}" data-journey-progress="${compact ? "infantil-i" : "infantil-ii"}" data-journey-detail="${detail}" aria-labelledby="journey-progress-title">
     <div class="journey-progress__heading"><div><p class="eyebrow">Sua jornada</p><h2 id="journey-progress-title">${compact ? "Descobertas" : "Um caminho feito de descobertas"}</h2></div>
-      <span class="journey-progress__count" aria-label="${found} temas explorados">${icon("leaf")}<strong>${found}</strong><span>${compact ? "temas" : "temas explorados"}</span></span>
+      <span class="journey-progress__count" aria-label="${found} temas explorados">${SymbolArt("journey")}<strong>${found}</strong><span>${compact ? "temas" : "temas explorados"}</span></span>
     </div>
     <div class="journey-progress__meter" role="progressbar" aria-label="Progresso da jornada" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}" aria-valuetext="${done} de ${total} etapas concluídas"><span style="--journey-progress: ${total ? (done / total) * 100 : 0}%"></span></div>
     <div class="journey-progress__trail">

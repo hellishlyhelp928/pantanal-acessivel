@@ -1,4 +1,4 @@
-import { TopicPhotograph } from "../content/topic-photograph.js";
+import { SymbolArt } from "./symbol-art.js";
 import { progressService } from "../../services/progress/progress-service.js";
 
 export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
@@ -11,7 +11,7 @@ export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
       ) => `<li class="discovery-trail__stop">
         <button class="discovery-trail__button" type="button" data-trail-theme="${themeId}" aria-pressed="false" aria-controls="${id}-detail">
           <span class="discovery-trail__number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-          <span class="discovery-trail__icon" aria-hidden="true">${TopicPhotograph(themeId)}</span>
+          <span class="discovery-trail__icon" aria-hidden="true">${SymbolArt(themeId === "water" ? "water" : themeId === "vegetation" ? "plants" : themeId === "fauna" ? "fauna" : "protect")}</span>
           <span class="discovery-trail__copy"><strong>${title}</strong><span>${hint}</span></span>
           <span class="discovery-trail__visited" data-visited-marker${visited.has(themeId) ? "" : " hidden"}>Visto</span>
         </button>
@@ -27,9 +27,7 @@ export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
       <p>Explore os temas, leia uma pergunta e siga sua curiosidade.</p>
     </header>
     <div class="discovery-trail__map">
-      <svg class="discovery-trail__route-art" viewBox="0 0 1000 500" aria-hidden="true" focusable="false">
-        <path d="M250 110C410 15 590 15 750 110S590 250 250 390s340 175 500 60" />
-      </svg>
+      ${SymbolArt("trilha", "discovery-trail__route-symbol")}
       <ol class="discovery-trail__stops">${stops}</ol>
     </div>
     <p class="discovery-trail__map-note">Uma jornada educativa conceitual, não um mapa geográfico.</p>
