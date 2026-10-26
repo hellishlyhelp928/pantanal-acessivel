@@ -4,6 +4,8 @@ import { SkipLink } from "../../components/common/skip-link.js";
 import { Container } from "../../components/layout/container.js";
 import { icon } from "../../components/common/icon.js";
 
+import { PantanalMark } from "../../components/common/pantanal-mark.js";
+
 export function AboutPage() {
   return `${SkipLink()}${Header({ current: "sobre" })}<main id="conteudo" class="about-page">
     ${Container(
@@ -13,7 +15,7 @@ export function AboutPage() {
         <p>O Pantanal Acessível aproxima crianças, educadores e comunidade escolar das paisagens e histórias do bioma por meio de exploração, observação e brincadeira.</p>
       </header>
       <section class="about-page__territory" aria-labelledby="about-territory-title">
-        <div class="about-page__territory-art" aria-hidden="true">${icon("water")}</div>
+        <div class="about-page__territory-art" aria-hidden="true">${PantanalMark("water")}</div>
         <div>
           <p class="eyebrow">Território e observação</p>
           <h2 id="about-territory-title">Poconé e a Transpantaneira</h2>

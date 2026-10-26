@@ -1,4 +1,15 @@
 export const contentSources = {
+  "commons-capybara-fleischmann": {
+    id: "commons-capybara-fleischmann",
+    title: "Pantanal capybara JF5 — Jan Fleischmann / Wolves201",
+    type: "Fotografia com descrição de localização",
+    document:
+      "https://commons.wikimedia.org/wiki/File:Pantanal_capybara_JF5.jpg",
+    sections: ["Descrição e licença CC BY-SA 4.0"],
+    consulted: "2026-10-26",
+    limitation:
+      "Fonte visual externa; não comprova observação no relatório escolar nem fundamenta generalizações biológicas.",
+  },
   "geography-pocone-part-3": {
     id: "geography-pocone-part-3",
     title: "Trabalho de Geografia: Poconé — parte 3",

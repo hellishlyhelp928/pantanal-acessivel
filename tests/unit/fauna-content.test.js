@@ -8,7 +8,7 @@ describe("Pantanal educational content", () => {
   it("keeps animal observations source-linked without showing unsupported fields", () => {
     expect(animals.map((animal) => animal.commonName)).toEqual([
       "Jacaré",
-      "Pato selvagem",
+      "Capivara",
     ]);
     for (const animal of animals) {
       expect(animal.sourceIds.length).toBeGreaterThan(0);
@@ -44,7 +44,7 @@ describe("Pantanal educational content", () => {
     expect(catalog.route.key).toBe("fauna");
     expect(catalog.route.from).toBe("infantil-i");
     expect(catalog.markup).toContain("Jacaré");
-    expect(catalog.markup).toContain("Pato selvagem");
+    expect(catalog.markup).toContain("Capivara");
     expect(catalog.markup).toContain("Água e baías");
     expect(catalog.markup).toContain("Um bioma, muitas relações");
     expect(catalog.markup).not.toContain("TBD");
@@ -59,13 +59,21 @@ describe("Pantanal educational content", () => {
     expect(detail.markup).toContain("Ver origem deste conteúdo");
     expect(detail.markup).toContain('href="#/fauna?origem=infantil-i"');
     expect(detail.markup).toContain("Voltar para Infantil I");
+    const capybara = renderRoute(
+      "#/fauna/capivara-pantanal?origem=infantil-ii",
+    );
+    expect(capybara.markup).toContain("Referência fotográfica");
+    expect(capybara.markup).toContain(
+      "não é apresentada como animal observado",
+    );
+    expect(capybara.markup).toContain("Wolves201");
+    expect(capybara.markup).toContain("CC BY-SA 4.0");
   });
 
   it("preserves the originating experience through fauna routes", () => {
     expect(routeForHash("#/fauna?origem=infantil-ii").from).toBe("infantil-ii");
     expect(
-      routeForHash("#/fauna/pato-selvagem-registro-de-campo?origem=infantil-ii")
-        .from,
+      routeForHash("#/fauna/capivara-pantanal?origem=infantil-ii").from,
     ).toBe("infantil-ii");
     expect(routeForHash("#/fauna/unknown-animal").key).toBe("naoEncontrado");
   });

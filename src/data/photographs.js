@@ -3,7 +3,17 @@ import river from "../assets/photography/rio.webp";
 import vegetation from "../assets/photography/vegetacao.webp";
 import caiman from "../assets/photography/jacare.webp";
 
+import capybara from "../assets/photography/capivara.webp";
+
 export const photographs = {
+  capybara: {
+    src: capybara,
+    alt: "Capivara na água junto à margem com vegetação no Pantanal.",
+    author: "Jan Fleischmann / Wolves201",
+    source: "https://commons.wikimedia.org/wiki/File:Pantanal_capybara_JF5.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
   landscape: {
     src: panorama,
     alt: "Vista aérea de áreas alagadas e vegetação no Pantanal, Mato Grosso.",

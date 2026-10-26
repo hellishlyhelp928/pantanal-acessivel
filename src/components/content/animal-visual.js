@@ -14,8 +14,8 @@ const illustrations = {
 
 export function AnimalVisual({ animal, className = "" }) {
   if (animal.visual.kind === "licensed-photograph") {
-    const photo = photographs.fauna;
-    return `<div class="animal-visual animal-visual--photo ${className}"><img src="${photo.src}" alt="${escapeHTML(photo.alt)}" width="1200" height="800" loading="lazy" /><span class="animal-visual__caption">Foto de referência · ${photo.author}</span></div>`;
+    const photo = photographs[animal.visual.photoKey ?? "fauna"];
+    return `<div class="animal-visual animal-visual--photo ${animal.visual.photoKey === "capybara" ? "animal-visual--capybara" : ""} ${className}"><img src="${photo.src}" alt="${escapeHTML(photo.alt)}" width="1200" height="800" loading="lazy" /><span class="animal-visual__caption">Foto de referência · ${photo.author}</span></div>`;
   }
   const illustration = illustrations[animal.visual.assetId];
   if (!illustration) {

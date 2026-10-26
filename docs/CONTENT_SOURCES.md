@@ -55,3 +55,11 @@ O acesso à Wikimedia voltou a funcionar. Três fotografias recebidas nos ZIPs e
 ## Símbolos fornecidos pelo usuário — 26/10/2026
 
 A família de 11 símbolos do `Pictures.zip` foi recebida como JPG 2048×2048 com fundo branco. Foram recortados e convertidos para WebP; o fundo branco contíguo foi removido para uso em superfícies diversas. Símbolos incorporados no projeto: água, vegetação, fauna genérica, cuidado, observação, descoberta, quebra-cabeça, pares e trilha/jornada. Arquivos redundantes da trilha foram mantidos como duas composições para usos diferentes. Direitos/licença, ferramenta e autoria de geração não vieram nos metadados/ZIP: uso no site foi solicitado pelo usuário; proveniência/licença externa continua TBD. Não se atribui espécie à pegada.
+
+## Ciclo 6 — capivara, 26/10/2026
+
+- Fonte: [Pantanal capybara JF5](https://commons.wikimedia.org/wiki/File:Pantanal_capybara_JF5.jpg), Jan Fleischmann / Wolves201.
+- Licença: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Informação utilizada: identificação e localização fornecidas pela descrição da foto; redação própria limitada ao que se vê (capivara na água, margem com vegetação). Não é um registro da visita escolar. Alimentação, conservação e outros dados biológicos permanecem sem afirmações.
+- Derivada local `src/assets/photography/capivara.webp`: redimensionamento para 1200px e conversão WebP; mesma licença CC BY-SA 4.0. Crédito e link de licença disponíveis no rodapé.
+- Símbolos de água/margem, folhagem, capivara e cuidado: SVGs decorativos originais do projeto em `pantanal-mark.js`, sem uso de packs externos; não representam cartografia nem identificação botânica científica.

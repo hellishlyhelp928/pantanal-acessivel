@@ -29,7 +29,7 @@ function Breadcrumbs({ current, from }) {
 }
 
 function SourceContext() {
-  return `<p class="fauna-page__source-context">Cada nota indica sua origem. A foto de jacaré é uma referência visual, não uma identificação do animal do relato; a ave permanece ilustrada.</p>`;
+  return `<p class="fauna-page__source-context">Cada nota indica sua origem. A foto de jacaré é uma referência visual, não uma identificação do animal do relato; a capivara vem de uma fotografia externa identificada como feita no Pantanal.</p>`;
 }
 
 export function FaunaCatalogPage({ from = "" } = {}) {
@@ -40,12 +40,12 @@ export function FaunaCatalogPage({ from = "" } = {}) {
         <div class="fauna-page__heading-copy">
           <p class="eyebrow">Caderno de campo</p>
           <h1 tabindex="-1">Animais do Pantanal</h1>
-          <p>Abra o caderno de campo e conheça observações citadas nos materiais do projeto.</p>
+          <p>Abra o caderno de campo e conheça registros e fotografias do Pantanal.</p>
         </div>
         <div class="fauna-page__heading-art" aria-hidden="true">${TopicPhotograph("preservation")}</div>
       </header>
       <section class="fauna-page__animal-section" aria-labelledby="fauna-list-title">
-        <div class="fauna-page__section-heading"><p class="eyebrow">Registros disponíveis</p><h2 id="fauna-list-title">Quem apareceu no relatório?</h2></div>
+        <div class="fauna-page__section-heading"><p class="eyebrow">Registros disponíveis</p><h2 id="fauna-list-title">Encontros com a fauna</h2></div>
         <ul class="animal-card-list">${animals.map((animal) => AnimalCard({ animal, origin: from })).join("")}</ul>
         ${SourceContext()}
       </section>
@@ -72,12 +72,12 @@ export function AnimalDetailPage({ animal, from = "" } = {}) {
       `${Breadcrumbs({ current: animal.commonName, from })}
       <a class="animal-detail-page__back" href="#/fauna${originQuery}">← Voltar aos animais</a>
       <article class="animal-detail">
-        <div class="animal-detail__visual-wrap">${AnimalVisual({ animal, className: "animal-detail__visual" })}<span class="animal-detail__status">Registro de observação</span></div>
+        <div class="animal-detail__visual-wrap">${AnimalVisual({ animal, className: "animal-detail__visual" })}<span class="animal-detail__status">${animal.visual.photoKey === "capybara" ? "Referência fotográfica" : "Registro de observação"}</span></div>
         <div class="animal-detail__copy">
           <p class="eyebrow">Fauna <span aria-hidden="true">·</span> Pantanal</p>
           <h1 tabindex="-1">${escapeHTML(animal.commonName)}</h1>
           <p class="animal-detail__description">${escapeHTML(animal.shortDescription)}</p>
-          <p class="animal-detail__caveat">O registro conta o que foi observado, sem atribuir uma espécie ou características que a fonte não informa.</p>
+          <p class="animal-detail__caveat">${animal.visual.photoKey === "capybara" ? "Esta foto é uma referência externa. A capivara não é apresentada como animal observado na visita escolar." : "O registro conta o que foi observado, sem atribuir uma espécie ou características que a fonte não informa."}</p>
           ${sourceNote}
         </div>
       </article>

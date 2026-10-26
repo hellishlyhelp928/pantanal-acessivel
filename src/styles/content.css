@@ -458,3 +458,40 @@
     margin-block: calc(var(--space-2) * -1) calc(var(--space-2) * -1);
   }
 }
+
+/* Field sketches: editorial illustrations, not circular UI controls. */
+.pantanal-mark {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.topic-card .topic-card__mark {
+  width: 6rem;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.animal-visual--capybara img {
+  object-position: 45% 65%;
+}
+
+.animal-visual.animal-visual--capybara {
+  display: block;
+  min-height: 0;
+  aspect-ratio: auto;
+  background: var(--palette-paper-100);
+}
+.animal-visual.animal-visual--capybara img {
+  height: auto;
+  aspect-ratio: 1200 / 697;
+  object-fit: contain;
+}
+.animal-visual.animal-visual--capybara .animal-visual__caption {
+  position: static;
+  display: block;
+  max-width: none;
+  border-radius: 0;
+  padding: var(--space-2);
+  font-size: var(--font-size-caption);
+}

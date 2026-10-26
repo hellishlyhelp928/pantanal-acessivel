@@ -19,23 +19,24 @@ export const animals = [
     contentStatus: "registro contextual citado em fonte do projeto",
   },
   {
-    id: "pato-selvagem-registro-de-campo",
-    commonName: "Pato selvagem",
-    category: "Fauna — observação registrada",
+    id: "capivara-pantanal",
+    commonName: "Capivara",
+    category: "Fauna — referência fotográfica",
     habitat: null,
     shortDescription:
-      "O relatório da visita cita a observação de um pato selvagem, sem identificar a espécie.",
+      "Nesta fotografia do Pantanal, uma capivara aparece na água, junto à margem com vegetação. Observe seu contorno e os reflexos ao redor.",
     curiosity: null,
     conservationNote: null,
-    sourceIds: ["geography-pocone-part-3"],
+    sourceIds: ["commons-capybara-fleischmann"],
     visual: {
-      assetId: "ave-abstrata",
-      kind: "project-created-svg",
-      alt: "Ilustração educativa de uma ave aquática; o relatório não identifica a espécie.",
-      status:
-        "Ilustração criada pelo projeto; não representa uma espécie identificada",
+      assetId: "capivara-pantanal-fleischmann",
+      photoKey: "capybara",
+      kind: "licensed-photograph",
+      alt: "Capivara na água junto à margem com vegetação no Pantanal.",
+      status: "Fotografia de Jan Fleischmann / Wolves201, CC BY-SA 4.0",
     },
-    contentStatus: "registro contextual citado em fonte do projeto",
+    contentStatus:
+      "referência fotográfica externa; não é observação do relatório escolar",
   },
 ];
 

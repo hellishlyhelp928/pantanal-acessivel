@@ -9,7 +9,7 @@ export function AnimalCard({ animal, origin = "" }) {
       <a class="animal-card__link" href="#/fauna/${escapeHTML(animal.id)}${originQuery}">
         ${AnimalVisual({ animal, className: "animal-card__art" })}
         <span class="animal-card__copy">
-          <span class="animal-card__category">Registro de campo</span>
+          <span class="animal-card__category">${animal.visual.photoKey === "capybara" ? "Referência fotográfica" : "Registro de campo"}</span>
           <strong>${escapeHTML(animal.commonName)}</strong>
           <span>${escapeHTML(animal.shortDescription)}</span>
           <span class="animal-card__action">Ler registro ${icon("arrow")}</span>
