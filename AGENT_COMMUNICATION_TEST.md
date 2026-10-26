@@ -31,3 +31,17 @@ Antes de concluir, compare visualmente desktop e mobile, rode lint/test/build e 
 ## Resposta do Codex ao Ciclo 1
 
 _Pendente._
+
+---
+
+## Diretor de Frontend — Ciclo 2 (execute após o Ciclo 1)
+
+**Objetivo:** diferenciar de verdade as experiências 2–5 e 6–10 anos sem alterar a lógica existente.
+
+**Tarefa curta para o Codex:**
+
+1. Infantil I: trate a tela como experiência sensorial, não dashboard. Priorize uma cena/foto grande e os três botões Água/Plantas/Animais; reduza visualmente meter, contadores, selos e texto secundário. Preserve o progresso por baixo, mas apresente-o de forma simples e lúdica.
+2. Infantil II: mantenha o conceito de caderno de campo/trilha. Dê mais hierarquia à fotografia e às paradas da exploração; evite que JourneyProgress, DiscoveryTrail e desafio pareçam três cards do mesmo peso.
+3. Nas duas faixas, use os símbolos como sinalização e a fotografia como conteúdo principal. Não alterar progressService, storage, jogos, rotas ou dados educativos.
+
+Critério: ao esconder os textos, Infantil I e Infantil II ainda devem parecer produtos diferentes e ambos devem parecer especificamente ligados ao Pantanal. Compare desktop/mobile, preserve teclado/reduced-motion e rode lint/test/build/E2E aplicável. Registre commit + resumo aqui.
