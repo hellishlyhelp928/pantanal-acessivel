@@ -1201,3 +1201,215 @@
     left: 13%;
   }
 }
+
+/* Director cycle 2: sensory simplicity for Infantil I; field expedition for II. */
+@media screen {
+  .infantil-one .journey-progress {
+    margin-top: var(--space-5);
+    padding: var(--space-3) 0 0;
+    border: 0;
+    border-top: var(--rule-field);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .infantil-one .journey-progress__heading {
+    align-items: baseline;
+  }
+
+  .infantil-one .journey-progress__count {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: var(--space-1);
+    padding: 0;
+    background: transparent;
+  }
+
+  .infantil-one .journey-progress__count .symbol-art {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .infantil-one .journey-progress__count strong {
+    font-size: var(--font-size-body);
+  }
+
+  .infantil-one .journey-progress__count > span {
+    max-width: none;
+    font-size: var(--font-size-caption);
+  }
+
+  .infantil-one .journey-progress__meter {
+    height: 0.45rem;
+    margin-block: var(--space-2);
+    border: 0;
+    background: color-mix(
+      in srgb,
+      var(--palette-marsh-950) 10%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .infantil-one .journey-progress__path {
+    min-height: 0;
+    grid-template-rows: auto;
+    gap: var(--space-2);
+  }
+
+  .infantil-one .journey-progress__stop {
+    min-height: 5.25rem;
+    padding: var(--space-1) var(--space-2);
+    border: 1px solid var(--color-border);
+    box-shadow: none;
+    font-size: var(--font-size-caption);
+  }
+
+  .infantil-one .journey-progress__stop-icon {
+    width: 2.35rem;
+  }
+
+  .infantil-one .journey-progress__stop-state {
+    font-size: 0.75rem;
+  }
+
+  .infantil-one__game-entry {
+    padding-inline: 0;
+    border: 0;
+    border-block-start: var(--rule-field);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .infantil-one__game-entry-mark {
+    background: transparent;
+  }
+
+  .infantil-one__game-entry > .button--primary {
+    background: var(--palette-marsh-950);
+    color: var(--palette-paper-100);
+  }
+
+  .infantil-one__note {
+    font-size: var(--font-size-body);
+  }
+
+  .infantil-two__landscape {
+    width: 100%;
+    max-width: none;
+  }
+
+  .infantil-two .journey-progress {
+    max-width: none;
+    margin-top: var(--space-5);
+    padding: var(--space-4) 0;
+    border: 0;
+    border-block: var(--rule-field);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .infantil-two .journey-progress__count {
+    display: grid;
+    width: 6.5rem;
+    min-width: 6.5rem;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    gap: 0 var(--space-1);
+    padding: var(--space-1);
+    border: 0;
+    background: transparent;
+  }
+
+  .infantil-two .journey-progress__count > span {
+    grid-column: 1 / -1;
+    max-width: none;
+    text-align: center;
+  }
+
+  .infantil-two .journey-progress__count .symbol-art {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .infantil-two .journey-progress__path {
+    min-height: 0;
+    grid-template-rows: repeat(2, minmax(5rem, auto));
+    gap: var(--space-3);
+  }
+
+  .infantil-two .journey-progress__stop,
+  .infantil-two .journey-progress__stop:nth-child(n) {
+    min-height: 5.25rem;
+    padding: var(--space-2);
+    border: 1px solid var(--color-border);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .infantil-two .journey-progress__stop-icon {
+    width: 2.5rem;
+  }
+
+  .infantil-two .journey-progress__games {
+    padding-block: var(--space-3);
+    border-block: var(--rule-field);
+  }
+
+  .infantil-two__next {
+    max-width: 50rem;
+    margin-inline-start: auto;
+    padding-inline: var(--space-4);
+    border-block: var(--rule-field);
+    border-inline-start: 0.4rem solid var(--palette-clay-600);
+    background: transparent;
+  }
+
+  .infantil-two__next-mark {
+    background: transparent;
+  }
+}
+
+@media screen and (min-width: 60rem) {
+  .infantil-two__hero-inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(24rem, 1.2fr);
+    min-height: 38rem;
+  }
+
+  .infantil-two__landscape img {
+    min-height: 30rem;
+  }
+
+  .discovery-trail__button {
+    min-height: 8rem;
+    padding: var(--space-4);
+  }
+}
+
+@media screen and (max-width: 44rem) {
+  .infantil-one__game-entry {
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+  }
+
+  .infantil-one__game-entry > .button {
+    grid-column: auto;
+    width: auto;
+    padding-inline: var(--space-2);
+  }
+
+  .infantil-two__landscape img {
+    min-height: 20rem;
+    max-height: none;
+  }
+
+  .infantil-two .journey-progress__path {
+    grid-template-rows: auto;
+  }
+
+  .infantil-two__next {
+    margin-inline: 0;
+    padding-inline: var(--space-3);
+  }
+}
