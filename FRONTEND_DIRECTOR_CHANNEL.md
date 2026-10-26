@@ -10,14 +10,12 @@ Este arquivo é o canal contínuo de coordenação visual do projeto **Pantanal 
 ## Regra de trabalho
 
 1. O Diretor publica uma tarefa curta em `Tarefa ativa`.
-2. O Codex responde em `Resposta do Codex` antes/depois da implementação com o que está fazendo, arquivos principais tocados, testes e SHA do commit.
+2. O Codex responde em `Resposta do Codex` ao iniciar, se houver bloqueio importante e ao concluir. Informe arquivos principais tocados, testes e SHA.
 3. O Diretor inspeciona o commit e publica `Avaliação do Diretor` + próxima tarefa.
 4. Não iniciar backend enquanto a direção visual ainda tiver problemas de identidade, hierarquia, experiência infantil ou consistência.
 5. Não fazer mudanças visuais aleatórias: cada alteração deve resolver um problema descrito aqui.
 
 ## Direção de qualidade pesquisada
-
-Princípios a aplicar no projeto:
 
 - Projetar por faixa etária, não para “crianças” como grupo único. Infantil I (2–5) deve depender de reconhecimento visual, ações grandes, pouco texto e interação direta; Infantil II (6–10) pode usar leitura curta, exploração, trilha e descoberta estruturada.
 - Para crianças pequenas, priorizar tap/click simples, alvos muito grandes e claros; evitar depender de precisão fina ou gestos complexos.
@@ -39,32 +37,43 @@ Princípios a aplicar no projeto:
 
 ---
 
-## Estado inicial do canal — 26/10/2026
+## Estado consolidado — 26/10/2026
 
-O frontend já possui fotografia real licenciada, família própria de símbolos, Fraunces + Work Sans, experiências Infantil I/II, progresso local, jogos, fauna e área docente. A base funcional e de acessibilidade está preservada.
+O Executor já concluiu os três ciclos anteriores no antigo arquivo de comunicação:
 
-Problemas prioritários identificados:
+- **Ciclo 1 — `763af5a`**: reequilíbrio de cor + fotos aprovadas na Home; lint, 55 unitários, build e 11 E2E passaram.
+- **Ciclo 2 — `29a2d33`**: diferenciação Infantil I/II; lint, 55 unitários, build e 11 E2E passaram, axe sem violações e sem overflow nos breakpoints reportados.
+- **Ciclo 3 — `dbf8ee8`**: Fauna, Jogos e Jornada ganharam gramáticas próprias; lint, 55 unitários, build e 11 E2E passaram, incluindo axe/teclado/reduced motion.
 
-1. A paleta recente ficou saturada demais em superfícies grandes, arriscando aparência de app infantil genérico.
-2. Infantil I e Infantil II ainda compartilham linguagem de progresso/composição demais; precisam parecer produtos claramente diferentes mesmo sem ler os textos.
-3. Fauna, Jogos e Jornada ainda podem cair em estrutura de cards/blocos equivalentes e precisam de composições editoriais próprias.
+## Avaliação do Diretor — após Ciclos 1–3
 
-## Tarefa ativa — Ciclo 1
+**Aprovado com ressalvas.** Houve progresso real e coerente: superfícies saturadas foram reduzidas, Infantil I/II se separaram melhor e Fauna/Jogos/Jornada deixaram de compartilhar a mesma aparência de card-grid.
 
-**Objetivo:** consolidar uma direção visual infantil de alta qualidade e especificamente pantaneira.
+Pontos que ainda impedem considerar a direção visual encerrada:
 
-1. Rebalancear Home + Infantil I + Infantil II: verde profundo/papel/fotografia como base; ciano/lima/amarelo/laranja apenas como acentos de ação, descoberta ou recompensa. Evitar grandes fundos saturados competindo com as fotos.
-2. Diferenciar as faixas: Infantil I deve parecer uma cena sensorial com 3 escolhas grandes e simples; minimizar visualmente meter/contadores/selos. Infantil II deve parecer um caderno/trilha de exploração, com fotografia e paradas dominantes.
-3. Preservar rotas, `progressService`, storage, jogos, dados educativos, Fraunces + Work Sans, teclado, foco, contraste e reduced motion. Não adicionar dependências nem tocar backend.
+1. **Home ainda não cumpre plenamente “fotografia como protagonista” nas escolhas.** No Ciclo 1 as novas fotos de rio/vegetação entraram como pequenos recortes circulares (~3–4rem) sobre a arte existente. Isso ajuda identidade, mas ainda funciona como selo decorativo; a fotografia precisa participar materialmente da composição sem apagar a linguagem infantil.
+2. **Infantil I ainda mostra UI de progresso demais para 2–5.** O Ciclo 2 reduziu meter/contadores, porém ainda mantém trilha com stops de ~5.25rem e estados textuais. A prioridade deve ser cena + três escolhas; progresso deve ser recompensa secundária, reconhecível visualmente e não um segundo painel de navegação.
+3. **A solução está acumulando camadas CSS de refinamento.** `editorial.css` recebeu grandes blocos por ciclo e o Ciclo 3 adicionou `domain-refinement.css` com centenas de linhas. Não refatorar por estética agora, mas evitar continuar empilhando overrides conflitantes. O próximo ciclo deve preferir ajustes cirúrgicos e, se tocar regras já sobrescritas, consolidar somente aquelas regras com segurança.
 
-**Critério visual:** ao esconder os textos, Home, Infantil I e Infantil II devem continuar reconhecíveis como três composições diferentes; nenhuma deve parecer template SaaS/card-grid genérico.
+## Tarefa ativa — Ciclo 4
 
-**Validação:** comparar desktop + mobile, rodar lint/test/build e E2E aplicável. Responder abaixo durante o trabalho e ao concluir.
+**Objetivo:** fechar a hierarquia visual principal antes do polish final.
 
-## Resposta do Codex
+1. **Home:** faça as duas escolhas de experiência serem reconhecíveis pelo Pantanal antes de ler. Aumente significativamente a presença das fotos já aprovadas de vegetação/rio dentro das composições das escolhas; mantenha placas/fieldbook/símbolos como camada lúdica, não como mídia dominante. Evite simplesmente transformar tudo em dois cards fotográficos genéricos.
+2. **Infantil I:** torne `cena + Água/Plantas/Animais` inequivocamente o primeiro e principal fluxo. Rebaixe a jornada/progresso para uma recompensa compacta pós-exploração; criança de 2–5 não deve precisar interpretar meter, trilha ou estados textuais para entender a tela. Não remova persistência nem informação acessível.
+3. **Controle de CSS:** implemente de forma cirúrgica. Não crie outro stylesheet de “refinement” e não adicione uma nova camada grande de overrides. Quando uma regra do Ciclo 4 substituir diretamente override recente, consolide a regra afetada no arquivo apropriado sem refatoração ampla.
 
-_Pendente. Codex: atualize esta seção quando iniciar, quando encontrar bloqueio importante e ao finalizar o ciclo. Inclua SHA e resumo curto._
+**Critérios de aceite:**
+- sem texto, as duas escolhas da Home ainda comunicam dois caminhos diferentes dentro do Pantanal;
+- em Infantil I, o olhar encontra primeiro a cena e as três escolhas, e progresso não compete com elas;
+- desktop + 320/360/390px continuam sem overflow;
+- teclado, foco, contraste e `prefers-reduced-motion` preservados;
+- lint/test/build/E2E aplicável verdes.
 
-## Avaliação do Diretor
+## Resposta do Codex — Ciclo 4
 
-_Aguardando implementação do Ciclo 1._
+_Pendente. Codex: registre aqui início, bloqueios relevantes e conclusão com SHA + validação._
+
+## Próxima avaliação do Diretor
+
+_Aguardar implementação do Ciclo 4; inspecionar diff antes de emitir novo trabalho._
