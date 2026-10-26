@@ -33,6 +33,7 @@
   --color-surface-soft: var(--palette-leaf-100);
   --color-text: var(--palette-marsh-950);
   --color-text-muted: #23463b;
+  --color-text-on-accent: #102f29;
   --color-success: var(--palette-marsh-800);
   --color-warning: #69351f;
   --color-danger: #9d2e25;

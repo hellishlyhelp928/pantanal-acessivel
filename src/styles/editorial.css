@@ -975,3 +975,229 @@
     opacity: 0.16;
   }
 }
+
+/* Director cycle 1: let licensed Pantanal photography lead, with color as an accent. */
+@media screen {
+  .home-choices {
+    background: var(--palette-paper-100);
+  }
+
+  .home-choices__heading {
+    border-block: 2px solid var(--palette-clay-600);
+    background: transparent;
+  }
+
+  .home-bottom-cta a {
+    color: var(--color-text-on-accent);
+  }
+
+  .achievement-celebration__copy .eyebrow {
+    color: var(--color-text);
+  }
+
+  .educators-page__curation .eyebrow {
+    color: var(--color-text);
+  }
+
+  .about-page__territory
+    > div:last-child
+    > p:not(.eyebrow, .about-page__source) {
+    color: var(--color-text-on-accent);
+  }
+
+  .adventure-choice__photo {
+    position: absolute;
+    z-index: 2;
+    top: -2%;
+    right: 8%;
+    width: clamp(3rem, 5vw, 4rem);
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 0.25rem solid var(--palette-paper-100);
+    border-radius: 50%;
+    box-shadow: 0 0.2rem 0 var(--color-tint-border);
+    transform: rotate(4deg);
+  }
+
+  .adventure-choice--exploradores .adventure-choice__photo {
+    right: auto;
+    left: 8%;
+    transform: rotate(-4deg);
+  }
+
+  .adventure-choice__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .home-educators {
+    border-block: var(--rule-field);
+    background: color-mix(
+      in srgb,
+      var(--palette-marsh-950) 7%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .home-page .site-footer {
+    border-top: 0;
+    background: var(--palette-marsh-950);
+  }
+
+  .infantil-one {
+    background: var(--palette-paper-100);
+  }
+
+  .infantil-one__scene {
+    background: color-mix(
+      in srgb,
+      var(--palette-water-100) 22%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .infantil-one__choice--water {
+    background: color-mix(
+      in srgb,
+      var(--palette-water-100) 28%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .infantil-one__choice--plants {
+    background: color-mix(
+      in srgb,
+      var(--palette-leaf-100) 32%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .infantil-one__choice--animals {
+    background: color-mix(
+      in srgb,
+      var(--palette-clay-600) 24%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .infantil-one__game-entry {
+    border-inline-start: 0.4rem solid var(--palette-sun-500);
+    background: color-mix(
+      in srgb,
+      var(--palette-sun-500) 25%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .infantil-one + .site-footer,
+  .infantil-two + .site-footer {
+    border-top: var(--rule-field);
+    background: var(--palette-paper-100);
+  }
+
+  .infantil-two__landscape figcaption {
+    color: var(--palette-paper-100);
+  }
+
+  .discovery-trail__map {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sheet);
+    background: color-mix(
+      in srgb,
+      var(--palette-water-100) 13%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .discovery-trail__button {
+    border: 1px solid var(--color-border);
+    border-inline-start: 0.35rem solid var(--palette-water-800);
+    background: var(--palette-paper-100);
+    box-shadow: none;
+  }
+
+  .discovery-trail__stop:nth-child(4n + 1) .discovery-trail__button,
+  .discovery-trail__stop:nth-child(4n + 2) .discovery-trail__button,
+  .discovery-trail__stop:nth-child(4n + 3) .discovery-trail__button,
+  .discovery-trail__stop:nth-child(4n) .discovery-trail__button {
+    background: var(--palette-paper-100);
+  }
+
+  .discovery-trail__stop:nth-child(2) .discovery-trail__button {
+    border-inline-start-color: var(--palette-marsh-800);
+  }
+
+  .discovery-trail__stop:nth-child(3) .discovery-trail__button {
+    border-inline-start-color: var(--palette-clay-600);
+  }
+
+  .discovery-trail__stop:nth-child(4) .discovery-trail__button {
+    border-inline-start-color: var(--palette-sun-500);
+  }
+
+  .discovery-trail__button[aria-pressed="true"] {
+    border-color: var(--palette-marsh-950);
+    background: color-mix(
+      in srgb,
+      var(--palette-sun-500) 24%,
+      var(--palette-paper-100)
+    );
+    box-shadow: 0 0 0 0.2rem var(--color-overlay-sun-soft);
+  }
+
+  .journey-progress__stop:nth-child(1) {
+    background: color-mix(
+      in srgb,
+      var(--palette-water-100) 28%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .journey-progress__stop:nth-child(2) {
+    background: color-mix(
+      in srgb,
+      var(--palette-leaf-100) 32%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .journey-progress__stop:nth-child(3) {
+    background: color-mix(
+      in srgb,
+      var(--palette-clay-600) 24%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .journey-progress__stop:nth-child(4) {
+    background: color-mix(
+      in srgb,
+      var(--palette-sun-500) 28%,
+      var(--palette-paper-100)
+    );
+  }
+
+  .infantil-two__next {
+    border-inline-start: 0.4rem solid var(--palette-clay-600);
+    background: color-mix(
+      in srgb,
+      var(--palette-clay-100) 16%,
+      var(--palette-paper-100)
+    );
+  }
+}
+
+@media screen and (max-width: 44rem) {
+  .adventure-choice__photo {
+    top: -2%;
+    right: 13%;
+    width: 3.25rem;
+  }
+
+  .adventure-choice--exploradores .adventure-choice__photo {
+    right: auto;
+    left: 13%;
+  }
+}

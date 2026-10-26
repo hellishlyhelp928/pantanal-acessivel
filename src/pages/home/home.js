@@ -1,5 +1,7 @@
 import landscapeWide from "../../assets/photography/panorama.webp";
 import landscapeMobile from "../../assets/photography/panorama-mobile.webp";
+import riverPhoto from "../../assets/photography/rio.webp";
+import vegetationPhoto from "../../assets/photography/vegetacao.webp";
 import curiousSign from "../../assets/home/pequenos-curiosos-sign.webp";
 import explorerFieldbook from "../../assets/home/exploradores-fieldbook.webp";
 import { icon } from "../../components/common/icon.js";
@@ -33,9 +35,9 @@ const learningSteps = [
   },
 ];
 
-function AdventureChoice({ id, name, age, action, href, image }) {
+function AdventureChoice({ id, name, age, action, href, image, photo }) {
   return `<a class="adventure-choice adventure-choice--${id}" href="${href}">
-    <span class="adventure-choice__art"><img src="${image}" alt="" aria-hidden="true" loading="eager" />${id === "exploradores" ? `<span class="adventure-choice__jaguar" aria-hidden="true">${JaguarIllustration()}</span>` : ""}</span>
+    <span class="adventure-choice__art"><span class="adventure-choice__photo"><img src="${photo}" alt="" aria-hidden="true" loading="lazy" /></span><img src="${image}" alt="" aria-hidden="true" loading="eager" />${id === "exploradores" ? `<span class="adventure-choice__jaguar" aria-hidden="true">${JaguarIllustration()}</span>` : ""}</span>
     <span class="adventure-choice__copy">
       <span class="adventure-choice__age" id="${id}-age">${age}</span>
       <span class="adventure-choice__name" id="${id}-name" role="heading" aria-level="3">${name}</span>
@@ -52,6 +54,7 @@ const choices = [
     action: "Brincar e descobrir",
     href: "#/infantil-i",
     image: curiousSign,
+    photo: vegetationPhoto,
   }),
   AdventureChoice({
     id: "exploradores",
@@ -60,6 +63,7 @@ const choices = [
     action: "Iniciar expedição",
     href: "#/infantil-ii",
     image: explorerFieldbook,
+    photo: riverPhoto,
   }),
 ].join("");
 
