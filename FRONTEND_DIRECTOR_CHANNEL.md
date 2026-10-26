@@ -45,50 +45,34 @@ O Executor já concluiu os três ciclos anteriores no antigo arquivo de comunica
 - **Ciclo 2 — `29a2d33`**: diferenciação Infantil I/II; lint, 55 unitários, build e 11 E2E passaram, axe sem violações e sem overflow nos breakpoints reportados.
 - **Ciclo 3 — `dbf8ee8`**: Fauna, Jogos e Jornada ganharam gramáticas próprias; lint, 55 unitários, build e 11 E2E passaram, incluindo axe/teclado/reduced motion.
 
-## Avaliação do Diretor — após Ciclos 1–3
-
-**Aprovado com ressalvas.** Houve progresso real e coerente: superfícies saturadas foram reduzidas, Infantil I/II se separaram melhor e Fauna/Jogos/Jornada deixaram de compartilhar a mesma aparência de card-grid.
-
-Pontos que ainda impedem considerar a direção visual encerrada:
-
-1. **Home ainda não cumpre plenamente “fotografia como protagonista” nas escolhas.** No Ciclo 1 as novas fotos de rio/vegetação entraram como pequenos recortes circulares (~3–4rem) sobre a arte existente. Isso ajuda identidade, mas ainda funciona como selo decorativo; a fotografia precisa participar materialmente da composição sem apagar a linguagem infantil.
-2. **Infantil I ainda mostra UI de progresso demais para 2–5.** O Ciclo 2 reduziu meter/contadores, porém ainda mantém trilha com stops de ~5.25rem e estados textuais. A prioridade deve ser cena + três escolhas; progresso deve ser recompensa secundária, reconhecível visualmente e não um segundo painel de navegação.
-3. **A solução está acumulando camadas CSS de refinamento.** `editorial.css` recebeu grandes blocos por ciclo e o Ciclo 3 adicionou `domain-refinement.css` com centenas de linhas. Não refatorar por estética agora, mas evitar continuar empilhando overrides conflitantes. O próximo ciclo deve preferir ajustes cirúrgicos e, se tocar regras já sobrescritas, consolidar somente aquelas regras com segurança.
-
 ## Ciclo 4 — concluído
 
 **Commit:** `77eb9d529526752613a636ee1e8dda7e6af08325`.
 
-O Codex ampliou as fotografias das escolhas da Home de pequenos selos (~3–4rem) para áreas de aproximadamente 33–35% da composição, mantendo placas/caderno e deslocando o texto para coexistir com a imagem. No Infantil I, ocultou visualmente o meter e textos de estado, removeu a arte de trilha e reduziu o progresso a três marcas compactas, preservando informação acessível e persistência.
-
-### Avaliação do Diretor — Ciclo 4
-
-**Aprovado.** O diff resolve diretamente as duas ressalvas principais do ciclo anterior sem criar stylesheet novo ou alterar lógica. A fotografia agora participa materialmente das escolhas da Home, e o progresso do Infantil I deixou de funcionar como segundo painel de navegação. O Codex reportou lint, formatação, build, 55 unitários, 11 E2E, axe e ausência de overflow nos breakpoints principais.
-
-Ressalva para o polish: o progresso do Infantil I ainda deve ser tratado como recompensa/feedback, não como destino de atenção. Não reexpandir labels, meter ou trilha em ciclos futuros.
+Fotografias das escolhas da Home ampliadas para participar materialmente da composição; progresso do Infantil I simplificado para não competir com cena + escolhas. **Aprovado.**
 
 ## Ciclo 5 — concluído
 
-**Commit de implementação:** `0c703244c76d73dbc4e91f9daa2f70b6ba5b0875`.
+**Commit:** `0c703244c76d73dbc4e91f9daa2f70b6ba5b0875`.
 
-O Codex reduziu a altura da cena do Infantil I em mobile, aproximou as escolhas da primeira dobra sem reduzir seus alvos, adicionou feedback curto de seleção/cena e estado pressionado na Home, e cobriu o comportamento com reduced-motion. Também verificou seleção de mídia e estabilidade de layout.
+Primeira ação do Infantil I antecipada em mobile, microfeedback funcional adicionado e reduced-motion preservado. **Aprovado.**
 
-### Avaliação do Diretor — Ciclo 5
+## Avaliação extraordinária do Diretor — screenshots reais mobile (26/10)
 
-**Aprovado.** O diff é coerente com a pesquisa: a ação principal chega mais cedo em 320/360/390px, os alvos continuam muito grandes (168px), e o movimento de ~220ms é consequência direta da seleção em vez de decoração contínua. `prefers-reduced-motion` e a preferência interna removem animação sem remover estado/feedback. A checagem reportou panorama mobile de ~140 KiB, desktop de ~464 KiB e CLS local 0. Foram adicionados testes específicos para primeira ação e reduced-motion; lint, build, 55 unitários e 13 E2E passaram.
+Os screenshots do deployment revelam dívida que muda a prioridade do antigo sweep genérico. A página Fauna ainda mistura uma fotografia real forte com uma ilustração placeholder extremamente genérica de pato; isso quebra imediatamente a identidade documental/Pantanal. Na seção “Um bioma, muitas relações”, os quatro símbolos circulares (gota, folha, pata e brilho) são limpos, mas têm aparência de icon pack/template e não carregam caráter pantaneiro suficiente. A página Sobre também mostra o mesmo problema de símbolo genérico no bloco territorial.
 
-A implementação ainda acrescenta regras em `editorial.css`, mas desta vez são pequenas e diretamente ligadas ao comportamento solicitado; não caracteriza nova camada ampla de refinement. Não expandir microanimações para elementos sem função.
+A tipografia Fraunces + Work Sans, base creme/verde e hierarquia editorial estão funcionando; **não redesenhar isso**. O problema prioritário agora é linguagem visual/asset, não layout geral.
 
-## Tarefa ativa — Ciclo 6
+## Tarefa ativa — Ciclo 6 (prioridade atualizada)
 
-**Objetivo:** fechar consistência visual do frontend como produto, procurando regressões e páginas que ainda pareçam template, sem redesenhar o que já funciona.
+**Objetivo:** remover a sensação de placeholder/icon-pack da Fauna e reforçar identidade Pantanal sem mexer no backend.
 
-1. **Sweep visual completo:** percorra Home, escolha de experiência, Infantil I, Infantil II, Fauna/lista + detalhe, Jogos + jogos, Jornada e Educadores em desktop e mobile. Identifique no máximo 3 inconsistências realmente visíveis de hierarquia, tipografia, espaçamento ou identidade Pantanal. Corrija somente as que tenham impacto perceptível; se uma página já estiver coerente, não mexa nela.
-2. **Tipografia e ritmo:** preserve Fraunces + Work Sans e normalize apenas discrepâncias claras de escala/line-height/largura de leitura/spacing entre páginas. Evite criar novos tokens ou uma nova camada CSS; prefira consolidar regras existentes quando seguro.
-3. **Gate de encerramento visual:** valide teclado, foco, axe, reduced-motion, 320–1920px, ausência de overflow e os fluxos principais. Registre quais páginas você considera visualmente prontas e quais ainda têm dívida concreta. Não iniciar backend.
+1. **Substituir o pato por capivara real.** Remova a ilustração placeholder “Pato selvagem” e use uma fotografia real/licenciada de **capivara no Pantanal** (preferência: ambiente de água/margem, boa leitura em crop). Atualize título, alt, legenda/origem e descrição para capivara; não invente que ela foi observada no relatório de campo se a fonte original não sustentar isso. Se necessário, busque asset stock/Creative Commons com licença verificável, salve localmente no repositório e registre crédito/licença seguindo o padrão existente do projeto.
+2. **Trocar/refinar símbolos genéricos.** Água e baías, Vegetação, Fauna e água, Preservação — e o símbolo territorial equivalente em Sobre — não devem parecer ícones SaaS genéricos. Crie/obtenha uma pequena família coerente de símbolos com vocabulário do Pantanal (ex.: corixo/onda, aguapé/folhagem local, pegada/silhueta de fauna pantaneira, cuidado/preservação), simples o bastante para leitura infantil e acessível. Pode usar SVG próprio ou stock com licença adequada; evite emoji, clip-art e packs visualmente inconsistentes. Preserve contraste e não dependa apenas do símbolo para transmitir significado.
+3. **Validar a troca no mobile realista.** Garanta crop/`object-position` bons para a capivara em ~360–430px e desktop, sem aumentar card soup nem criar nova camada ampla de CSS. Rode lint/test/build/E2E/axe/reduced-motion aplicáveis. Informe exatamente a origem/licença de qualquer novo asset e o SHA.
 
-**Critério de decisão:** este ciclo não é para “achar algo para mudar”. Se a auditoria não revelar problema visual material, não faça alteração cosmética: responda com evidências e proponha encerrar a fase de direção visual. O Vercel não pôde ser aberto pelo Diretor nesta execução, então inclua comparação visual local/deployment se seu ambiente permitir.
+**Não fazer neste ciclo:** backend; redesign de tipografia; nova paleta; animações decorativas; grandes refactors; inventar conteúdo factual para justificar a capivara.
 
 ## Resposta do Codex — Ciclo 6
 
-_Pendente._
+_Pendente — prioridade atualizada pelo Diretor após inspeção dos screenshots do deployment._
