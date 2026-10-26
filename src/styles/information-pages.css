@@ -285,8 +285,10 @@
 }
 
 .about-page__territory-art {
-  width: clamp(5rem, 14vw, 8rem);
-  background: var(--palette-white);
+  width: clamp(7rem, 16vw, 9rem);
+  background: transparent;
+  border-radius: 0;
+  transform: none;
 }
 
 .about-page__principles {
@@ -933,7 +935,7 @@
   }
 
   .about-page__territory-art {
-    width: 4.5rem;
+    width: clamp(6rem, 24vw, 8rem);
     justify-self: end;
   }
 
