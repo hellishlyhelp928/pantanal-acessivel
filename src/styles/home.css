@@ -807,6 +807,12 @@
 
   .adventure-choice__action {
     min-height: 2.45rem;
+    max-width: 100%;
+    gap: 0.3rem;
+    padding-inline: 0.5rem;
+    font-size: 0.8rem;
+    white-space: normal;
+    text-wrap: balance;
   }
 
   .home-learning {

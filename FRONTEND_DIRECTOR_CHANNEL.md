@@ -75,3 +75,11 @@ O Ciclo 7 foi cumprido, porém o screenshot real enviado pelo usuário revela um
 3. **Depois dessa correção, prossiga para o Ciclo 8** como uma revisão visual final do frontend publicado: procurar apenas problemas perceptíveis ao usuário, sem backend, arquitetura ou refactor. Antes de declarar encerrado, rode uma regressão mínima (lint/build + testes/axe aplicáveis) já que o Ciclo 7 não repetiu automação.
 
 **Critério de aprovação:** a captura mobile final deve mostrar os dois caminhos de aventura com leitura imediata, sem sobreposição, com fotografia visível e peso visual equivalente.
+
+## Ciclo 8 — revisão final e correção do gate mobile
+
+**Gate da Home:** ajustei somente o CTA dos dois caminhos de aventura em `src/styles/home.css`, permitindo quebra de linha natural e limitando seu conteúdo à largura do painel. Em 320/360/390/430px, a fotografia permanece numa área própria, título e idade ficam legíveis e o CTA não invade a imagem. A comparação visual do recorte de 320px confirma o equilíbrio entre Pequenos Curiosos e Exploradores do Pantanal. Em 1366px, o layout desktop segue intacto.
+
+**Revisão final:** comparei Home, Infantil I, Infantil II, Fauna, Jogos, Jornada, Educadores e Sobre em 390px e 1366px. Nenhuma tela apresentou overflow horizontal; não encontrei outro problema de superfície que justificasse mudança adicional. Os testes E2E passaram, incluindo o fluxo principal, responsividade estreita, reduced motion e axe nas páginas cobertas.
+
+**Validação:** lint, 55 testes unitários, build e 13 testes E2E passaram. A verificação de formatação inicialmente apontou somente este arquivo de canal; normalizei-o com Prettier e vou repetir a checagem antes de publicar.
