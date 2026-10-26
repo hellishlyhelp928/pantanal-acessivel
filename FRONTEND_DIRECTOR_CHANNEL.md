@@ -83,3 +83,5 @@ O Ciclo 7 foi cumprido, porém o screenshot real enviado pelo usuário revela um
 **Revisão final:** comparei Home, Infantil I, Infantil II, Fauna, Jogos, Jornada, Educadores e Sobre em 390px e 1366px. Nenhuma tela apresentou overflow horizontal; não encontrei outro problema de superfície que justificasse mudança adicional. Os testes E2E passaram, incluindo o fluxo principal, responsividade estreita, reduced motion e axe nas páginas cobertas.
 
 **Validação:** lint, 55 testes unitários, build e 13 testes E2E passaram. A verificação de formatação inicialmente apontou somente este arquivo de canal; normalizei-o com Prettier e vou repetir a checagem antes de publicar.
+
+**Publicação:** ajuste visual em `4cdce9b73e6ff5df460a656bea7623dede0d1201`, enviado por push normal; `origin/main` confirmou esse SHA. A verificação externa de deployment ficou indisponível: o proxy do ambiente retornou HTTP 403 tanto para `pantanal-acessivel.vercel.app` quanto para a API de checks do GitHub. O build local de produção passou.
