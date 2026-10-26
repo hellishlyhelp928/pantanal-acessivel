@@ -1,3 +1,4 @@
+import { TopicPhotograph } from "../../components/content/topic-photograph.js";
 import { Footer } from "../../components/layout/footer.js";
 import { Header } from "../../components/layout/header.js";
 import { SkipLink } from "../../components/common/skip-link.js";
@@ -102,7 +103,7 @@ export function EducadoresPage() {
           <p>Encontre caminhos para usar as experiências do site, observar registros do projeto e abrir perguntas com a turma.</p>
           <a class="educators-page__hero-link" href="#educators-resources">Explorar os recursos disponíveis ${icon("arrow")}</a>
         </div>
-        <div class="educators-page__hero-mark" aria-hidden="true">${icon("marsh")}</div>
+        <div class="educators-page__hero-mark" aria-hidden="true">${TopicPhotograph("water")}</div>
       </header>
 
       <nav class="educators-page__contents" aria-label="Nesta página">

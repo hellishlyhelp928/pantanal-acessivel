@@ -33,3 +33,9 @@ Revisão visual em Chromium antes de editar: Home, Infantil I, Infantil II, Jorn
 Screenshots locais antes/depois em `/tmp/phase95/` (artefatos temporários do ambiente, não baseline versionado). Inspeção final da Home/Infantil II em 1366px e Infantil I selecionado em 320px. Overflow inicial da cena em 320px corrigido com largura explícita e min-width. Matriz E2E: 320, 360, 390, 768, 1024, 1280, 1366 e 1920px, em 14 rotas, sem overflow. Os 11 E2E passaram, incluindo teclado, reduced motion, impressão, persistência e axe nas páginas principais. 55 testes unitários, lint, build e formatação aprovados. Isso não equivale a teste em dispositivos físicos ou auditoria manual completa WCAG.
 
 Fotografia real ainda pendente: acesso externo bloqueado; nenhuma licença externa foi presumida. Nenhuma mudança em regras, serviços, storage ou fontes originais.
+
+## Integração fotográfica — 26/10/2026
+
+ZIPs revisados por folha de contato e metadados: 19 entradas, incluindo uma cópia duplicada. Três imagens recebidas têm correspondência verificável com páginas da Wikimedia; uma quarta foto (jacarés) foi obtida da fonte. Demais arquivos não foram incorporados sem licença verificada. Rodapés fornecem autoria, links e licenças; compressão e cortes são declarados. Fotos não constituem identificação dos animais do relato escolar.
+
+Inspeção Chromium da Home, Infantil I, fauna, desafio de observação e Educadores em 1366px; Infantil I selecionado em 320px. As cenas escondidas carregam ao serem exibidas (lazy loading). Matriz responsiva E2E cobre 320–1920px em 14 rotas; impressão, progresso, jogos, reduced motion e auditoria axe continuam cobertos.

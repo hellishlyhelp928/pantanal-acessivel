@@ -1,3 +1,4 @@
+import { photographs } from "../../data/photographs.js";
 const illustrations = {
   "jacare-abstrato": `<path class="animal-visual__body" d="M47 143c13-33 55-50 112-45l34 4 72-29 79 8-56 38c-5 29-30 47-68 48l-103-1c-35-1-59-9-70-23Z"/>
     <path class="animal-visual__tail" d="m48 145-34 16 42 3"/>
@@ -12,6 +13,10 @@ const illustrations = {
 };
 
 export function AnimalVisual({ animal, className = "" }) {
+  if (animal.visual.kind === "licensed-photograph") {
+    const photo = photographs.fauna;
+    return `<div class="animal-visual animal-visual--photo ${className}"><img src="${photo.src}" alt="${escapeHTML(photo.alt)}" width="1200" height="800" loading="lazy" /><span class="animal-visual__caption">Foto de referência · ${photo.author}</span></div>`;
+  }
   const illustration = illustrations[animal.visual.assetId];
   if (!illustration) {
     throw new RangeError(

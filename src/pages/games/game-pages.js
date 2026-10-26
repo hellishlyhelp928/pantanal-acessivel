@@ -1,3 +1,4 @@
+import { TopicPhotograph } from "../../components/content/topic-photograph.js";
 import { icon } from "../../components/common/icon.js";
 import { SkipLink } from "../../components/common/skip-link.js";
 import { Container } from "../../components/layout/container.js";
@@ -62,7 +63,7 @@ function renderVisualPairs(state) {
   const isComplete = state.matchedTopicIds.length === 3;
 
   return `<div class="visual-pairs" data-visual-pairs>
-    <div class="visual-pairs__heading"><p class="eyebrow">Jogo visual</p><h2>Encontre os pares</h2><p>Toque em duas cartas para encontrar desenhos iguais.</p></div>
+    <div class="visual-pairs__heading"><p class="eyebrow">Jogo visual</p><h2>Encontre os pares</h2><p>Toque em duas cartas para encontrar imagens iguais.</p></div>
     <ul class="visual-pairs__board" aria-label="Seis cartas para combinar">
       ${state.cards
         .map((card, index) => {
@@ -70,13 +71,13 @@ function renderVisualPairs(state) {
           const isOpen = isVisualPairCardOpen(state, card);
           const isMatched = state.matchedTopicIds.includes(card.topicId);
           return `<li><button class="visual-pairs__card${isOpen ? " is-open" : ""}${isMatched ? " is-matched" : ""}" type="button" data-pair-card="${card.id}" aria-label="${isOpen ? `Carta ${index + 1}, ${topic.label}, aberta${isMatched ? ", par encontrado" : ""}` : `Carta ${index + 1}, fechada`}" aria-pressed="${isOpen}">
-            <span class="visual-pairs__card-flip" aria-hidden="true"><span class="visual-pairs__card-face visual-pairs__card-back">${icon("spark")}</span><span class="visual-pairs__card-face visual-pairs__card-front">${icon(topic.icon)}</span></span>
+            <span class="visual-pairs__card-flip" aria-hidden="true"><span class="visual-pairs__card-face visual-pairs__card-back">${icon("spark")}</span><span class="visual-pairs__card-face visual-pairs__card-front">${TopicPhotograph(topic.id)}</span></span>
             ${isMatched ? '<span class="visual-pairs__matched-mark" aria-hidden="true">✓</span>' : ""}
           </button></li>`;
         })
         .join("")}
     </ul>
-    ${isComplete ? `<div class="visual-pairs__complete"><span class="visual-pairs__complete-seal" aria-hidden="true">${icon("spark")}</span><p><strong>Todos os pares encontrados!</strong><span>Você descobriu os símbolos do Pantanal.</span></p></div><button class="button button--primary" type="button" data-pairs-restart>Jogar de novo</button>` : ""}
+    ${isComplete ? `<div class="visual-pairs__complete"><span class="visual-pairs__complete-seal" aria-hidden="true">${icon("spark")}</span><p><strong>Todos os pares encontrados!</strong><span>Você combinou imagens do Pantanal.</span></p></div><button class="button button--primary" type="button" data-pairs-restart>Jogar de novo</button>` : ""}
     <p class="visual-pairs__legend">As figuras representam água, vegetação e fauna, temas do projeto.</p>
   </div>`;
 }
@@ -153,7 +154,7 @@ function renderObservationChallenge(state) {
     .map((choice) => {
       const selected = isCorrect && state.selectedTopicId === choice.id;
       return `<li><button class="observation-challenge__choice${selected ? " is-correct" : ""}" type="button" data-observation-choice="${choice.id}" aria-pressed="${selected}" ${isCorrect ? "disabled" : ""}>
-        <span class="observation-challenge__choice-icon" aria-hidden="true">${icon(choice.icon)}</span><span>${choice.label}</span>
+        <span class="observation-challenge__choice-icon" aria-hidden="true">${TopicPhotograph(choice.id)}</span><span>${choice.label}</span>
         ${selected ? '<span class="observation-challenge__choice-state" aria-hidden="true">✓</span>' : ""}
       </button></li>`;
     })

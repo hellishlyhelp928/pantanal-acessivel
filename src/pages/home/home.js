@@ -1,5 +1,5 @@
-import landscapeWide from "../../assets/home/pantanal-landscape-wide.webp";
-import landscapeMobile from "../../assets/home/pantanal-landscape-mobile.webp";
+import landscapeWide from "../../assets/photography/panorama.webp";
+import landscapeMobile from "../../assets/photography/panorama-mobile.webp";
 import curiousSign from "../../assets/home/pequenos-curiosos-sign.webp";
 import explorerFieldbook from "../../assets/home/exploradores-fieldbook.webp";
 import { icon } from "../../components/common/icon.js";

@@ -1,4 +1,4 @@
-import { icon } from "./icon.js";
+import { TopicPhotograph } from "../content/topic-photograph.js";
 import { progressService } from "../../services/progress/progress-service.js";
 
 export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
@@ -6,12 +6,12 @@ export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
   const stops = themes
     .map(
       (
-        { id: themeId, title, hint, icon: iconName, href, actionLabel },
+        { id: themeId, title, hint, href, actionLabel },
         index,
       ) => `<li class="discovery-trail__stop">
         <button class="discovery-trail__button" type="button" data-trail-theme="${themeId}" aria-pressed="false" aria-controls="${id}-detail">
           <span class="discovery-trail__number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span>
-          <span class="discovery-trail__icon" aria-hidden="true">${icon(iconName)}</span>
+          <span class="discovery-trail__icon" aria-hidden="true">${TopicPhotograph(themeId)}</span>
           <span class="discovery-trail__copy"><strong>${title}</strong><span>${hint}</span></span>
           <span class="discovery-trail__visited" data-visited-marker${visited.has(themeId) ? "" : " hidden"}>Visto</span>
         </button>

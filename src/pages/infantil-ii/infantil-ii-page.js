@@ -5,7 +5,7 @@ import {
 import { icon } from "../../components/common/icon.js";
 import { pantanalTopics } from "../../data/pantanal-topics.js";
 import { SkipLink } from "../../components/common/skip-link.js";
-import landscapeWide from "../../assets/home/pantanal-landscape-wide.webp";
+import landscapeWide from "../../assets/photography/rio.webp";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { Footer } from "../../components/layout/footer.js";

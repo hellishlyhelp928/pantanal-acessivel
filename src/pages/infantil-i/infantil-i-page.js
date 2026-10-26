@@ -1,5 +1,4 @@
-import { AnimalVisual } from "../../components/content/animal-visual.js";
-import { animals } from "../../data/animals.js";
+import { TopicPhotograph } from "../../components/content/topic-photograph.js";
 import { icon } from "../../components/common/icon.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
@@ -36,9 +35,8 @@ function ExplorationChoices() {
         ({
           id,
           label,
-          icon: iconName,
         }) => `<button class="infantil-one__choice infantil-one__choice--${id}${visited.has(topicId[id]) ? " is-discovered" : ""}" type="button" data-exploration="${id}" aria-label="Explorar ${label}${visited.has(topicId[id]) ? ", descoberta registrada" : ""}" data-topic-id="${topicId[id]}" aria-pressed="false">
-          <span class="infantil-one__choice-art" aria-hidden="true">${icon(iconName)}</span>
+          <span class="infantil-one__choice-art" aria-hidden="true">${TopicPhotograph(id)}</span>
           <span class="infantil-one__choice-label">${label}</span>
           <span class="infantil-one__discovered-mark" aria-hidden="true">${visited.has(topicId[id]) ? "✓" : ""}</span>
         </button>`,
@@ -49,12 +47,10 @@ function ExplorationChoices() {
 
 function Scene() {
   return `<div class="infantil-one__scene" data-scene="welcome" aria-hidden="true">
-    <div class="infantil-one__scene-animals">${animals.map((animal) => AnimalVisual({ animal, className: "infantil-one__scene-animal" })).join("")}</div>
-    <span class="infantil-one__scene-sun"></span>
-    <span class="infantil-one__scene-hill"></span>
-    <span class="infantil-one__scene-water"></span>
-    <span class="infantil-one__scene-reeds">${icon("leaf")}</span>
-    <span class="infantil-one__scene-paw">${icon("paw")}</span>
+    <span class="infantil-one__scene-photo scene-photo--welcome">${TopicPhotograph("preservation")}</span>
+    <span class="infantil-one__scene-photo scene-photo--water">${TopicPhotograph("water")}</span>
+    <span class="infantil-one__scene-photo scene-photo--plants">${TopicPhotograph("vegetation")}</span>
+    <span class="infantil-one__scene-photo scene-photo--animals">${TopicPhotograph("fauna")}</span>
   </div>`;
 }
 

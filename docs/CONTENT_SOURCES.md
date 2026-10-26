@@ -47,3 +47,7 @@ O favicon é um SVG vetorial feito no projeto e o preview social reutiliza a ilu
 ## Mídia na Fase 9.5
 
 Nenhuma fonte científica ou fotografia externa foi adicionada. A cena de Infantil I reutiliza os SVGs de jacaré/ave já registrados; a abertura de Infantil II reutiliza a ilustração WebP da Home. São representações educativas, sem inferência de espécie. O acesso à Wikimedia Commons foi bloqueado por 403 CONNECT em 25/10/2026; o inventário para futura aquisição licenciada está em `src/assets/photography/README.md`.
+
+## Atualização fotográfica — 26/10/2026
+
+O acesso à Wikimedia voltou a funcionar. Três fotografias recebidas nos ZIPs e uma fotografia de jacaré obtida da Wikimedia substituem mídia abstrata nas áreas de paisagem/temas/jogos. Autores, páginas originais, licenças e transformações estão em `src/assets/photography/README.md` e `src/data/photographs.js`; créditos públicos ficam no rodapé. As derivadas mantêm as licenças das fotos. Essa revisão de mídia não adiciona afirmações científicas nem transforma a espécie fotografada na identificação do animal do relatório. Demais imagens fornecidas continuam fora da versão pública enquanto a licença não for verificada.

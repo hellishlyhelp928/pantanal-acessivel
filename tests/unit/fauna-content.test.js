@@ -16,7 +16,9 @@ describe("Pantanal educational content", () => {
       expect(animal.habitat).toBeNull();
       expect(animal.curiosity).toBeNull();
       expect(animal.conservationNote).toBeNull();
-      expect(animal.visual.kind).toBe("project-created-svg");
+      expect(["project-created-svg", "licensed-photograph"]).toContain(
+        animal.visual.kind,
+      );
       expect(animal.visual.alt).toBeTruthy();
       expect(getAnimalById(animal.id)).toBe(animal);
     }

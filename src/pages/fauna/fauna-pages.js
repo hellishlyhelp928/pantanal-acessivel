@@ -8,7 +8,7 @@ import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { Footer } from "../../components/layout/footer.js";
 import { SkipLink } from "../../components/common/skip-link.js";
-import { WetlandIllustration } from "../../components/common/wetland-illustration.js";
+import { TopicPhotograph } from "../../components/content/topic-photograph.js";
 import { icon } from "../../components/common/icon.js";
 import { escapeHTML } from "../../utils/html.js";
 
@@ -29,7 +29,7 @@ function Breadcrumbs({ current, from }) {
 }
 
 function SourceContext() {
-  return `<p class="fauna-page__source-context">Cada nota indica sua origem. Os desenhos são representações educativas e não identificam espécies.</p>`;
+  return `<p class="fauna-page__source-context">Cada nota indica sua origem. A foto de jacaré é uma referência visual, não uma identificação do animal do relato; a ave permanece ilustrada.</p>`;
 }
 
 export function FaunaCatalogPage({ from = "" } = {}) {
@@ -42,7 +42,7 @@ export function FaunaCatalogPage({ from = "" } = {}) {
           <h1 tabindex="-1">Animais do Pantanal</h1>
           <p>Abra o caderno de campo e conheça observações citadas nos materiais do projeto.</p>
         </div>
-        <div class="fauna-page__heading-art" aria-hidden="true">${WetlandIllustration()}</div>
+        <div class="fauna-page__heading-art" aria-hidden="true">${TopicPhotograph("preservation")}</div>
       </header>
       <section class="fauna-page__animal-section" aria-labelledby="fauna-list-title">
         <div class="fauna-page__section-heading"><p class="eyebrow">Registros disponíveis</p><h2 id="fauna-list-title">Quem apareceu no relatório?</h2></div>

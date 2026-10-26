@@ -608,3 +608,123 @@
     padding-top: var(--space-6);
   }
 }
+
+/* Licensed local photography: images are not fetched from third parties at runtime. */
+@media screen {
+  .topic-photograph {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .home-expedition__landscape img {
+    object-position: center;
+  }
+  .home-hero__copy {
+    background: var(--color-overlay-paper);
+    padding: var(--space-4);
+    border-radius: var(--radius-sheet);
+  }
+  .infantil-one__scene {
+    border-radius: 44% 44% 8% 8% / 20% 20% 8% 8%;
+  }
+  .infantil-one__scene-photo {
+    display: none;
+    position: absolute;
+    inset: 0;
+  }
+  .infantil-one__scene[data-scene="welcome"] .scene-photo--welcome,
+  .infantil-one__scene[data-scene="water"] .scene-photo--water,
+  .infantil-one__scene[data-scene="plants"] .scene-photo--plants,
+  .infantil-one__scene[data-scene="animals"] .scene-photo--animals {
+    display: block;
+  }
+  .infantil-one__choice-art {
+    width: 100%;
+    height: 5.5rem;
+    background: transparent;
+    border-radius: 40%;
+    overflow: hidden;
+  }
+  .infantil-one__choice {
+    border-radius: var(--radius-medium);
+  }
+  .visual-pairs__card-front .topic-photograph {
+    border-radius: inherit;
+  }
+  .observation-challenge__choice-icon {
+    width: 100%;
+    height: 6rem;
+    border-radius: var(--radius-small);
+    overflow: hidden;
+  }
+  .animal-visual--photo {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .animal-visual--photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .animal-visual--photo .animal-visual__caption {
+    background: var(--color-surface);
+  }
+  .fauna-page__heading-art {
+    align-self: stretch;
+    overflow: hidden;
+    border-radius: 50% 50% 0 0;
+    min-height: 15rem;
+  }
+  .photo-credits {
+    width: 100%;
+    margin-top: var(--space-4);
+    font-size: var(--font-size-caption);
+  }
+  .photo-credits summary {
+    padding-block: var(--space-2);
+    min-height: var(--touch-target-min);
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .photo-credits ul {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    max-width: 80ch;
+  }
+  .photo-credits a {
+    color: inherit;
+    text-underline-offset: 0.15em;
+  }
+}
+@media screen {
+  .discovery-trail__icon {
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .journey-progress__stop-icon {
+    overflow: hidden;
+    border-radius: 50%;
+  }
+  .educators-page__hero-mark {
+    width: clamp(6rem, 20vw, 18rem);
+    height: 15rem;
+    overflow: hidden;
+    border-radius: 50% 50% 0 0;
+  }
+  @media (max-width: 44rem) {
+    .educators-page__hero-mark {
+      width: 100%;
+      height: 10rem;
+    }
+  }
+}
+@media screen and (min-width: 60rem) {
+  .home-hero__copy {
+    background: transparent;
+    padding-inline: 0;
+  }
+}

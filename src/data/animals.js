@@ -10,11 +10,11 @@ export const animals = [
     conservationNote: null,
     sourceIds: ["geography-pocone-part-3"],
     visual: {
-      assetId: "jacare-abstrato",
-      kind: "project-created-svg",
-      alt: "Ilustração educativa de um jacaré; o relatório não identifica a espécie.",
+      assetId: "jacare-pantanal-leyo",
+      kind: "licensed-photograph",
+      alt: "Fotografia de referência de jacaré no Pantanal; não identifica o animal observado no relatório.",
       status:
-        "Ilustração criada pelo projeto; não representa uma espécie identificada",
+        "Foto de referência por Leyo, CC BY-SA 3.0 CH; não identifica a espécie do relato",
     },
     contentStatus: "registro contextual citado em fonte do projeto",
   },

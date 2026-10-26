@@ -1,11 +1,14 @@
-# Fotografia editorial — curadoria pendente
+# Fotografias verificadas
 
-A Fase 9.5 prepara enquadramentos responsivos, sem incorporar fotografia de origem ou licença incerta. A consulta a Wikimedia Commons em 25/10/2026 foi bloqueada pelo proxy (403 CONNECT). Não houve download nem verificação de licença.
+Consulta às páginas originais: 26/10/2026. Derivadas WebP locais, com compressão, redimensionamento e cortes responsivos. Sem hotlink. Os créditos e links de licença aparecem no rodapé de todas as páginas.
 
-| Espaço visual existente                              | Enquadramento desejado                                                  | Material aprovado hoje                                   |
-| ---------------------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------- |
-| Home `.home-expedition__landscape`                   | Panorama de água, margem e vegetação; versões ampla e mobile            | Ilustração WebP existente, não fotografia                |
-| Infantil II `.infantil-two__landscape`               | Fotografia vertical de paisagem pantaneira com margem segura para corte | Mesma ilustração do projeto com corte editorial          |
-| Fauna `.animal-card__art` e `.animal-detail__visual` | Animal observado no ambiente; imagem ampla para ficha                   | SVGs educativos existentes; não identificação científica |
+| Arquivo                              | Autor                  | Origem                                                                              | Licença da foto e derivadas                                          |
+| ------------------------------------ | ---------------------- | ----------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| panorama.webp / panorama-mobile.webp | Filipefrazao           | https://commons.wikimedia.org/wiki/File:Pantanal,_Mato_Grosso,_Brasil.jpg           | CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/       |
+| rio.webp                             | MarinelsonAlmeidaSilva | https://commons.wikimedia.org/wiki/File:Rio_Pixaim_Pantanal_Matogrossense.jpg       | CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/       |
+| vegetacao.webp                       | Geoff Gallice          | https://commons.wikimedia.org/wiki/File:Flickr_-_ggallice_-_Pantanal_vegetation.jpg | CC BY 2.0 — https://creativecommons.org/licenses/by/2.0/             |
+| jacare.webp                          | Leyo                   | https://commons.wikimedia.org/wiki/File:Caiman_yacare_Pantanal.jpg                  | CC BY-SA 3.0 CH — https://creativecommons.org/licenses/by-sa/3.0/ch/ |
 
-Antes de substituir: registrar autor, URL original, licença/versão e atribuição em `docs/CONTENT_SOURCES.md`; confirmar local/identificação representados; gerar variantes comprimidas e texto alternativo adequado. Os registros genéricos de jacaré e pato não permitem inferir espécie pelo uso de uma foto. Não há arquivos fotográficos aprovados nesta pasta.
+As três primeiras vieram dos ZIPs enviados pelo usuário; as páginas de origem foram consultadas e a correspondência visual/dimensões conferida. A foto do jacaré foi obtida diretamente da Wikimedia. Ela mostra um Caiman yacare, mas não identifica o animal do relatório escolar. Não extrapolar biologia ou identificação do registro a partir da foto.
+
+As duas cópias de `Pantanal,_Mato_Grosso,_Brasil` eram duplicadas. As demais imagens enviadas (capivaras, onça, tucanos, arara, tuiuiú, anfíbio, pôr do sol e composição ilustrada) não foram incorporadas: sem fontes/licenças verificadas nos arquivos. O pato permanece ilustrado até aquisição de foto adequada com contexto e licença conhecidos. Não usar como foto pantaneira uma imagem capturada em outro país sem contextualização explícita.

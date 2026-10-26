@@ -21,7 +21,7 @@ describe("product home", () => {
     expect(markup).toContain('href="#/infantil-ii"');
     expect(markup).toContain('href="#/explorar"');
     expect(markup).toContain(
-      'srcset="/src/assets/home/pantanal-landscape-mobile.webp"',
+      'srcset="/src/assets/photography/panorama-mobile.webp"',
     );
     expect(markup).toContain('role="heading" aria-level="3"');
     expect(markup).not.toContain("Peças da interface");

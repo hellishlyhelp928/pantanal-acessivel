@@ -1,3 +1,4 @@
+import { TopicPhotograph } from "../content/topic-photograph.js";
 import { achievements } from "../../data/achievements.js";
 import { pantanalTopics } from "../../data/pantanal-topics.js";
 import {
@@ -38,7 +39,7 @@ export function JourneyProgress({
     .map((topic) => {
       const visited = progress.visitedTopics.includes(topic.id);
       return `<li class="journey-progress__stop${visited ? " is-complete" : ""}" aria-label="${topic.label}: ${visited ? "visitado" : "a explorar"}">
-      <span class="journey-progress__stop-icon" aria-hidden="true">${icon(topic.icon)}</span><span>${topic.label}</span><span class="journey-progress__stop-state">${visited ? "Descoberto" : "Explore"}</span>
+      <span class="journey-progress__stop-icon" aria-hidden="true">${TopicPhotograph(topic.id)}</span><span>${topic.label}</span><span class="journey-progress__stop-state">${visited ? "Descoberto" : "Explore"}</span>
     </li>`;
     })
     .join("");
