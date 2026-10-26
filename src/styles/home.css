@@ -601,6 +601,13 @@
   outline-offset: 4px;
 }
 
+.home-hero__action:active,
+.home-bottom-cta a:active,
+.adventure-choice:active {
+  box-shadow: 0 0.08rem 0 var(--color-tint-clay);
+  transform: translateY(2px) scale(0.99);
+}
+
 @media (max-width: 56rem) {
   .site-header--home .site-header__inner {
     width: calc(100% - 1.5rem);

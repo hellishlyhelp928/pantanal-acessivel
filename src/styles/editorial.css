@@ -505,11 +505,12 @@
 
   @media (max-width: 44rem) {
     .infantil-one__scene {
-      min-height: 20rem;
-      aspect-ratio: 1.2;
+      min-height: clamp(10.5rem, 52vw, 14rem);
+      aspect-ratio: 1.7;
     }
     .infantil-one__experience {
       grid-template-columns: 1fr;
+      margin-top: var(--space-3);
     }
     .infantil-one__choices {
       gap: var(--space-2);
@@ -702,6 +703,36 @@
   .infantil-one__scene[data-scene="plants"] .scene-photo--plants,
   .infantil-one__scene[data-scene="animals"] .scene-photo--animals {
     display: block;
+  }
+
+  .infantil-one__scene[data-scene="water"] .scene-photo--water,
+  .infantil-one__scene[data-scene="plants"] .scene-photo--plants,
+  .infantil-one__scene[data-scene="animals"] .scene-photo--animals {
+    animation: infantil-scene-reveal var(--transition-medium) both;
+  }
+
+  .infantil-one__choice[aria-pressed="true"] .infantil-one__choice-art {
+    animation: infantil-choice-select var(--transition-medium) both;
+  }
+
+  @keyframes infantil-scene-reveal {
+    from {
+      opacity: 0.65;
+      transform: scale(1.025);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes infantil-choice-select {
+    from {
+      transform: scale(0.9);
+    }
+    to {
+      transform: scale(1.12) rotate(-4deg);
+    }
   }
   .infantil-one__choice-art {
     width: 100%;
@@ -974,6 +1005,18 @@
   .discovery-trail__route-symbol {
     opacity: 0.16;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infantil-one__scene-photo,
+  .infantil-one__choice-art {
+    animation: none !important;
+  }
+}
+
+html[data-motion="reduce"] .infantil-one__scene-photo,
+html[data-motion="reduce"] .infantil-one__choice-art {
+  animation: none !important;
 }
 
 /* Director cycle 1: let licensed Pantanal photography lead, with color as an accent. */

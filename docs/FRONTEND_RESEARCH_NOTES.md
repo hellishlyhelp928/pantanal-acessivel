@@ -7,6 +7,7 @@ Notas de direção para orientar os próximos ciclos de frontend. Este arquivo n
 A pesquisa do Nielsen Norman Group com usuários de 3–12 anos recomenda separar, no mínimo, crianças pequenas (3–5), intermediárias (6–8) e maiores (9–12). Diferenças de poucos anos mudam leitura, raciocínio, precisão motora e percepção de conteúdo “infantil demais”.
 
 Aplicação no projeto:
+
 - Infantil I (2–5): pré-leitura/começo de leitura, reconhecimento visual, pouca informação simultânea, ações enormes e simples.
 - Infantil II (6–10): leitura curta, investigação, perguntas, trilha, caderno de campo e desafios com objetivo explícito.
 
@@ -17,6 +18,7 @@ Fonte: Nielsen Norman Group — UX Design for Children (Ages 3–12) e Children�
 NN/g recomenda explicar claramente o objetivo e como alcançá-lo, mas sem obrigar a criança a memorizar regras. Interfaces para crianças devem ser autoexplicativas e reduzir a carga de memória de trabalho.
 
 Aplicação:
+
 - Cada jogo deve mostrar objetivo + primeira ação de forma visual e curta.
 - Evitar texto de instrução longo antes da brincadeira.
 - Estados como “visitado”, “correto”, “descoberto” e “conquistado” precisam ser visíveis no próprio objeto, não depender de uma legenda separada.
@@ -29,6 +31,7 @@ Fonte: Nielsen Norman Group — Designing for Kids: Cognitive Considerations.
 Crianças pequenas têm menor precisão motora. NN/g recomenda grandes alvos e interações simples; gestos finos, dragging e operações complexas desencorajam usuários mais novos. WCAG 2.2 exige pelo menos 24×24 CSS px em condições normais, mas isso é um piso de acessibilidade, não uma meta ideal para Infantil I.
 
 Aplicação:
+
 - Infantil I: manter os três controles principais muito maiores que o mínimo WCAG e bem separados.
 - Preferir toque/click único; nenhuma função crítica deve depender de drag.
 - Evitar pequenos links concorrendo com a ação principal.
@@ -41,6 +44,7 @@ Fontes: Nielsen Norman Group — Design for Kids Based on Their Stage of Physica
 Animação deve ter função: chamar atenção para algo necessário, mostrar continuidade entre estados ou explicar relação entre objetos. Movimento decorativo constante aumenta ruído e pode distrair.
 
 Aplicação:
+
 - Feedback de seleção, carta virada, par correto, resposta correta, selo conquistado e mudança de cena pode usar microinteração curta.
 - Evitar loops, parallax gratuito, elementos sempre flutuando e animações de entrada em massa.
 - Movimento deve ser consequência da ação do usuário.
@@ -51,6 +55,7 @@ Fonte: Nielsen Norman Group — Animation for Attention and Comprehension.
 ## 5. Fotografia, ilustração e identidade Pantanal
 
 Direção do projeto:
+
 - Fotografia licenciada é conteúdo e identidade territorial.
 - Ilustrações/símbolos são navegação, orientação e camada lúdica.
 - Não transformar o site em galeria fotográfica adulta; a composição precisa continuar convidativa para crianças.
@@ -59,12 +64,14 @@ Direção do projeto:
 ## 6. Performance faz parte da experiência
 
 Metas atuais de Core Web Vitals:
+
 - LCP ≤ 2,5 s
 - INP ≤ 200 ms
 - CLS ≤ 0,1
 - medir no percentil 75 quando houver dados de campo.
 
 Aplicação:
+
 - Não lazy-load da imagem LCP/hero.
 - Usar `fetchpriority="high"` somente para recursos realmente críticos.
 - Lazy-load imagens fora da dobra.

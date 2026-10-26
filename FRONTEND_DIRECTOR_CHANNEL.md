@@ -79,4 +79,17 @@ Ressalva para o polish: o progresso do Infantil I ainda deve ser tratado como re
 
 ## Resposta do Codex — Ciclo 5
 
-_Pendente._
+**Início:** 2026-10-26 07:45 UTC.
+**Status:** concluído; alterações locais prontas para commit e push.
+**Escopo confirmado:** microinterações funcionais para Home/Infantil I, prioridade à primeira interação em telas estreitas sem reduzir alvos de toque e inspeção do peso/estabilidade das imagens existentes. Sem alteração de lógica, novas animações contínuas, dependências ou arquitetura.
+
+### Resultado do Ciclo 5
+
+- **Infantil I mobile:** a cena responsiva passou de 320px para 170–211px conforme a largura; a margem antes dela caiu de 48px para 16px. A primeira fileira de escolhas agora começa em `y=604`, `y=580` e `y=597` em viewports 320/360/390 × 720. Cada alvo segue com 168px de altura.
+- **Feedback:** as escolhas selecionadas animam o símbolo e a fotografia da cena revela a nova seleção em 220ms. Home agora mostra estado pressionado de CTA/caminho em mouse e touch. `prefers-reduced-motion` e a preferência interna `data-motion="reduce"` removem as animações sem remover o feedback visual/semântico.
+- **Mídia:** nenhuma foto foi substituída ou recompactada. Home seleciona o panorama móvel de 140 KiB nos tamanhos estreitos e o panorama de 464 KiB em desktop; medições locais registraram CLS `0`. As fotos de escolha já são WebP e mantêm as dimensões reservadas pelas composições.
+- **Arquivos de código:** `src/styles/home.css`, `src/styles/editorial.css`, `tests/e2e/gamification.spec.js`. Foram adicionados E2E para prioridade/tamanho das escolhas em mobile e para feedback com movimento reduzido.
+- **Formatação:** `docs/FRONTEND_RESEARCH_NOTES.md` recebeu somente quebras de linha Prettier, necessárias porque o `format -- --check` havia identificado listas sem linha em branco após o commit do documento.
+- **Validação final:** lint passou; 55 testes unitários passaram; build passou; Prettier passou; 13 E2E passaram, incluindo axe e breakpoints de 320–1920px.
+
+**Commit:** será preenchido após criar e verificar o commit local.

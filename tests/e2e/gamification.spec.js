@@ -152,6 +152,60 @@ test("Infantil I, Infantil II, and pairs fit narrow mobile widths", async ({
   }
 });
 
+test("Infantil I offers large exploration choices early on narrow screens", async ({
+  page,
+}) => {
+  for (const width of [320, 360, 390]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto("/#/infantil-i");
+    const choices = page.locator(".infantil-one__choice");
+    await expect(choices).toHaveCount(3);
+    const firstChoice = await choices.first().boundingBox();
+    expect(firstChoice?.y).toBeLessThanOrEqual(720 * 0.85);
+    for (const choice of await choices.all()) {
+      const bounds = await choice.boundingBox();
+      expect(bounds?.height).toBeGreaterThanOrEqual(100);
+    }
+    await choices.first().click();
+    await expect(choices.first()).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".infantil-one__scene")).toHaveAttribute(
+      "data-scene",
+      "water",
+    );
+  }
+});
+
+test("Infantil I scene and selection feedback respect reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/#/infantil-i");
+  await page.getByRole("button", { name: /Explorar Plantas/ }).click();
+  await expect
+    .poll(() =>
+      page
+        .locator(".scene-photo--plants")
+        .evaluate((element) => getComputedStyle(element).animationName),
+    )
+    .toBe("infantil-scene-reveal");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: /Explorar Água/ }).click();
+  await expect
+    .poll(() =>
+      page
+        .locator(".scene-photo--water")
+        .evaluate((element) => getComputedStyle(element).animationName),
+    )
+    .toBe("none");
+  await expect
+    .poll(() =>
+      page
+        .locator(".infantil-one__choice--water .infantil-one__choice-art")
+        .evaluate((element) => getComputedStyle(element).animationName),
+    )
+    .toBe("none");
+});
+
 test("the shared navigation reaches games, Educadores, and an accessible 404", async ({
   page,
 }) => {
