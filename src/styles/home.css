@@ -324,14 +324,16 @@
 
 .adventure-choice__copy {
   position: relative;
+  z-index: 3;
   display: flex;
-  width: 62%;
+  width: 58%;
   min-height: 9rem;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.2rem;
   margin-top: 0.3rem;
+  margin-inline-start: 37%;
   padding: 0.4rem;
 }
 
@@ -363,8 +365,9 @@
 }
 
 .adventure-choice--exploradores .adventure-choice__copy {
-  width: 70%;
+  width: 59%;
   margin-top: -0.6rem;
+  margin-inline-start: 36%;
 }
 
 .adventure-choice--exploradores .adventure-choice__name {
@@ -776,13 +779,19 @@
   }
 
   .adventure-choice__copy {
-    width: min(68%, 17rem);
+    width: min(65%, 17rem);
     min-height: 8rem;
+    margin-inline-start: 33%;
     padding: 0.55rem 0.7rem;
     border-radius: 1rem;
     background: var(--color-overlay-paper-soft);
     box-shadow: 0 0.2rem 0 var(--color-tint-clay);
     backdrop-filter: blur(2px);
+  }
+
+  .adventure-choice--exploradores .adventure-choice__copy {
+    width: min(65%, 17rem);
+    margin-inline-start: 33%;
   }
 
   .adventure-choice__name {

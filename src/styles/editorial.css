@@ -1008,21 +1008,24 @@
   .adventure-choice__photo {
     position: absolute;
     z-index: 2;
-    top: -2%;
-    right: 8%;
-    width: clamp(3rem, 5vw, 4rem);
-    aspect-ratio: 1;
+    top: 21%;
+    left: 8%;
+    width: 34%;
+    height: 44%;
     overflow: hidden;
-    border: 0.25rem solid var(--palette-paper-100);
-    border-radius: 50%;
-    box-shadow: 0 0.2rem 0 var(--color-tint-border);
-    transform: rotate(4deg);
+    border: 0.3rem solid var(--palette-paper-100);
+    border-radius: 42% 14% 38% 14%;
+    box-shadow: var(--shadow-paper);
+    transform: rotate(-2deg);
   }
 
   .adventure-choice--exploradores .adventure-choice__photo {
-    right: auto;
-    left: 8%;
-    transform: rotate(-4deg);
+    top: 22%;
+    left: 10%;
+    width: 33%;
+    height: 43%;
+    border-radius: 14% 42% 14% 38%;
+    transform: rotate(2deg);
   }
 
   .adventure-choice__photo img {
@@ -1191,21 +1194,28 @@
 
 @media screen and (max-width: 44rem) {
   .adventure-choice__photo {
-    top: -2%;
-    right: 13%;
-    width: 3.25rem;
+    top: 22%;
+    left: 8%;
+    width: 35%;
+    height: 45%;
   }
 
   .adventure-choice--exploradores .adventure-choice__photo {
-    right: auto;
-    left: 13%;
+    top: 23%;
+    left: 9%;
+    width: 34%;
+    height: 44%;
   }
 }
 
 /* Director cycle 2: sensory simplicity for Infantil I; field expedition for II. */
 @media screen {
   .infantil-one .journey-progress {
-    margin-top: var(--space-5);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    margin-top: var(--space-4);
     padding: var(--space-3) 0 0;
     border: 0;
     border-top: var(--rule-field);
@@ -1215,7 +1225,12 @@
   }
 
   .infantil-one .journey-progress__heading {
-    align-items: baseline;
+    grid-column: 1 / -1;
+    align-items: center;
+  }
+
+  .infantil-one .journey-progress__heading h2 {
+    font-size: var(--font-size-body);
   }
 
   .infantil-one .journey-progress__count {
@@ -1228,8 +1243,8 @@
   }
 
   .infantil-one .journey-progress__count .symbol-art {
-    width: 1.75rem;
-    height: 1.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .infantil-one .journey-progress__count strong {
@@ -1242,36 +1257,89 @@
   }
 
   .infantil-one .journey-progress__meter {
-    height: 0.45rem;
-    margin-block: var(--space-2);
-    border: 0;
-    background: color-mix(
-      in srgb,
-      var(--palette-marsh-950) 10%,
-      var(--palette-paper-100)
-    );
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .infantil-one .journey-progress__trail {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .infantil-one .journey-progress__trail-art,
+  .infantil-one .journey-progress__trail-note {
+    display: none;
   }
 
   .infantil-one .journey-progress__path {
+    width: 100%;
+    max-width: 28rem;
     min-height: 0;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-rows: auto;
     gap: var(--space-2);
+    margin-inline: auto;
   }
 
-  .infantil-one .journey-progress__stop {
-    min-height: 5.25rem;
-    padding: var(--space-1) var(--space-2);
-    border: 1px solid var(--color-border);
+  .infantil-one .journey-progress__stop,
+  .infantil-one .journey-progress__stop:nth-child(n) {
+    position: relative;
+    display: grid;
+    min-height: 3.75rem;
+    align-content: center;
+    justify-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-organic);
+    background: transparent;
     box-shadow: none;
-    font-size: var(--font-size-caption);
+    transform: none;
   }
 
   .infantil-one .journey-progress__stop-icon {
-    width: 2.35rem;
+    width: 3rem;
+    background: var(--palette-paper-100);
+    outline: 2px solid var(--color-border);
   }
 
-  .infantil-one .journey-progress__stop-state {
-    font-size: 0.75rem;
+  .infantil-one
+    .journey-progress__stop.is-complete
+    .journey-progress__stop-icon {
+    background: var(--palette-sun-500);
+    outline: 3px solid var(--palette-marsh-950);
+  }
+
+  .infantil-one
+    .journey-progress__stop.is-complete
+    .journey-progress__stop-icon::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    width: 1rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--palette-marsh-950);
+    color: var(--palette-paper-100);
+    content: "✓";
+    font-size: 0.7rem;
+    font-weight: 900;
+  }
+
+  .infantil-one
+    .journey-progress__stop
+    > span:not(.journey-progress__stop-icon) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .infantil-one__game-entry {
