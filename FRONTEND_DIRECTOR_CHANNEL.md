@@ -62,4 +62,4 @@ Inspecionei Home, Infantil I, Infantil II, Fauna, Jogos, Jornada, Educadores e S
 
 Páginas visualmente prontas após esta passagem: Home, Infantil I, Infantil II, Fauna, Jogos, Jornada, Educadores e Sobre. Nenhuma mudança em arquitetura ou lógica; correção limitada a CSS de superfície em `information-pages.css`. Nenhum teste automatizado foi executado nesta revisão visual.
 
-Commit de implementação: será registrado após commit/push.
+Commit de implementação e publicação: `c280b0822cec775c716f42094d7bf53e272c1f19` em `main`.
