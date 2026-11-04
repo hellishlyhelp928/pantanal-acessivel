@@ -47,6 +47,9 @@ describe("Pantanal educational content", () => {
     expect(catalog.markup).toContain("Capivara");
     expect(catalog.markup).toContain("Água e baías");
     expect(catalog.markup).toContain("Um bioma, muitas relações");
+    expect(catalog.markup).toContain(
+      'src="/src/assets/photography/araras-azuis.webp"',
+    );
     expect(catalog.markup).not.toContain("TBD");
     expect(catalog.markup).not.toContain("provisória");
     expect(catalog.markup).toContain("Voltar para Infantil I");

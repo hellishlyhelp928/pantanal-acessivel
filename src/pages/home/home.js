@@ -1,16 +1,12 @@
 import landscapeWide from "../../assets/photography/panorama.webp";
 import landscapeMobile from "../../assets/photography/panorama-mobile.webp";
-import riverPhoto from "../../assets/photography/rio.webp";
-import vegetationPhoto from "../../assets/photography/vegetacao.webp";
-import curiousSign from "../../assets/home/pequenos-curiosos-sign.webp";
-import explorerFieldbook from "../../assets/home/exploradores-fieldbook.webp";
+import { photographs } from "../../data/photographs.js";
 import { icon } from "../../components/common/icon.js";
 import { SymbolArt } from "../../components/common/symbol-art.js";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { SkipLink } from "../../components/common/skip-link.js";
 import { Footer } from "../../components/layout/footer.js";
-import { JaguarIllustration } from "../../components/common/jaguar-illustration.js";
 
 const learningSteps = [
   {
@@ -35,9 +31,9 @@ const learningSteps = [
   },
 ];
 
-function AdventureChoice({ id, name, age, action, href, image, photo }) {
+function AdventureChoice({ id, name, age, action, href, photo }) {
   return `<a class="adventure-choice adventure-choice--${id}" href="${href}">
-    <span class="adventure-choice__art"><span class="adventure-choice__photo"><img src="${photo}" alt="" aria-hidden="true" loading="lazy" /></span><img src="${image}" alt="" aria-hidden="true" loading="eager" />${id === "exploradores" ? `<span class="adventure-choice__jaguar" aria-hidden="true">${JaguarIllustration()}</span>` : ""}</span>
+    <span class="adventure-choice__art" aria-hidden="true"><img src="${photo.src}" class="adventure-choice__image" alt="" aria-hidden="true" loading="lazy" width="${photo.width}" height="${photo.height}" /></span>
     <span class="adventure-choice__copy">
       <span class="adventure-choice__age" id="${id}-age">${age}</span>
       <span class="adventure-choice__name" id="${id}-name" role="heading" aria-level="3">${name}</span>
@@ -53,8 +49,7 @@ const choices = [
     age: "2–5 anos",
     action: "Brincar e descobrir",
     href: "#/infantil-i",
-    image: curiousSign,
-    photo: vegetationPhoto,
+    photo: photographs.araras,
   }),
   AdventureChoice({
     id: "exploradores",
@@ -62,8 +57,7 @@ const choices = [
     age: "6–10 anos",
     action: "Iniciar expedição",
     href: "#/infantil-ii",
-    image: explorerFieldbook,
-    photo: riverPhoto,
+    photo: photographs.onca,
   }),
 ].join("");
 

@@ -13,7 +13,14 @@ describe("product home", () => {
     expect(markup).toContain("Escolha sua aventura");
     expect(markup).toContain("Pequenos Curiosos");
     expect(markup).toContain("Exploradores do Pantanal");
-    expect(markup).toContain("Ilustração educativa de uma onça-pintada");
+    expect(markup).toContain(
+      'src="/src/assets/photography/araras-azuis.webp" class="adventure-choice__image"',
+    );
+    expect(markup).toContain(
+      'src="/src/assets/photography/onca-pantanal.webp" class="adventure-choice__image"',
+    );
+    expect(markup).not.toContain("pequenos-curiosos-sign.webp");
+    expect(markup).not.toContain("exploradores-fieldbook.webp");
     expect(markup).toContain("paisagens do Pantanal");
     expect(markup).toContain("Como aprendemos");
     expect(markup).toContain("Sou aluno");

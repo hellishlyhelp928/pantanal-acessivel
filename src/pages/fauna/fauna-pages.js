@@ -42,7 +42,7 @@ export function FaunaCatalogPage({ from = "" } = {}) {
           <h1 tabindex="-1">Animais do Pantanal</h1>
           <p>Abra o caderno de campo e conheça registros e fotografias do Pantanal.</p>
         </div>
-        <div class="fauna-page__heading-art" aria-hidden="true">${TopicPhotograph("preservation")}</div>
+        <div class="fauna-page__heading-art" aria-hidden="true">${TopicPhotograph("araras")}</div>
       </header>
       <section class="fauna-page__animal-section" aria-labelledby="fauna-list-title">
         <div class="fauna-page__section-heading"><p class="eyebrow">Registros disponíveis</p><h2 id="fauna-list-title">Encontros com a fauna</h2></div>
