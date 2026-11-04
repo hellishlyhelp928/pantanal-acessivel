@@ -1,27 +1,27 @@
 :root {
   color-scheme: light;
 
-  /* Palette: marsh, river, clay and dry-season light. */
-  --palette-marsh-950: #145a4a;
-  --palette-marsh-800: #145a4a;
-  --palette-marsh-600: #a7d53c;
-  --palette-water-800: #176c78;
-  --palette-water-600: #176c78;
-  --palette-water-100: #5cc8d7;
-  --palette-clay-700: #69351f;
-  --palette-clay-600: #f47a32;
-  --palette-clay-100: #a95632;
-  --palette-paper-100: #f7f2df;
-  --palette-sky-100: #5cc8d7;
-  --palette-sun-500: #ffd447;
-  --palette-sun-100: #ffd447;
-  --palette-leaf-100: #a7d53c;
-  --palette-cream-100: #f7f2df;
+  /* Palette: deep marsh ink, river stone, weathered clay and field paper. */
+  --palette-marsh-950: #183f35;
+  --palette-marsh-800: #2b6252;
+  --palette-marsh-600: #829b7b;
+  --palette-water-800: #356c75;
+  --palette-water-600: #6b959b;
+  --palette-water-100: #dceae7;
+  --palette-clay-700: #92523b;
+  --palette-clay-600: #bf7d59;
+  --palette-clay-100: #e6d0bf;
+  --palette-paper-100: #f5f2e8;
+  --palette-sky-100: #e2ece9;
+  --palette-sun-500: #e2bd69;
+  --palette-sun-100: #f2e5c5;
+  --palette-leaf-100: #e5eadc;
+  --palette-cream-100: #f7f4ed;
   --palette-white: #ffffff;
-  --palette-danger-800: #e94f37;
-  --palette-orange-500: #f47a32;
-  --palette-red-500: #e94f37;
-  --palette-cyan-400: #5cc8d7;
+  --palette-danger-800: #ba6256;
+  --palette-orange-500: #c9825f;
+  --palette-red-500: #ba6256;
+  --palette-cyan-400: #90b4b4;
 
   /* Semantic colors. */
   --color-primary: var(--palette-marsh-800);
@@ -32,15 +32,15 @@
   --color-surface: var(--palette-white);
   --color-surface-soft: var(--palette-leaf-100);
   --color-text: var(--palette-marsh-950);
-  --color-text-muted: #23463b;
-  --color-text-on-accent: #102f29;
+  --color-text-muted: #53665b;
+  --color-text-on-accent: #ffffff;
   --color-success: var(--palette-marsh-800);
-  --color-warning: #69351f;
-  --color-danger: #9d2e25;
-  --color-focus: #713f00;
-  --color-border: #c8d7ca;
-  --color-disabled-surface: #e6e8e2;
-  --color-disabled-text: #59635d;
+  --color-warning: #755b2e;
+  --color-danger: #913d33;
+  --color-focus: #684820;
+  --color-border: #d0d9d0;
+  --color-disabled-surface: #ebede8;
+  --color-disabled-text: #59645d;
   --color-tint-border: color-mix(
     in srgb,
     var(--palette-marsh-950) 18%,
@@ -89,12 +89,12 @@
   --font-family-display: "Fraunces", Georgia, serif;
   --font-size-caption: 0.875rem;
   --font-size-body: 1rem;
-  --font-size-lead: clamp(1.125rem, 2vw, 1.375rem);
-  --font-size-h3: clamp(1.25rem, 2vw, 1.5rem);
-  --font-size-h2: clamp(1.75rem, 4vw, 2.75rem);
-  --font-size-display: clamp(2.75rem, 7.5vw, 5.75rem);
-  --line-height-body: 1.65;
-  --line-height-heading: 1.08;
+  --font-size-lead: clamp(1.0625rem, 1.5vw, 1.25rem);
+  --font-size-h3: clamp(1.3rem, 1.7vw, 1.65rem);
+  --font-size-h2: clamp(1.85rem, 3.2vw, 3rem);
+  --font-size-display: clamp(2.75rem, 5.8vw, 5.25rem);
+  --line-height-body: 1.6;
+  --line-height-heading: 1.06;
 
   /* Layout and touch. */
   --space-1: 0.375rem;
@@ -106,24 +106,24 @@
   --space-7: 4.5rem;
   --space-8: 6rem;
   --container-reading: 44rem;
-  --container-wide: 76rem;
+  --container-wide: 80rem;
   --page-gutter: clamp(1rem, 4vw, 2.5rem);
   --touch-target-min: 2.75rem;
 
   /* Editorial materials: floodplain light, field paper and ink. */
   --surface-field-paper: var(--palette-paper-100);
   --rule-field: 1px solid var(--color-border);
-  --shadow-paper: 0.3rem 0.4rem 0 var(--color-tint-border);
-  --radius-sheet: 0.2rem;
+  --shadow-paper: 0 0.5rem 1.75rem var(--color-shadow-soft);
+  --radius-sheet: 0.65rem;
 
   /* Shape and depth. */
-  --radius-small: 0.75rem;
-  --radius-medium: 1.25rem;
-  --radius-large: 2rem;
+  --radius-small: 0.55rem;
+  --radius-medium: 0.9rem;
+  --radius-large: 1.25rem;
   --radius-organic: 42% 58% 62% 38% / 48% 38% 62% 52%;
   --radius-pill: 999px;
-  --shadow-card: 0 0.75rem 2rem rgb(21 59 49 / 9%);
-  --shadow-raised: 0 0.3rem 0 rgb(21 59 49 / 18%);
+  --shadow-card: 0 0.65rem 1.8rem rgb(24 63 53 / 8%);
+  --shadow-raised: 0 0.2rem 0 rgb(24 63 53 / 13%);
 
   --z-skip-link: 20;
   --transition-fast: 140ms ease-out;

@@ -34,6 +34,32 @@ test("Home hero and age paths lead to the existing experiences", async ({
   ).toBeVisible();
 });
 
+test("Home uses the field-guide palette and photographic audience cards", async ({
+  page,
+}) => {
+  await page.goto("/#/inicio");
+
+  await expect
+    .poll(() =>
+      page
+        .locator(".home-hero h1")
+        .evaluate((heading) => getComputedStyle(heading).color),
+    )
+    .toBe("rgb(24, 63, 53)");
+  await expect(page.locator(".adventure-choice")).toHaveCount(2);
+  await expect(
+    page.locator(".adventure-choice--pequenos-curiosos img"),
+  ).toHaveAttribute("src", /araras-azuis\.webp$/);
+  await expect(
+    page.locator(".adventure-choice--exploradores img"),
+  ).toHaveAttribute("src", /onca-pantanal\.webp$/);
+
+  const imageHeight = await page
+    .locator(".adventure-choice--pequenos-curiosos img")
+    .evaluate((image) => image.getBoundingClientRect().height);
+  expect(imageHeight).toBeGreaterThanOrEqual(180);
+});
+
 test("Infantil I explores, finishes pairs, and restores its journey after reload", async ({
   page,
 }) => {

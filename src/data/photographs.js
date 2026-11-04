@@ -4,6 +4,8 @@ import vegetation from "../assets/photography/vegetacao.webp";
 import caiman from "../assets/photography/jacare.webp";
 
 import capybara from "../assets/photography/capivara.webp";
+import jaguar from "../assets/photography/onca-pantanal.webp";
+import blueMacaws from "../assets/photography/araras-azuis.webp";
 
 export const photographs = {
   capybara: {
@@ -11,6 +13,27 @@ export const photographs = {
     alt: "Capivara na água junto à margem com vegetação no Pantanal.",
     author: "Jan Fleischmann / Wolves201",
     source: "https://commons.wikimedia.org/wiki/File:Pantanal_capybara_JF5.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  onca: {
+    src: jaguar,
+    width: 1440,
+    height: 960,
+    alt: "Onça-pintada deitada entre arbustos no Pantanal.",
+    author: "Leonardo Ramos",
+    source: "https://commons.wikimedia.org/wiki/File:On%C3%A7a_do_Pantanal.jpg",
+    license: "CC BY-SA 4.0",
+    licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  },
+  araras: {
+    src: blueMacaws,
+    width: 1440,
+    height: 1080,
+    alt: "Araras-azuis pousadas em galhos entre folhagens no Pantanal.",
+    author: "Ebertfloresta",
+    source:
+      "https://commons.wikimedia.org/wiki/File:Araras_Azuis_no_Colorido_da_Flora_do_Pantanal.jpg",
     license: "CC BY-SA 4.0",
     licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
   },
