@@ -41,10 +41,10 @@ import {
   mountAchievementCelebration,
 } from "./components/common/achievement-celebration.js";
 import {
-  InfantilIIObservationPage,
-  InfantilIMatchPage,
-  mountInfantilIIObservationPage,
-  mountInfantilIMatchPage,
+  InfantilIICurrentPage,
+  InfantilIWaterCyclePage,
+  mountInfantilIICurrentPage,
+  mountInfantilIWaterCyclePage,
 } from "./pages/games/game-pages.js";
 
 const routes = {
@@ -170,18 +170,18 @@ export function routeForHash(hash = "") {
     const experience = isInfantilI ? "infantil-i" : "infantil-ii";
     return {
       key: `jogos/${gameMatch[1]}`,
-      page: isInfantilI ? InfantilIMatchPage : InfantilIIObservationPage,
+      page: isInfantilI ? InfantilIWaterCyclePage : InfantilIICurrentPage,
       mount: isInfantilI
-        ? mountInfantilIMatchPage
-        : mountInfantilIIObservationPage,
+        ? mountInfantilIWaterCyclePage
+        : mountInfantilIICurrentPage,
       nav: "jogos",
       from: requestedOrigin === experience ? experience : "",
       title: isInfantilI
-        ? "Encontre os pares — Infantil I"
-        : "Detetives do Pantanal — Infantil II",
+        ? "Água que vai e vem — Infantil I"
+        : "Canoa na correnteza — Infantil II",
       description: isInfantilI
-        ? "Combine figuras de água, vegetação e fauna em um jogo visual."
-        : "Associe observações documentadas do Pantanal a seus temas.",
+        ? "Acompanhe a subida e a vazante das águas do Pantanal."
+        : "Conduza uma canoa pelos caminhos da cheia e da vazante.",
     };
   }
 

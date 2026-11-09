@@ -111,6 +111,14 @@ Em telas estreitas a navegação usa um menu nativo `<details>` com alvos de toq
 
 Fraunces e Work Sans são dependências locais de fonte aberta. `tokens.css` é a fonte de cores; a Home não mantém uma segunda paleta local. A aplicação mantém metadados Open Graph, canonical, favicon SVG, Web Manifest, robots e sitemap; o hash router não permite canonical/SEO independente para cada experiência.
 
+## Direção visual atual — novembro de 2026
+
+A revisão orientada pela observação do site publicado reduz duplicações e encurta o caminho até uma atividade. A Home abre com uma frase e uma fotografia, mostra dois acessos por idade e um único resumo sobre cheia/vazante. A antiga faixa genérica de quatro passos e CTAs repetidos foi removida. A navegação principal mostra os destinos de uso frequente; Acessibilidade e Sobre ficam agrupados em “Mais”. O hub de jogos apresenta somente duas atividades com uma linha de apoio.
+
+“Água que vai e vem” transforma o ciclo de cheia e vazante em interação com a própria paisagem, com controles grandes para subir e baixar a água. “Canoa na correnteza” é um percurso com aceleração, corrente contínua, obstáculos, chegada assistida e dois trechos de largura/fluxo diferentes. Pausa e ritmo ajustável facilitam a entrada no jogo. Capi é um personagem original restrito a essas atividades, sem status de mascote do projeto. Ambos preservam o foco visível, controles por teclado e toque, mensagens curtas, área de status, alvos de toque amplos e movimento reduzido.
+
+As composições específicas, estados, tamanhos e breakpoints estão em `src/styles/experience-refine.css`; os tokens e fotografia existentes continuam sendo a base do tema. A origem do conteúdo educativo e das referências de design está em `docs/CONTENT_SOURCES.md`. O texto e as interações ainda precisam ser observados com crianças e educadores.
+
 Os jogos usam uma superfície de papel quente e cartas com verso texturizado por pontos gráficos discretos; o estado real continua expresso pelo botão, texto e anúncio acessível. A coleção de selos distingue itens ainda não conquistados por superfícies coloridas suaves e conquistados por aro, marca de confirmação e elevação discreta, mantendo nome e estado textual como informação principal. Essas escolhas aprimoram a apresentação sem mudar regras, estado, conteúdo ou comportamento das experiências.
 
 ## Decisões ainda abertas

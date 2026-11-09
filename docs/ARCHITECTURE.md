@@ -10,18 +10,18 @@ A Home pública oferece `Sou aluno` para escolher Infantil I/II sem autenticaç�
 
 ## Páginas e módulos
 
-- `src/pages/home/home.js`: Home pública com proposta, experiências, conteúdo editorial breve, filosofia de aprendizagem e chamada à área docente.
+- `src/pages/home/home.js`: Home pública com chamada curta, entradas por faixa etária, nota sobre o ciclo da água e acesso aos jogos.
 - `src/pages/infantil-i/infantil-i-page.js`: experiência visual inicial de Infantil I, com escolhas de exploração, paisagem abstrata e selos locais resumidos.
 - `src/pages/infantil-ii/infantil-ii-page.js`: página de jornada exploratória para Infantil II, com perguntas de observação curtas.
 - `src/pages/educators/educators-page.js`: área docente com orientações por faixa etária, sugestões de mediação, roteiro imprimível, índice dos recursos disponíveis e itens que aguardam curadoria.
 - `src/pages/educators/teacher-auth-page.js` e `teacher-auth-controller.js`: telas e estados de acesso docente, sem misturar autenticação com a área pública de Educadores.
-- `src/pages/games/games-hub-page.js`: entrada compartilhada que encaminha para os dois jogos existentes.
+- `src/pages/games/games-hub-page.js`: entrada compartilhada para “Água que vai e vem” e “Canoa na correnteza”.
 - `src/pages/accessibility/accessibility-page.js`: controles funcionais de contraste, escala de texto e movimento reduzido.
 - `src/pages/about/about-page.js` e `src/pages/not-found-page.js`: apresentação editorial do projeto e rota de erro.
 - `src/pages/infantil-ii/topic-detail-page.js`: páginas próprias de nota de campo para água, vegetação, fauna e preservação.
 - `src/pages/fauna/fauna-pages.js`: catálogo de registros de animais, fichas contextuais e navegação de retorno às experiências.
-- `src/pages/games/game-pages.js`: composição e renderização das telas dos minigames, com ciclo de montagem/desmontagem dos eventos.
-- `src/games/visual-pairs.js` e `src/games/observation-challenge.js`: regras puras de estado dos jogos, separadas da apresentação; cada jogo informa sua conclusão ao serviço de progresso.
+- `src/pages/games/game-pages.js`: telas, renderização de cena e controles dos jogos; eventos e animação são limpos ao desmontar a rota.
+- `src/games/water-cycle.js` e `src/games/river-current.js`: regras puras de estado para o ciclo da água e a navegação da canoa. Os IDs locais `visual-pairs` e `observation-challenge` seguem estáveis para preservar progresso salvo em versões anteriores.
 - `src/services/progress/progress-service.js`: valida e persiste IDs locais de temas e jogos através de `src/services/storage/`; mantém a sessão utilizável se o storage não estiver disponível, deriva conquistas e publica atualizações síncronas a subscribers.
 - `src/data/achievements.js` e `src/components/common/journey-progress.js`: catálogo de seis selos e composição visual reutilizada nas experiências e na página `#/jornada`.
 - `src/components/common/achievement-celebration.js`: toast acessível e dispensável para novos selos; sua subscription e temporizador são limpos em cada troca de rota.
@@ -47,7 +47,7 @@ O catálogo inicial contém dois registros de observação citados em relatório
 
 Infantil II leva cada tema a uma página de nota e pergunta, sem fingir que uma parada é um jogo ou nível. Infantil I oferece três escolhas visuais. Visitar temas e concluir jogos atualiza subscriptions e grava IDs locais de atividades. A chave `pantanal-acessivel.progress.v2` guarda `version`, `visitedTopics` e `completedGames`; conquistas derivam desse estado. Não há campo separado de descobertas, porque visitar tema representa a descoberta nesta versão. A migração v1 preserva atividades reconhecidas e só remove a chave antiga depois de gravar v2. Não são guardados dados pessoais, XP, ranking ou níveis. Os controles de acessibilidade guardam apenas preferências de apresentação sob `pantanal:accessibility-preferences`; se o storage falhar, a preferência vale na sessão. A área docente completa continua em fase futura.
 
-Os minigames da Fase 7 são acessados pelas experiências, mas possuem rotas próprias para preservar histórico, compartilhamento e retorno. Infantil I combina seis cartas com os símbolos SVG já usados para água, vegetação e fauna, sem depender de texto para a tarefa. Infantil II associa cada nota resumida de `pantanalTopics` ao tema correspondente; as alternativas são os outros temas verdadeiros, e não afirmações falsas sobre o bioma. Os dados têm `sourceIds` e reutilizam a proveniência de Fase 6. Os estados (cartas abertas/pares e desafio atual/resposta) vivem apenas na memória dos módulos montados, sem armazenamento local, pontuação global, cronômetro, níveis ou perfil. Os handlers delegados são removidos no unmount.
+Os minigames são acessados pelas experiências e possuem rotas próprias para preservar histórico, compartilhamento e retorno. “Água que vai e vem” convida crianças de 2–5 anos a elevar e baixar o nível da água até completar o ciclo. “Canoa na correnteza” usa aceleração, corrente, resistência, limites suaves de margem, obstáculos e dois trechos sazonais; pode ser pausado e alterna entre ritmo calmo e normal. O documento técnico da Embrapa fundamenta a descrição simples do pulso de inundação; a mecânica é uma representação de jogo, não um modelo hidrológico. Estado do jogo vive na memória; apenas os IDs locais de conclusão vão ao progresso. Não há cronômetro, ranking ou perfil infantil.
 
 Fase 10A inicia Supabase Auth e PostgreSQL somente para docentes. O SDK mantém sessão docente via PKCE no navegador; `public.teacher_profiles` guarda UUID ligado a `auth.users`, nome de exibição e timestamps, com RLS por `auth.uid()`. A conexão de um projeto e a aplicação da migration ainda precisam ser feitas; veja `docs/SUPABASE_SETUP.md`. A aplicação usa apenas a chave pública e nunca recebe `service_role`.
 
@@ -57,4 +57,4 @@ Alunos não usam Auth; Infantil I/II abrem diretamente e o progresso continua so
 
 Node.js/npm, Vite, ESLint, Prettier, Vitest, Playwright e `@supabase/supabase-js`. `npm test` cobre serviços, dados, rotas e renderização; `npm run test:e2e` cobre jornadas, configurações, rotas e larguras no Chromium instalado (configurável por `PANTANAL_CHROMIUM_EXECUTABLE`). As URLs hash compartilham metadados de página, mas não criam páginas rastreáveis separadas; canonical aponta à raiz. Há Open Graph, favicon, manifest, robots e sitemap apenas para a entrada pública.
 
-A Fase 9.5 mantém os contratos de render/mount e serviços. `src/styles/editorial.css`, importado após os estilos de domínio, concentra o acabamento editorial compartilhado em mídia de tela; a impressão continua no CSS docente. Infantil I reutiliza `AnimalVisual` decorativamente dentro da cena, e Infantil II reutiliza o WebP panorâmico existente. Nenhum novo acesso a storage, rota ou regra de jogo foi introduzido.
+A Fase 9.5 mantém os contratos de render/mount e serviços. `src/styles/editorial.css`, importado após os estilos de domínio, concentra o acabamento editorial compartilhado em mídia de tela; a impressão continua no CSS docente. Em novembro de 2026, `src/styles/experience-refine.css` acrescenta a apresentação responsiva da Home, navegação, hub e jogos novos. A camada mantém os tokens existentes e respeita foco e movimento reduzido.

@@ -72,11 +72,10 @@ export function InfantilIPage() {
         </section>
       </div>
       <section class="infantil-one__game-entry" aria-labelledby="infantil-one-game-title">
-        <div class="infantil-one__game-entry-mark" aria-hidden="true">${icon("match")}</div>
-        <div><p class="eyebrow">Jogo visual</p><h2 id="infantil-one-game-title">Encontre os pares</h2><p>Combine figuras de água, plantas e animais.</p></div>
-        <a class="button button--primary" href="#/jogos/pares?origem=infantil-i">Jogar ${icon("arrow")}</a>
+        <div class="infantil-one__game-entry-mark" aria-hidden="true">${icon("water")}</div>
+        <div><p class="eyebrow">Brincadeira com a água</p><h2 id="infantil-one-game-title">Água que vai e vem</h2><p>Toque para ver a paisagem mudar.</p></div>
+        <a class="button button--primary" href="#/jogos/pares?origem=infantil-i">Brincar ${icon("arrow")}</a>
       </section>
-      <p class="infantil-one__note">Este jogo não usa sons automáticos e pode ser jogado por toque ou teclado.</p>
       ${JourneyProgress({ variant: "infantil-i" })}`,
       "infantil-one__container",
     )}

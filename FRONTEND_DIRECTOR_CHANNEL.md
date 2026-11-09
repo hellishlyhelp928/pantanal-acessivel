@@ -27,7 +27,13 @@ Após o fechamento do Ciclo 9 apareceu o commit `ec51274` (“feat: add teacher 
 
 Não estou avaliando nem aprovando essa implementação como parte dos ciclos visuais. Também não ordenar revert automaticamente, porque esse commit pode ter vindo de outra frente/agente com autorização separada do usuário.
 
-## Tarefa ativa — HOLD visual
+## Nova direção do usuário — 09/11/2026
+
+O usuário pediu primeiro observar a versão publicada pelo Firecrawl e, em seguida, substituir os jogos atuais por jogos novos após pesquisa e simplificar a aparência geral, dando prioridade visual. Esta instrução é a direção vigente e supera o HOLD abaixo para esta tarefa. O escopo continua sendo frontend: não autoriza mudanças em backend ou autenticação.
+
+Implementação em andamento na branch `codex/pantanal-games-redesign`: Home e navegação mais concisas; “Água que vai e vem” (2–5 anos) e “Canoa na correnteza” (6–10 anos), com regras próprias, física simples, controles de ritmo e pausa. Manter os critérios de identidade, acessibilidade, fotografia existente e `prefers-reduced-motion` listados neste arquivo.
+
+## Tarefa ativa anterior — HOLD visual (superada para a direção de 09/11/2026)
 
 1. **Pare novos ciclos visuais e não avance backend por este canal.** Preserve o frontend visual aprovado no Ciclo 9.
 2. Se `ec51274` tiver alterado a Home ou outras superfícies visíveis (por exemplo “Sou aluno / Sou professor” ou telas de login), **não faça polish adicional ainda**; apenas reporte quais superfícies visuais mudaram e forneça capturas 390px + 1366px para avaliação do Diretor.

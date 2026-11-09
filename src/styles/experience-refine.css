@@ -1,0 +1,1577 @@
+/* Clearer entry points and play surfaces, using the existing Pantanal palette. */
+
+.home-page--fieldnote {
+  overflow: clip;
+  background: var(--color-background);
+}
+
+.home-page--fieldnote .site-header--home {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  padding-block: var(--space-2);
+}
+
+.home-page--fieldnote .site-header__inner {
+  min-height: 3.75rem;
+  padding: 0.2rem 0.55rem 0.2rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-background);
+  box-shadow: none;
+}
+
+.navigation--refined .navigation__desktop {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navigation--refined .navigation__desktop > li > a,
+.navigation--refined .navigation__more > details > summary {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding-inline: 0.65rem;
+  border-radius: var(--radius-small);
+  color: var(--color-text);
+  font-size: 0.875rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.navigation--refined .navigation__desktop > li > a:hover,
+.navigation--refined .navigation__more > details > summary:hover {
+  background: var(--palette-paper-100);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.navigation--refined .navigation__desktop > li > a[aria-current="page"],
+.navigation--refined .navigation__desktop > li > a[aria-current="location"] {
+  color: var(--palette-clay-700);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+.navigation--refined .navigation__more {
+  position: relative;
+}
+
+.navigation--refined .navigation__more > details > summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.navigation--refined .navigation__more > details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.navigation--refined .navigation__more > details > summary .icon {
+  width: 0.9rem;
+  transform: rotate(90deg);
+}
+
+.navigation--refined .navigation__more > details[open] > summary .icon {
+  transform: rotate(-90deg);
+}
+
+.navigation--refined .navigation__more > details[data-current="true"] > summary {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.navigation--refined .navigation__more ul {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 8;
+  display: none;
+  width: max-content;
+  min-width: 12rem;
+  gap: 0.15rem;
+  padding: 0.4rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+  list-style: none;
+}
+
+.navigation--refined .navigation__more details[open] ul {
+  display: grid;
+}
+
+.navigation--refined .navigation__more ul a {
+  width: 100%;
+  border-radius: 0;
+}
+
+.navigation--refined .navigation__mobile {
+  display: none;
+}
+
+.home-opening {
+  position: relative;
+  display: flex;
+  min-height: clamp(36rem, 77svh, 48rem);
+  align-items: center;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 6rem 2rem;
+  background: var(--palette-paper-100);
+}
+
+.home-opening__photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: block;
+}
+
+.home-opening__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.home-opening::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-background) 0 32%,
+    color-mix(in srgb, var(--color-background) 96%, transparent) 43%,
+    color-mix(in srgb, var(--color-background) 86%, transparent) 51%,
+    transparent 68%
+  );
+  content: "";
+}
+
+.home-opening__inner {
+  display: flex;
+  align-items: center;
+}
+
+.home-opening__copy {
+  width: min(47%, 35rem);
+  padding: clamp(1.5rem, 3.7vw, 3.25rem);
+  border-left: 0.35rem solid var(--palette-clay-600);
+  background: var(--color-background);
+}
+
+.home-opening__copy .eyebrow {
+  margin-bottom: var(--space-3);
+}
+
+.home-opening__copy h1 {
+  max-width: 9ch;
+  color: var(--color-primary-strong);
+  font-size: clamp(3rem, 6.6vw, 6rem);
+  font-weight: 760;
+  letter-spacing: -0.06em;
+  line-height: 0.98;
+}
+
+.home-opening__copy > p:not(.eyebrow) {
+  max-width: 30ch;
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lead);
+  line-height: 1.4;
+}
+
+.home-opening__action,
+.home-age-path__action,
+.home-water-note__copy > a {
+  display: inline-flex;
+  width: fit-content;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-weight: 800;
+}
+
+.home-opening__action {
+  margin-top: var(--space-4);
+  padding: 0.7rem 1rem;
+  border-bottom: 3px solid var(--palette-clay-700);
+  background: var(--palette-clay-600);
+  color: var(--color-text-on-accent);
+  text-decoration: none;
+}
+
+.home-opening__action .icon,
+.home-age-path__action .icon,
+.home-water-note__copy > a .icon {
+  width: 1.15rem;
+}
+
+.home-opening__caption {
+  position: absolute;
+  right: max(var(--page-gutter), calc((100vw - var(--container-wide)) / 2));
+  bottom: var(--space-4);
+  padding: 0.45rem 0.7rem;
+  background: var(--palette-marsh-950);
+  color: var(--palette-paper-100);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+}
+
+.home-age-section {
+  padding-block: clamp(3rem, 6vw, 5.5rem);
+  background: var(--palette-paper-100);
+}
+
+.home-age-section__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.home-age-section__heading h2 {
+  color: var(--color-primary-strong);
+  font-size: var(--font-size-h2);
+}
+
+.home-age-section__paths {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-top: var(--space-4);
+}
+
+.home-age-path {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1.05fr) minmax(13rem, 0.95fr);
+  align-items: stretch;
+  overflow: hidden;
+  border-block: 1px solid var(--color-border);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.home-age-path__picture {
+  position: relative;
+  display: block;
+  min-height: 17rem;
+  overflow: hidden;
+  background: var(--palette-water-100);
+}
+
+.home-age-path__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-medium);
+}
+
+.home-age-path__art {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -0.75rem;
+  width: 56%;
+  max-height: 75%;
+  object-fit: contain;
+  object-position: right bottom;
+  filter: drop-shadow(0 0.4rem 0.5rem var(--color-shadow-soft));
+}
+
+.home-age-path__copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1rem, 2.3vw, 2rem);
+  background: var(--color-background);
+}
+
+.home-age-path__age {
+  color: var(--palette-clay-700);
+  font-size: var(--font-size-caption);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.home-age-path h3 {
+  margin-top: 0.45rem;
+  color: var(--color-primary-strong);
+  font-family: var(--font-family-display);
+  font-size: clamp(1.45rem, 2.4vw, 2.25rem);
+  line-height: 1.05;
+}
+
+.home-age-path__action {
+  margin-top: var(--space-3);
+  border-bottom: 1px solid currentColor;
+  color: var(--color-primary-strong);
+}
+
+.home-age-path--exploradores .home-age-path__picture {
+  background: var(--palette-water-800);
+}
+
+.home-water-note {
+  padding-block: clamp(3rem, 7vw, 6rem);
+  background: var(--palette-marsh-950);
+  color: var(--palette-paper-100);
+}
+
+.home-water-note__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.home-water-note__image {
+  min-height: 20rem;
+  overflow: hidden;
+}
+
+.home-water-note__image img {
+  width: 100%;
+  height: 100%;
+  min-height: 20rem;
+  object-fit: cover;
+}
+
+.home-water-note__copy .eyebrow {
+  color: var(--palette-sun-500);
+}
+
+.home-water-note__copy h2 {
+  max-width: 13ch;
+  margin-top: var(--space-2);
+  color: var(--palette-paper-100);
+  font-size: clamp(2rem, 4.2vw, 3.6rem);
+  line-height: 1.05;
+}
+
+.home-water-note__copy > p:not(.eyebrow) {
+  max-width: 39ch;
+  margin-top: var(--space-3);
+  color: var(--palette-paper-100);
+  font-size: var(--font-size-lead);
+}
+
+.home-water-note__cycle {
+  display: flex;
+  width: fit-content;
+  gap: 0;
+  margin-top: var(--space-4);
+  padding: 0;
+  border-block: 1px solid color-mix(in srgb, var(--palette-paper-100) 38%, transparent);
+  list-style: none;
+}
+
+.home-water-note__cycle li {
+  padding: 0.55rem 1rem;
+  color: var(--palette-paper-100);
+  font-weight: 800;
+}
+
+.home-water-note__cycle li + li {
+  border-left: 1px solid color-mix(in srgb, var(--palette-paper-100) 38%, transparent);
+}
+
+.home-water-note__copy > a {
+  margin-top: var(--space-3);
+  color: var(--palette-sun-500);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.home-footer,
+.site-footer {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  background: var(--palette-leaf-100);
+  color: var(--color-primary-strong);
+}
+
+.home-footer__inner,
+.site-footer__inner {
+  display: grid;
+  grid-template-columns: auto minmax(10rem, 0.8fr) minmax(18rem, 1.4fr);
+  align-items: start;
+  gap: var(--space-3) var(--space-5);
+}
+
+.home-footer__brand,
+.site-footer__brand {
+  color: var(--color-primary-strong);
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.home-footer__inner > p,
+.site-footer__inner > p {
+  color: var(--color-primary-strong);
+  font-size: var(--font-size-caption);
+}
+
+.home-footer__inner nav,
+.site-footer__inner nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+}
+
+.home-footer__inner nav a,
+.site-footer__inner nav a {
+  color: var(--color-primary-strong);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+}
+
+.home-footer .photo-credits,
+.site-footer .photo-credits {
+  grid-column: 1 / -1;
+  margin-top: var(--space-2);
+}
+
+.games-hub--fieldplay {
+  min-height: 70vh;
+  padding-block: clamp(2rem, 6vw, 5rem);
+}
+
+.games-hub--fieldplay .games-hub__container {
+  max-width: 72rem;
+}
+
+.games-hub--fieldplay .games-hub__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(13rem, 0.55fr);
+  align-items: end;
+  gap: var(--space-3) var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.games-hub--fieldplay .games-hub__heading .eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.games-hub--fieldplay .games-hub__heading h1 {
+  color: var(--color-primary-strong);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+}
+
+.games-hub--fieldplay .games-hub__heading > p:last-child {
+  max-width: 24ch;
+  color: var(--color-text-muted);
+}
+
+.games-hub__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3.5vw, 3rem);
+  margin-top: var(--space-5);
+}
+
+.game-choice {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: auto 1fr;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.game-choice__image {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.6;
+  overflow: hidden;
+  background: var(--palette-water-100);
+}
+
+.game-choice__image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-medium);
+}
+
+.game-choice__mark {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  width: 3.8rem;
+  aspect-ratio: 1;
+  border: 2px solid var(--color-background);
+  border-radius: 50%;
+  background: var(--palette-sun-500);
+  color: var(--color-primary-strong);
+}
+
+.game-choice__mark .icon {
+  width: 2rem;
+}
+
+.game-choice__open {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  display: inline-flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding-inline: 0.9rem;
+  background: var(--color-background);
+  color: var(--color-primary-strong);
+  font-weight: 800;
+}
+
+.game-choice__open .icon {
+  width: 1rem;
+}
+
+.game-choice__copy {
+  padding: var(--space-3) 0 var(--space-4);
+}
+
+.game-choice__copy .eyebrow {
+  margin: 0;
+}
+
+.game-choice__copy h2 {
+  margin-top: 0.35rem;
+  color: var(--color-primary-strong);
+  font-size: var(--font-size-h3);
+}
+
+.game-choice__copy > p:not(.eyebrow) {
+  margin-top: 0.4rem;
+  color: var(--color-text-muted);
+}
+
+.game-choice__copy > a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: var(--space-2);
+  font-weight: 800;
+}
+
+.game-choice__copy > a .icon {
+  width: 1rem;
+}
+
+.games-hub--fieldplay .games-hub__note {
+  margin-top: var(--space-5);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.game-page--fieldplay {
+  min-height: 70vh;
+  padding-block: var(--space-2) var(--space-6);
+}
+
+.game-page--fieldplay .game-page__container {
+  max-width: 74rem;
+}
+
+.game-page--fieldplay .game-page__back {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding-inline: 0;
+  color: var(--color-primary-strong);
+  font-weight: 750;
+}
+
+.game-page--fieldplay .game-page__back .icon {
+  width: 1rem;
+  transform: rotate(180deg);
+}
+
+.game-page--fieldplay .game-page__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.55fr);
+  align-items: end;
+  gap: 0.55rem var(--space-5);
+  margin-block: var(--space-3) var(--space-4);
+}
+
+.game-page--fieldplay .game-page__heading .eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.game-page--fieldplay .game-page__heading h1 {
+  color: var(--color-primary-strong);
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
+  line-height: 1;
+}
+
+.game-page--fieldplay .game-page__heading > p:last-child {
+  max-width: 31ch;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lead);
+  line-height: 1.35;
+}
+
+.play-stage {
+  padding: clamp(1rem, 3vw, 2rem);
+  border-block: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.play-accessibility {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.water-cycle {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(14rem, 0.75fr);
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+}
+
+.water-cycle__scene {
+  position: relative;
+  min-height: 18rem;
+  grid-row: span 4;
+  overflow: hidden;
+  background: var(--palette-water-100);
+}
+
+.water-cycle__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.78;
+}
+
+.water-cycle__sun {
+  position: absolute;
+  top: 12%;
+  right: 12%;
+  width: 2.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--palette-sun-500);
+}
+
+.water-cycle__bank {
+  position: absolute;
+  z-index: 1;
+  bottom: 18%;
+  width: 42%;
+  height: 25%;
+  background: var(--palette-marsh-600);
+  clip-path: polygon(0 65%, 24% 38%, 48% 45%, 76% 8%, 100% 30%, 100% 100%, 0 100%);
+}
+
+.water-cycle__bank--left {
+  left: -3%;
+}
+
+.water-cycle__bank--right {
+  right: -8%;
+  transform: scaleX(-1);
+}
+
+.water-cycle__water {
+  position: absolute;
+  z-index: 2;
+  right: -4%;
+  bottom: -7%;
+  left: -4%;
+  height: var(--water-height, 25%);
+  border-top: 0.35rem solid var(--palette-water-800);
+  border-radius: 48% 52% 0 0 / 9% 12% 0 0;
+  background: color-mix(in srgb, var(--palette-water-100) 88%, transparent);
+  transition: height 380ms ease-out;
+}
+
+.water-cycle__character {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--character-offset, 8%);
+  left: 24%;
+  width: clamp(7rem, 20vw, 12rem);
+  transform: translateY(45%);
+  transition: bottom 380ms ease-out;
+  filter: drop-shadow(0 0.35rem 0.3rem var(--color-shadow-soft));
+}
+
+.game-capi {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.game-capi__boat {
+  fill: var(--palette-clay-700);
+}
+
+.game-capi__body,
+.game-capi__head {
+  fill: var(--palette-clay-100);
+}
+
+.game-capi__ear,
+.game-capi__snout {
+  fill: var(--palette-clay-600);
+}
+
+.game-capi__eye {
+  fill: var(--color-primary-strong);
+}
+
+.game-capi__smile {
+  fill: none;
+  stroke: var(--color-primary-strong);
+  stroke-linecap: round;
+  stroke-width: 1.8;
+}
+
+.game-capi__scarf {
+  fill: var(--palette-sun-500);
+}
+
+.water-cycle__reed {
+  position: absolute;
+  z-index: 3;
+  bottom: 12%;
+  width: 1.1rem;
+  height: 25%;
+  border-left: 0.3rem solid var(--palette-marsh-950);
+  transform: rotate(12deg);
+}
+
+.water-cycle__reed::before,
+.water-cycle__reed::after {
+  position: absolute;
+  left: -0.1rem;
+  width: 1rem;
+  height: 0.35rem;
+  border-radius: 100%;
+  background: var(--palette-marsh-950);
+  content: "";
+}
+
+.water-cycle__reed::before {
+  top: 25%;
+  transform: rotate(-38deg);
+}
+
+.water-cycle__reed::after {
+  top: 55%;
+  transform: rotate(36deg);
+}
+
+.water-cycle__reed--one {
+  left: 10%;
+}
+
+.water-cycle__reed--two {
+  right: 9%;
+  height: 32%;
+}
+
+.water-cycle__readout {
+  display: grid;
+  gap: 0.25rem;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.water-cycle__readout > span {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.water-cycle__readout strong {
+  color: var(--color-primary-strong);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h3);
+}
+
+.water-cycle__instruction {
+  color: var(--color-text-muted);
+}
+
+.water-cycle__controls {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.water-cycle__button {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.9rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-bottom: 3px solid var(--palette-water-800);
+  background: var(--palette-paper-100);
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  text-align: left;
+}
+
+.water-cycle__button .icon {
+  width: 1.5rem;
+}
+
+.water-cycle__button:disabled {
+  border-color: var(--color-border);
+  background: var(--color-disabled-surface);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.water-cycle__status,
+.river-current__status {
+  min-height: 2.75rem;
+  align-content: center;
+  padding: 0.65rem 0.85rem;
+  border-left: 0.25rem solid var(--palette-clay-600);
+  background: var(--palette-paper-100);
+  color: var(--color-primary-strong);
+  font-weight: 750;
+}
+
+.water-cycle__complete,
+.river-current__complete {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.water-cycle__complete[hidden],
+.river-current__complete[hidden] {
+  display: none;
+}
+
+.water-cycle__complete > span {
+  display: grid;
+  width: 3.25rem;
+  aspect-ratio: 1;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--palette-water-100);
+  color: var(--color-primary-strong);
+}
+
+.water-cycle__complete > div {
+  flex: 1;
+}
+
+.water-cycle__complete p,
+.river-current__complete > p:not(.eyebrow) {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.game-source {
+  grid-column: 1 / -1;
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.game-source summary {
+  width: fit-content;
+  min-height: 2.75rem;
+  align-content: center;
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  font-weight: 750;
+}
+
+.game-source a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.river-current {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.river-current__stage {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 0.2rem 1rem;
+}
+
+.river-current__stage .eyebrow {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.river-current__stage h2 {
+  color: var(--color-primary-strong);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h3);
+}
+
+.river-current__stage > p:last-child {
+  color: var(--color-text-muted);
+}
+
+.river-current__field-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.28;
+  border: 1px solid var(--color-border);
+  background: var(--palette-leaf-100);
+}
+
+.river-current__map {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.river-current__field {
+  fill: var(--palette-leaf-100);
+}
+
+.river-current__water {
+  fill: none;
+  stroke: var(--palette-water-100);
+  stroke-linecap: round;
+}
+
+.river-current__channel {
+  fill: none;
+  stroke: var(--palette-water-800);
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.river-current__flowline {
+  fill: none;
+  stroke: var(--palette-paper-100);
+  stroke-dasharray: 1 18;
+  stroke-linecap: round;
+  stroke-width: 4;
+  animation: current-flow 1.4s linear infinite;
+}
+
+.river-current__arrow {
+  fill: none;
+  stroke: var(--palette-paper-100);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.river-current__obstacle {
+  fill: var(--palette-clay-700);
+  stroke: var(--palette-paper-100);
+  stroke-width: 2;
+}
+
+.river-current__arrival circle:first-child {
+  fill: var(--palette-sun-500);
+  stroke: var(--color-primary-strong);
+  stroke-width: 3;
+}
+
+.river-current__arrival circle:nth-child(2) {
+  fill: none;
+  stroke: var(--color-primary-strong);
+  stroke-dasharray: 3 4;
+  stroke-width: 2;
+}
+
+.river-current__arrival path {
+  fill: none;
+  stroke: var(--color-primary-strong);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 4;
+}
+
+.river-current__arrival-label {
+  fill: var(--color-primary-strong);
+  font-family: var(--font-family-base);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.river-current__canoe {
+  fill: var(--palette-clay-700);
+  stroke: var(--palette-paper-100);
+  stroke-width: 2;
+}
+
+.river-current__guide {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  padding: 0.35rem 0.55rem;
+  background: var(--color-background);
+  color: var(--color-primary-strong);
+  font-size: var(--font-size-caption);
+  font-weight: 800;
+}
+
+.river-current__instruction {
+  margin-top: -0.35rem;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.river-current__lower {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.75fr) minmax(16rem, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-2);
+  border-block: 1px solid var(--color-border);
+}
+
+.river-current__lower[hidden] {
+  display: none;
+}
+
+.river-current__dpad {
+  display: grid;
+  width: min(100%, 13.5rem);
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 3.5rem);
+  gap: 0.3rem;
+  justify-self: center;
+}
+
+.river-current__direction {
+  display: grid;
+  min-width: 2.9rem;
+  min-height: 2.9rem;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-bottom: 3px solid var(--palette-water-800);
+  background: var(--palette-paper-100);
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.river-current__direction:disabled {
+  border-color: var(--color-border);
+  background: var(--color-disabled-surface);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+}
+
+.river-current__direction:nth-child(1) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.river-current__direction:nth-child(2) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.river-current__direction:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.river-current__direction:nth-child(4) {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.river-current__direction .icon {
+  width: 1.5rem;
+}
+
+.river-current__settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.river-current__settings > span {
+  width: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+  font-weight: 750;
+}
+
+.river-current__settings [role="group"] {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.river-current__pace,
+.river-current__pause {
+  min-height: 2.75rem;
+  padding-inline: 0.8rem;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-primary-strong);
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--font-size-caption);
+  font-weight: 750;
+}
+
+.river-current__pace[aria-pressed="true"] {
+  border-color: var(--color-primary-strong);
+  background: var(--color-primary-strong);
+  color: var(--palette-paper-100);
+}
+
+.river-current__complete {
+  flex-wrap: wrap;
+}
+
+.river-current__complete > .eyebrow,
+.river-current__complete > h2,
+.river-current__complete > p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.river-current__complete > h2 {
+  color: var(--color-primary-strong);
+  font-family: var(--font-family-display);
+  font-size: var(--font-size-h2);
+}
+
+.river-current__complete > p:not(.eyebrow) {
+  margin-top: -0.6rem;
+}
+
+.home-page--fieldnote a:focus-visible,
+.navigation--refined a:focus-visible,
+.navigation--refined summary:focus-visible,
+.game-choice a:focus-visible,
+.game-page--fieldplay a:focus-visible,
+.water-cycle button:focus-visible,
+.river-current button:focus-visible,
+.game-source summary:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-age-path:hover .home-age-path__photo,
+  .game-choice__image:hover > img {
+    transform: scale(1.025);
+  }
+
+  .home-age-path:hover .home-age-path__action,
+  .game-choice__copy > a:hover,
+  .home-water-note__copy > a:hover {
+    text-decoration-thickness: 0.15em;
+  }
+
+  .water-cycle__button:hover:not(:disabled),
+  .river-current__direction:hover,
+  .river-current__pace:hover,
+  .river-current__pause:hover {
+    background: var(--palette-water-100);
+  }
+}
+
+@media (max-width: 72rem) {
+  .navigation--refined .navigation__desktop {
+    display: none;
+  }
+
+  .navigation--refined .navigation__mobile {
+    position: relative;
+    display: block;
+  }
+
+  .navigation--refined .navigation__mobile > summary {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.4rem;
+    padding-inline: 0.7rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    color: var(--color-primary-strong);
+    cursor: pointer;
+    font-weight: 750;
+    list-style: none;
+  }
+
+  .navigation--refined .navigation__mobile > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .navigation--refined .navigation__mobile > ul {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    right: 0;
+    z-index: 8;
+    display: none;
+    width: min(19rem, calc(100vw - 2rem));
+    gap: 0.15rem;
+    padding: 0.4rem;
+    border: 1px solid var(--color-border);
+    background: var(--color-background);
+    box-shadow: var(--shadow-card);
+    list-style: none;
+  }
+
+  .navigation--refined .navigation__mobile[open] > ul {
+    display: grid;
+  }
+
+  .navigation--refined .navigation__mobile > ul a {
+    width: 100%;
+    min-height: 2.9rem;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 62rem) {
+  .home-age-section__paths,
+  .games-hub__choices {
+    gap: var(--space-3);
+  }
+
+  .home-age-path {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-age-path__picture {
+    min-height: 14rem;
+  }
+
+  .home-age-path__art {
+    width: 45%;
+  }
+
+  .home-age-path__copy {
+    padding: var(--space-3) 0;
+  }
+
+  .home-age-path h3 {
+    max-width: 16ch;
+  }
+
+  .home-age-path__action {
+    margin-top: var(--space-2);
+  }
+}
+
+@media (max-width: 48rem) {
+  .home-opening {
+    min-height: 0;
+    align-items: end;
+    padding-block: 22rem 1rem;
+  }
+
+  .home-opening__photo img {
+    object-position: 62% center;
+  }
+
+  .home-opening::after {
+    background: linear-gradient(
+      0deg,
+      var(--color-background) 0,
+      color-mix(in srgb, var(--color-background) 97%, transparent) 44%,
+      transparent 83%
+    );
+  }
+
+  .home-opening__copy {
+    width: min(100%, 36rem);
+    padding: 1.25rem;
+    border-left-width: 0.25rem;
+  }
+
+  .home-opening__copy h1 {
+    max-width: 10ch;
+    font-size: clamp(2.8rem, 11vw, 4.2rem);
+  }
+
+  .home-opening__caption {
+    top: 6.5rem;
+    right: var(--page-gutter);
+    bottom: auto;
+    max-width: 15rem;
+  }
+
+  .home-age-section {
+    padding-block: var(--space-5);
+  }
+
+  .home-age-section__heading {
+    display: block;
+  }
+
+  .home-age-section__heading h2 {
+    margin-top: 0.2rem;
+  }
+
+  .home-age-section__paths {
+    grid-template-columns: 1fr;
+  }
+
+  .home-age-path {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  }
+
+  .home-age-path__picture {
+    min-height: 12rem;
+  }
+
+  .home-age-path__copy {
+    padding: var(--space-2) var(--space-3);
+  }
+
+  .home-water-note {
+    padding-block: var(--space-5);
+  }
+
+  .home-water-note__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .home-water-note__image,
+  .home-water-note__image img {
+    min-height: 13rem;
+    max-height: 18rem;
+  }
+
+  .home-footer__inner,
+  .site-footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .home-footer__inner nav,
+  .site-footer__inner nav,
+  .home-footer .photo-credits,
+  .site-footer .photo-credits {
+    grid-column: 1 / -1;
+  }
+
+  .games-hub--fieldplay .games-hub__heading,
+  .game-page--fieldplay .game-page__heading {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 0.4rem;
+  }
+
+  .games-hub--fieldplay .games-hub__heading .eyebrow,
+  .game-page--fieldplay .game-page__heading .eyebrow {
+    grid-column: auto;
+  }
+
+  .games-hub__choices {
+    grid-template-columns: 1fr;
+  }
+
+  .game-choice {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .game-choice__copy {
+    padding-block: var(--space-2);
+  }
+
+  .game-choice__image {
+    aspect-ratio: 1.1;
+  }
+
+  .water-cycle {
+    grid-template-columns: 1fr;
+  }
+
+  .water-cycle__scene {
+    min-height: clamp(13rem, 48vw, 20rem);
+    grid-row: auto;
+  }
+
+  .water-cycle__readout {
+    grid-row: auto;
+  }
+
+  .water-cycle__controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .water-cycle__button {
+    min-height: 3.5rem;
+    justify-content: center;
+  }
+
+  .water-cycle__complete {
+    flex-wrap: wrap;
+  }
+
+  .river-current__field-wrap {
+    aspect-ratio: 1.6;
+  }
+
+  .river-current__lower {
+    grid-template-columns: 1fr;
+  }
+
+  .river-current__settings {
+    justify-content: center;
+  }
+
+  .river-current__settings > span {
+    text-align: center;
+  }
+}
+
+@media (max-width: 35rem) {
+  .home-opening {
+    padding-top: 19rem;
+  }
+
+  .home-opening__copy {
+    margin-inline: calc(var(--page-gutter) * -0.25);
+  }
+
+  .home-opening__action {
+    min-height: 3rem;
+  }
+
+  .home-age-path {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  }
+
+  .home-age-path__picture {
+    min-height: 10.5rem;
+  }
+
+  .home-age-path__copy {
+    padding-inline: 0.7rem;
+  }
+
+  .home-age-path h3 {
+    font-size: 1.35rem;
+  }
+
+  .home-age-path__action {
+    align-items: flex-start;
+    font-size: var(--font-size-caption);
+  }
+
+  .home-age-path__action .icon {
+    flex: 0 0 auto;
+  }
+
+  .game-choice {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: var(--space-2);
+  }
+
+  .game-choice__copy h2 {
+    font-size: 1.25rem;
+  }
+
+  .game-choice__mark {
+    right: 0.5rem;
+    bottom: 0.5rem;
+    width: 2.8rem;
+  }
+
+  .game-choice__open {
+    min-height: 2.4rem;
+    padding-inline: 0.55rem;
+    font-size: var(--font-size-caption);
+  }
+
+  .play-stage {
+    padding: 0.75rem;
+  }
+
+  .water-cycle__controls {
+    grid-template-columns: 1fr;
+  }
+
+  .water-cycle__complete > .button {
+    width: 100%;
+  }
+
+  .river-current__field-wrap {
+    aspect-ratio: 1.25;
+  }
+
+  .river-current__stage {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+
+  .river-current__stage .eyebrow {
+    grid-column: auto;
+  }
+
+  .river-current__complete > .button {
+    width: 100%;
+  }
+}
+
+@keyframes current-flow {
+  to {
+    stroke-dashoffset: -38;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-age-path__photo,
+  .game-choice__image > img,
+  .water-cycle__water,
+  .water-cycle__character {
+    transition: none;
+  }
+
+  .river-current__flowline {
+    animation: none;
+  }
+}

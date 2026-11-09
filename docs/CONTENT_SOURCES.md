@@ -1,6 +1,6 @@
 # Proveniência do conteúdo e dos assets
 
-Data da revisão local: 2026-10-22. Os textos para crianças são paráfrases curtas; as páginas identificam os registros como observações de um relatório escolar, não como fichas biológicas verificadas.
+Data da revisão local: 2026-11-09. Os textos para crianças são paráfrases curtas; as páginas identificam os registros como observações de um relatório escolar, não como fichas biológicas verificadas.
 
 ## Fontes usadas
 
@@ -18,13 +18,23 @@ Data da revisão local: 2026-10-22. Os textos para crianças são paráfrases cu
 
 `docs/original/text/ENTREGA 1 - Lourivani.md` referencia a cartilha _Bichos do Pantanal: conhecer para preservar_, do Instituto Sustentar: <https://institutosustentar.net/wp-content/uploads/2016/06/cartilha-bichos-pantanal-educacao-infantil-conhecer-para-preservar-instituto-sustentar.pdf>. O material não foi consultado nesta entrega; portanto, nenhum dado ou imagem foi extraído dele. Licença e permissões de reutilização: **TBD**.
 
-Não houve consulta a fontes externas nesta entrega. Nomes científicos, habitats específicos, dieta, comportamento, curiosidades e estados de conservação permanecem **TBD**, até pesquisa rastreável e revisão adequada.
+As afirmações sobre espécies continuam limitadas às fontes registradas abaixo. A pesquisa externa de novembro de 2026 foi usada para desenhar os jogos e resumir o ciclo da água, sem acrescentar fatos sobre espécies.
 
 ## Registro de conteúdo
 
 Os dois registros da interface são observações contextuais (“Jacaré” e “Pato selvagem”), não uma afirmação de que exista identificação taxonômica suficiente para uma ficha definitiva. Campos sem suporte ficam ausentes/nulos no modelo `src/data/animals.js` e não são apresentados como conteúdo ao público. Os tópicos de água, vegetação, fauna e preservação estão em `src/data/pantanal-topics.js` e cada registro mantém `sourceIds` para rastreabilidade. O arquivo de dados aponta para `docs/original/text/geografia/Trabalho de geografia Poconé - parte 3.md`.
 
-O desafio de Infantil II reutiliza os resumos de água e baías, vegetação e fauna do arquivo `src/data/pantanal-topics.js`; as alternativas são esses mesmos temas, e não novas afirmações factuais. O jogo visual de Infantil I reutiliza apenas os ícones de tema, sem acrescentar conteúdo científico.
+“Água que vai e vem” e “Canoa na correnteza” apresentam o pulso de inundação como uma explicação simplificada para crianças; o cenário, a força da corrente, obstáculos e física da canoa são mecânicas lúdicas, não afirmações científicas específicas. Os identificadores de conclusão ainda correspondem aos jogos antigos para manter o progresso local já salvo.
+
+## Conteúdo e referências dos jogos — 09/11/2026
+
+| ID | Uso no produto | Fonte | Limites |
+| --- | --- | --- | --- |
+| `embrapa-flood-pulse-2008` | A água sobe e recua; as cheias criam trocas entre rio e planície alagável. Usado nas descrições curtas e na explicação docente dos dois jogos. | [Embrapa Pantanal, documento 94 (2008)](https://www.infoteca.cnptia.embrapa.br/bitstream/doc/807537/1/DOC94.pdf), seção sobre pulso de inundação. | Fonte técnica resumida para a interface infantil. O nível, a corrente e a navegação não simulam o Pantanal em escala ou velocidade real. |
+| — | Inspiração para brincadeiras de observação da natureza, ecossistemas de lagoa e movimento/força, voltadas a crianças de 2–8 anos. | [PBS KIDS: games for learning science and engineering](https://www.pbs.org/parents/thrive/pbs-kids-games-for-learning-science-and-engineering). | Referência de desenho de atividades, não fonte para alegações sobre o Pantanal. |
+| — | Critérios de controles legíveis, ritmo ajustável, linguagem clara, escolha de pausa e redundância além de cor/som. | [Game Accessibility Guidelines: Basic](https://gameaccessibilityguidelines.com/basic/). | Recomendações gerais de acessibilidade para jogos; a implementação ainda precisa de avaliação prática. |
+
+O personagem Capi é um desenho original usado somente dentro destes dois jogos. Não é apresentado como mascote oficial nem como representação naturalista. A interface reutiliza fotografias já licenciadas e registradas em `src/assets/photography/README.md`; nenhum asset externo novo foi baixado para esta implementação.
 
 ## Assets e direitos
 

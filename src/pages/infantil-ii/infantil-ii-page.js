@@ -41,8 +41,8 @@ export function InfantilIIPage() {
       `${DiscoveryTrail({ themes, id: "infantil-two-trail" })}
       ${JourneyProgress({ variant: "infantil-ii", detail: false })}
       <aside class="infantil-two__next" aria-labelledby="infantil-two-next-title">
-        <span class="infantil-two__next-mark" aria-hidden="true">${icon("spark")}</span>
-        <div><p class="eyebrow">Primeiro desafio</p><h2 id="infantil-two-next-title">Detetives do Pantanal</h2><p>Ligue notas de observação aos temas de água, vegetação e fauna. As notas vêm dos materiais do projeto.</p><a class="button button--primary" href="#/jogos/observacao?origem=infantil-ii">Começar desafio ${icon("arrow")}</a></div>
+        <span class="infantil-two__next-mark" aria-hidden="true">${icon("marsh")}</span>
+        <div><p class="eyebrow">Jogo de correnteza</p><h2 id="infantil-two-next-title">Canoa na correnteza</h2><p>Use as setas para guiar Capi na cheia e na vazante.</p><a class="button button--primary" href="#/jogos/observacao?origem=infantil-ii">Conduzir a canoa ${icon("arrow")}</a></div>
       </aside>`,
       "infantil-two__content",
     )}

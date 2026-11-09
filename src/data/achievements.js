@@ -31,9 +31,9 @@ export const achievements = [
   },
   {
     id: "challenge-keeper",
-    title: "Detetive de temas",
-    description: "Você concluiu os dois desafios educativos.",
-    icon: "match",
+    title: "Viajante das águas",
+    description: "Você brincou com a cheia e a vazante.",
+    icon: "water",
   },
 ];
 

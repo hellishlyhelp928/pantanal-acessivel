@@ -31,4 +31,15 @@ export const contentSources = {
     limitation:
       "Respaldam o objetivo educativo e os temas do produto, mas não afirmam fatos biológicos.",
   },
+  "embrapa-flood-pulse-2008": {
+    id: "embrapa-flood-pulse-2008",
+    title: "O pulso de inundação e a planície alagável do Pantanal",
+    type: "Documento técnico da Embrapa Pantanal",
+    document:
+      "https://www.infoteca.cnptia.embrapa.br/bitstream/doc/807537/1/DOC94.pdf",
+    sections: ["Pulso de inundação", "trocas entre rio e planície alagável"],
+    consulted: "2026-11-09",
+    limitation:
+      "Baseia a explicação de cheia e vazante; os dois trechos e a física dos jogos são simplificações lúdicas, não uma simulação hidrológica.",
+  },
 };

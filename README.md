@@ -1,6 +1,6 @@
 # Pantanal Acessível
 
-Plataforma educativa infantil para aproximar crianças do Pantanal por observação, exploração e brincadeira. Infantil I oferece escolhas visuais e um jogo de pares; Infantil II tem trilha com páginas de campo por tema e um desafio de observação. Uma jornada local reúne visitas, jogos e seis selos, sem conta ou dados pessoais. O catálogo de fauna apresenta dois registros contextualizados por fontes locais, não fichas biológicas revisadas. A área docente orienta o uso das experiências, oferece sugestões de mediação e um roteiro imprimível; planos de aula completos, PDFs e alinhamento curricular ainda dependem de curadoria.
+Plataforma educativa infantil para aproximar crianças do Pantanal por observação, exploração e brincadeira. Infantil I oferece escolhas visuais e o jogo “Água que vai e vem”; Infantil II tem trilha com páginas de campo por tema e “Canoa na correnteza”. Uma jornada local reúne visitas, jogos e seis selos, sem conta ou dados pessoais. O catálogo de fauna apresenta dois registros contextualizados por fontes locais, não fichas biológicas revisadas. A área docente orienta o uso das experiências, oferece sugestões de mediação e um roteiro imprimível; planos de aula completos, PDFs e alinhamento curricular ainda dependem de curadoria.
 
 ## Tecnologias e requisitos
 
@@ -44,7 +44,7 @@ npm run format:write
 
 `docs/CONTENT_SOURCES.md` registra a proveniência do conteúdo e o estado dos direitos dos assets. `docs/original/` contém as fontes fornecidas e deve permanecer somente leitura.
 
-O site oferece navegação uniforme entre Home, experiências, Jornada, Fauna, Jogos, Educadores, Sobre e Acessibilidade. Rotas hash desconhecidas exibem uma página de erro. Preferências de contraste, escala de texto e movimento reduzido são locais. Fraunces e Work Sans são empacotadas localmente. A imagem de compartilhamento reutiliza a ilustração da Home; não há fotografia externa licenciada nesta versão.
+O site oferece navegação uniforme entre Home, experiências, Jornada, Fauna, Jogos, Educadores, Sobre e Acessibilidade. Rotas hash desconhecidas exibem uma página de erro. Preferências de contraste, escala de texto e movimento reduzido são locais. Fraunces e Work Sans são empacotadas localmente. A Home usa fotografias e ilustrações já registradas em `src/assets/photography/README.md`; a imagem de compartilhamento reutiliza a ilustração da Home.
 
 O progresso usa a chave local `pantanal-acessivel.progress.v2` e guarda somente IDs de temas e jogos concluídos. Conquistas são calculadas a partir dessas atividades e não são persistidas em separado; visitar um tema também representa a descoberta nessa versão, evitando dados duplicados. Na primeira leitura, atividades reconhecidas da chave anterior `pantanal-acessivel.progress.v1` são migradas e a chave legada só é removida após gravação bem-sucedida. Não são armazenados nomes, idades, escolas, contas ou identificadores pessoais. O progresso não é sincronizado entre dispositivos; se o armazenamento local estiver indisponível, funciona somente durante a sessão atual.
 
@@ -54,6 +54,4 @@ Para executar os fluxos de navegador E2E com Chromium: `npm run test:e2e`. O pad
 
 Consulte [PROJECT](docs/PROJECT.md), [REQUIREMENTS](docs/REQUIREMENTS.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DESIGN](docs/DESIGN.md), [ACCESSIBILITY](docs/ACCESSIBILITY.md), [DATABASE](docs/DATABASE.md) e [ROADMAP](docs/ROADMAP.md). As transcrições e o manifesto das fontes do projeto estão em `docs/original/`; trate esses arquivos como somente leitura.
 
-O redesign da Fase 9.5 usa composição editorial, paleta de margem/água/argila e ilustrações existentes, preservando os serviços e jogos. Fotografia real ainda depende de aquisição com licença verificável; os enquadramentos e requisitos estão em `src/assets/photography/README.md`.
-
-Atualização de mídia: quatro fotografias verificadas agora estão em `src/assets/photography/`, com créditos no rodapé e registro de licenças no README dessa pasta. O guia de criação de símbolos para Gemini está em `docs/GEMINI_SYMBOL_BRIEF.md`. Os jogos e a persistência conservam as mesmas regras.
+O refinamento de novembro de 2026 encurta a Home e a navegação, e substitui os dois minigames por experiências novas de cheia/vazante. As regras dos jogos estão em `src/games/water-cycle.js` e `src/games/river-current.js`; suas telas e controles ficam em `src/pages/games/game-pages.js`. As fontes de conteúdo e pesquisa estão em `docs/CONTENT_SOURCES.md`.
