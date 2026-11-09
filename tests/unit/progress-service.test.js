@@ -4,8 +4,6 @@ import {
   LEGACY_PROGRESS_STORAGE_KEY,
   PROGRESS_STORAGE_KEY,
 } from "../../src/services/progress/progress-service.js";
-import { mountJourneyProgress } from "../../src/components/common/journey-progress.js";
-import { mountAchievementCelebration } from "../../src/components/common/achievement-celebration.js";
 
 function memoryStorage(initial = null, key = PROGRESS_STORAGE_KEY) {
   const values = new Map(initial ? [[key, initial]] : []);
@@ -121,39 +119,22 @@ describe("local progress service", () => {
     expect(listener).toHaveBeenCalledTimes(1);
   });
 
-  it("updates mounted journey markup immediately and unsubscribes on cleanup", () => {
-    const progress = createProgressService(memoryStorage());
-    const panel = { dataset: { journeyProgress: "infantil-i" }, outerHTML: "" };
-    const root = { querySelectorAll: vi.fn(() => [panel]) };
-    const cleanup = mountJourneyProgress(root, progress);
-    progress.visitTopic("water");
-    expect(panel.outerHTML).toContain('aria-valuenow="1"');
-    expect(panel.outerHTML).toContain("Descoberto");
-    cleanup();
-    const before = panel.outerHTML;
-    progress.visitTopic("vegetation");
-    expect(panel.outerHTML).toBe(before);
-  });
-
-  it("announces new seals in a dismissible celebration and cleans up its timer", () => {
-    vi.useFakeTimers();
-    const progress = createProgressService(memoryStorage());
-    const toast = { hidden: true, innerHTML: "" };
-    const handlers = new Map();
-    const root = {
-      querySelector: () => toast,
-      addEventListener: (name, handler) => handlers.set(name, handler),
-      removeEventListener: (name) => handlers.delete(name),
-    };
-    const cleanup = mountAchievementCelebration(root, progress);
-    progress.visitTopic("water");
-    expect(toast.hidden).toBe(false);
-    expect(toast.innerHTML).toContain("Explorador das águas");
-    handlers.get("click")({ target: { closest: () => ({}) } });
-    expect(toast.hidden).toBe(true);
-    cleanup();
-    expect(handlers.has("click")).toBe(false);
-    vi.useRealTimers();
+  it("restores new game completions and unlocks their collection once", () => {
+    const storage = memoryStorage();
+    const progress = createProgressService(storage);
+    progress.completeGame("visual-pairs");
+    progress.completeGame("animal-search");
+    progress.completeGame("wetland-crossing");
+    expect(progress.getProgress().achievements).not.toContain(
+      "challenge-keeper",
+    );
+    expect(progress.completeGame("water-cycle").newAchievements).toEqual([
+      "challenge-keeper",
+    ]);
+    expect(progress.completeGame("water-cycle").newAchievements).toEqual([]);
+    expect(createProgressService(storage).getProgress().completedGames).toEqual(
+      ["visual-pairs", "animal-search", "wetland-crossing", "water-cycle"],
+    );
   });
 
   it("keeps in-memory progress functional when storage is unavailable", () => {

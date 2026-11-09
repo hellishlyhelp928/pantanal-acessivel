@@ -1,329 +1,196 @@
 import {
-  EducadoresPage,
-  mountEducadoresPage,
-} from "./pages/educators/educators-page.js";
+  aboutPage,
+  experiencePage,
+  explorePage,
+  faunaPage,
+  gamesPage,
+  homePage,
+  journalPage,
+  notFoundPage,
+  topicPage,
+} from "./expedition/field-pages.js";
+import { gamePage, mountGame } from "./expedition/game-pages.js";
+import { fieldGames } from "./data/field-games.js";
 import {
-  TeacherAuthPage,
-  mountTeacherAuthPage,
-} from "./pages/educators/teacher-auth-page.js";
-import { AboutPage } from "./pages/about/about-page.js";
-import { Home } from "./pages/home/home.js";
-import { GamesHubPage } from "./pages/games/games-hub-page.js";
-import { NotFoundPage } from "./pages/not-found-page.js";
+  educatorsPage,
+  lessonsPage,
+  mountLessons,
+  teacherAuthPage,
+} from "./expedition/teacher-pages.js";
+import { mountTeacherAuthPage } from "./pages/educators/teacher-auth-page.js";
 import {
   AccessibilityPage,
   mountAccessibilityPage,
 } from "./pages/accessibility/accessibility-page.js";
-import {
-  InfantilIPage,
-  mountInfantilIPage,
-} from "./pages/infantil-i/infantil-i-page.js";
-import {
-  InfantilIIPage,
-  mountInfantilIIPage,
-} from "./pages/infantil-ii/infantil-ii-page.js";
-import {
-  AnimalDetailPage,
-  FaunaCatalogPage,
-} from "./pages/fauna/fauna-pages.js";
 import { getAnimalById } from "./data/animals.js";
 import { getTopicById } from "./data/pantanal-topics.js";
-import {
-  TopicDetailPage,
-  mountTopicDetailPage,
-} from "./pages/infantil-ii/topic-detail-page.js";
-import {
-  ProgressPage,
-  mountProgressPage,
-} from "./pages/progress/progress-page.js";
-import {
-  AchievementCelebration,
-  mountAchievementCelebration,
-} from "./components/common/achievement-celebration.js";
-import {
-  InfantilIIObservationPage,
-  InfantilIMatchPage,
-  mountInfantilIIObservationPage,
-  mountInfantilIMatchPage,
-} from "./pages/games/game-pages.js";
+import { progressService } from "./services/progress/progress-service.js";
 
 const routes = {
-  inicio: {
-    page: Home,
-    nav: "inicio",
-    title: "Pantanal Acessível — descubra e cuide do Pantanal",
-    description:
-      "Uma plataforma educativa infantil para descobrir e cuidar do Pantanal.",
-  },
-  explorar: {
-    page: Home,
-    nav: "explorar",
-    anchor: "experiencias",
-    title: "Escolha sua experiência — Pantanal Acessível",
-    description:
-      "Escolha uma experiência educativa do Pantanal para sua idade.",
-  },
-  sobre: {
-    page: AboutPage,
-    nav: "sobre",
-    title: "Conheça o Pantanal — Pantanal Acessível",
-    description:
-      "Conheça a proposta educativa do Pantanal Acessível e seu olhar para o bioma.",
-  },
+  inicio: { page: homePage, title: "O Pantanal está vivo!" },
+  explorar: { page: explorePage, title: "Para onde vamos?" },
   "infantil-i": {
-    page: InfantilIPage,
-    mount: mountInfantilIPage,
-    nav: "explorar",
-    title: "Vamos descobrir? Infantil I — Pantanal Acessível",
-    description:
-      "Uma experiência visual de exploração do Pantanal para crianças de 2 a 5 anos.",
+    page: experiencePage,
+    title: "Pequenos Curiosos",
+    from: "infantil-i",
   },
   "infantil-ii": {
-    page: InfantilIIPage,
-    mount: mountInfantilIIPage,
-    nav: "explorar",
-    title: "Uma jornada de descobertas — Infantil II",
-    description:
-      "Explore temas do Pantanal numa jornada educativa para crianças de 6 a 10 anos.",
+    page: experiencePage,
+    title: "Exploradores",
+    from: "infantil-ii",
   },
-  fauna: {
-    page: FaunaCatalogPage,
-    nav: "fauna",
-    title: "Animais do Pantanal — Caderno de campo",
-    description:
-      "Conheça registros de animais e observações do Pantanal citados nas fontes do projeto.",
-  },
-  educadores: {
-    page: EducadoresPage,
-    mount: mountEducadoresPage,
-    nav: "educadores",
-    title: "Educadores — Pantanal Acessível",
-    description:
-      "Orientações para usar as experiências do Pantanal Acessível, sugestões de mediação e um roteiro de conversa imprimível.",
+  jogos: { page: gamesPage, title: "Jogos" },
+  jornada: { page: journalPage, title: "Meu diário de campo" },
+  fauna: { page: faunaPage, title: "Álbum de campo" },
+  sobre: { page: aboutPage, title: "Sobre e fontes" },
+  educadores: { page: educatorsPage, title: "O Pantanal em sala" },
+  "educadores/roteiros": {
+    page: lessonsPage,
+    mount: mountLessons,
+    title: "Roteiros de campo",
   },
   "educadores/entrar": {
-    page: () => TeacherAuthPage({ mode: "signin" }),
+    page: teacherAuthPage,
     mount: (root) => mountTeacherAuthPage(root, "signin"),
-    nav: "educadores",
-    title: "Entrar como professor — Pantanal Acessível",
-    description:
-      "Acesso docente do Pantanal Acessível. Crianças não precisam criar conta.",
+    mode: "signin",
+    title: "Entrar no caderno",
   },
   "educadores/criar-conta": {
-    page: () => TeacherAuthPage({ mode: "signup" }),
+    page: teacherAuthPage,
     mount: (root) => mountTeacherAuthPage(root, "signup"),
-    nav: "educadores",
-    title: "Criar conta docente — Pantanal Acessível",
-    description:
-      "Crie uma conta de professor para futuras ferramentas docentes do Pantanal Acessível.",
-  },
-  jogos: {
-    page: GamesHubPage,
-    nav: "jogos",
-    title: "Jogos do Pantanal — Pantanal Acessível",
-    description:
-      "Escolha jogos educativos para explorar o Pantanal em cada experiência infantil.",
+    mode: "signup",
+    title: "Criar conta docente",
   },
   acessibilidade: {
     page: AccessibilityPage,
-    mount: mountAccessibilityPage,
-    nav: "acessibilidade",
-    title: "Acessibilidade — Pantanal Acessível",
-    description:
-      "Ajuste contraste, tamanho do texto e movimento para sua experiência.",
+    mount: (root) => mountAccessibilityPage(root),
+    title: "Acessibilidade",
   },
-  naoEncontrado: {
-    page: NotFoundPage,
-    title: "Página não encontrada — Pantanal Acessível",
-    description:
-      "Este caminho não está disponível. Volte ao início ou escolha uma experiência.",
-  },
+  naoEncontrado: { page: notFoundPage, title: "Página não encontrada" },
 };
+
+const retiredGames = new Map([
+  ["jogos/pares", "jogos/bicho-a-vista"],
+  ["jogos/observacao", "jogos/travessia"],
+]);
 
 export function routeForHash(hash = "") {
   if (hash && !hash.startsWith("#/")) return null;
-
-  const routePath = hash === "#/" ? "inicio" : hash.slice(2).split("?", 1)[0];
-  const query = hash.includes("?") ? hash.slice(hash.indexOf("?") + 1) : "";
-  const params = new URLSearchParams(query);
-  const requestedOrigin = params.get("origem");
-  const from = ["infantil-i", "infantil-ii"].includes(requestedOrigin)
-    ? requestedOrigin
+  const [path, query = ""] = hash.slice(2).split("?", 2);
+  const requested = new URLSearchParams(query).get("origem");
+  const from = ["infantil-i", "infantil-ii"].includes(requested)
+    ? requested
     : "";
+  const key = retiredGames.get(path) ?? (path || "inicio");
 
-  if (routePath === "jornada") {
-    return {
-      key: "jornada",
-      page: ProgressPage,
-      mount: mountProgressPage,
-      nav: "jornada",
-      from,
-      title: "Minha jornada — Pantanal Acessível",
-      description:
-        "Veja temas descobertos, desafios concluídos e selos educativos salvos neste dispositivo.",
-    };
-  }
+  if (Object.hasOwn(routes, key)) return { key, from, ...routes[key] };
 
-  const gameMatch = routePath.match(/^jogos\/(pares|observacao)$/);
-  if (gameMatch) {
-    const isInfantilI = gameMatch[1] === "pares";
-    const experience = isInfantilI ? "infantil-i" : "infantil-ii";
-    return {
-      key: `jogos/${gameMatch[1]}`,
-      page: isInfantilI ? InfantilIMatchPage : InfantilIIObservationPage,
-      mount: isInfantilI
-        ? mountInfantilIMatchPage
-        : mountInfantilIIObservationPage,
-      nav: "jogos",
-      from: requestedOrigin === experience ? experience : "",
-      title: isInfantilI
-        ? "Encontre os pares — Infantil I"
-        : "Detetives do Pantanal — Infantil II",
-      description: isInfantilI
-        ? "Combine figuras de água, vegetação e fauna em um jogo visual."
-        : "Associe observações documentadas do Pantanal a seus temas.",
-    };
-  }
-
-  if (routePath === "fauna") {
-    return { ...routes.fauna, key: "fauna", from };
-  }
-
-  if (routePath === "jogos") {
-    return { ...routes.jogos, key: "jogos", from };
-  }
-
-  const topicMatch = routePath.match(/^infantil-ii\/tema\/([a-z0-9-]+)$/);
-  if (topicMatch) {
-    const topic = getTopicById(topicMatch[1]);
-    if (topic) {
+  if (key.startsWith("jogos/")) {
+    const game = fieldGames.find((item) => key === `jogos/${item.slug}`);
+    if (game)
       return {
-        key: `infantil-ii/tema/${topic.id}`,
-        page: TopicDetailPage,
-        mount: () => mountTopicDetailPage(topic),
-        nav: "explorar",
-        from: from || "infantil-ii",
-        topic,
-        title: `${topic.title} — Exploradores do Pantanal`,
-        description: topic.summary,
+        key,
+        from,
+        game,
+        page: gamePage,
+        mount: mountGame,
+        title: game.title,
+        description: game.description,
       };
-    }
   }
 
-  const animalMatch = routePath.match(/^fauna\/([a-z0-9-]+)$/);
-  if (animalMatch) {
-    const animal = getAnimalById(animalMatch[1]);
-    if (animal) {
+  if (key.startsWith("fauna/")) {
+    const animal = getAnimalById(key.slice("fauna/".length));
+    if (animal)
       return {
-        ...routes.fauna,
-        page: AnimalDetailPage,
-        key: `fauna/${animal.id}`,
+        key,
         from,
         animal,
-        title: `${animal.commonName} — Animais do Pantanal`,
+        page: faunaPage,
+        title: animal.commonName,
         description: animal.shortDescription,
       };
-    }
   }
 
-  const routeName = routePath || "inicio";
-  return routes[routeName]
-    ? { ...routes[routeName], key: routeName, from }
-    : { ...routes.naoEncontrado, key: "naoEncontrado", from };
+  if (key.startsWith("infantil-ii/tema/")) {
+    const topic = getTopicById(key.slice("infantil-ii/tema/".length));
+    if (topic)
+      return {
+        key,
+        from: "infantil-ii",
+        topic,
+        page: topicPage,
+        title: topic.title,
+        description: topic.summary,
+        mount: () => {
+          progressService.visitTopic(topic.id);
+        },
+      };
+  }
+
+  return { ...routes.naoEncontrado, key: "naoEncontrado", from };
 }
 
 export function renderRoute(hash = "") {
-  const route = routeForHash(hash) ?? routeForHash("");
-  return {
-    route,
-    markup: route.page({
-      current: route.nav,
-      from: route.from,
-      animal: route.animal,
-      topic: route.topic,
-    }),
-  };
+  const route = routeForHash(hash) ?? routeForHash();
+  return { route, markup: route.page(route) };
 }
 
 export function mountRouter(root) {
-  let initialRender = true;
-  let cleanupPage = null;
+  let first = true;
+  let cleanup;
 
   function render() {
     const hash = window.location.hash;
-    const isFragment = Boolean(hash && !hash.startsWith("#/"));
-    const fragmentId = isFragment ? hash.slice(1) : "";
-    const knownHomeFragments = new Set([
-      "conteudo",
-      "inicio",
-      "experiencias",
-      "aprendizado",
-    ]);
-    const route =
-      routeForHash(hash) ??
-      (isFragment && initialRender && knownHomeFragments.has(fragmentId)
-        ? { ...routes.inicio, key: "inicio" }
-        : isFragment && !document.getElementById(fragmentId)
-          ? { ...routes.naoEncontrado, key: "naoEncontrado" }
-          : null);
-    if (!route) return;
-
-    cleanupPage?.();
-    root.innerHTML = `${route.page({
-      current: route.nav,
-      from: route.from,
-      animal: route.animal,
-      topic: route.topic,
-    })}${AchievementCelebration()}`;
-    const cleanupCelebration = mountAchievementCelebration(root);
-    const cleanupRoute = route.mount?.(root);
-    cleanupPage = () => {
-      cleanupRoute?.();
-      cleanupCelebration();
-    };
-    document.title = route.title;
-    const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute("content", route.description);
+    if (!first && hash && !hash.startsWith("#/")) {
+      if (hash === "#conteudo") root.querySelector("main").focus();
+      return;
+    }
+    const { route, markup } = renderRoute(hash);
+    cleanup?.();
+    root.innerHTML = markup;
+    cleanup = route.mount?.(root, route);
+    document.title = `${route.title} | Pantanal Acessível`;
+    const description =
+      route.description ??
+      "Jogos e atividades de campo para descobrir o Pantanal de Poconé.";
+    for (const selector of [
+      'meta[name="description"]',
+      'meta[property="og:description"]',
+      'meta[name="twitter:description"]',
+    ]) {
+      document.querySelector(selector)?.setAttribute("content", description);
+    }
     for (const selector of [
       'meta[property="og:title"]',
       'meta[name="twitter:title"]',
     ]) {
-      document.querySelector(selector)?.setAttribute("content", route.title);
-    }
-    for (const selector of [
-      'meta[property="og:description"]',
-      'meta[name="twitter:description"]',
-    ]) {
-      document
-        .querySelector(selector)
-        ?.setAttribute("content", route.description);
+      document.querySelector(selector)?.setAttribute("content", document.title);
     }
 
-    if (route.anchor) {
-      requestAnimationFrame(() => {
-        const destination = document.getElementById(route.anchor);
-        destination?.scrollIntoView();
-        destination?.focus();
-      });
-    } else if (isFragment && initialRender) {
-      requestAnimationFrame(() => {
-        const destination = document.getElementById(fragmentId);
-        destination?.scrollIntoView();
-        destination?.focus();
-      });
-    } else if (!initialRender) {
+    if (hash === "#conteudo") root.querySelector("main").focus();
+    else if (!first) {
       window.scrollTo(0, 0);
-      root.querySelector("main h1")?.focus();
+      root.querySelector("h1").focus({ preventScroll: true });
     }
-
-    initialRender = false;
+    first = false;
   }
 
+  function skip(event) {
+    const link = event.target.closest(".skip-link");
+    if (!link) return;
+    event.preventDefault();
+    const main = root.querySelector("main");
+    main.focus({ preventScroll: true });
+    main.scrollIntoView();
+  }
+
+  root.addEventListener("click", skip);
   window.addEventListener("hashchange", render);
   render();
-
   return () => {
-    cleanupPage?.();
+    cleanup?.();
+    root.removeEventListener("click", skip);
     window.removeEventListener("hashchange", render);
   };
 }

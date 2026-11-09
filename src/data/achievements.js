@@ -31,8 +31,8 @@ export const achievements = [
   },
   {
     id: "challenge-keeper",
-    title: "Detetive de temas",
-    description: "Você concluiu os dois desafios educativos.",
+    title: "Guardião da expedição",
+    description: "Você concluiu uma coleção de desafios do Pantanal.",
     icon: "match",
   },
 ];
