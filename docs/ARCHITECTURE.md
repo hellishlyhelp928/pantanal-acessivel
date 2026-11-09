@@ -10,7 +10,7 @@ A Home pública oferece `Sou aluno` para escolher Infantil I/II sem autenticaç�
 
 ## Páginas e módulos
 
-- `src/pages/home/home.js`: Home pública com chamada curta, entradas por faixa etária, nota sobre o ciclo da água e acesso aos jogos.
+- `src/pages/home/home.js`: Home pública com chamada curta, entradas por faixa etária e convite aos recursos para educadores.
 - `src/pages/infantil-i/infantil-i-page.js`: experiência visual inicial de Infantil I, com escolhas de exploração, paisagem e marcação local de temas vistos.
 - `src/pages/infantil-ii/infantil-ii-page.js`: página de exploração para Infantil II, com temas e perguntas de observação curtas.
 - `src/pages/educators/educators-page.js`: área docente com orientações por faixa etária, sugestões de mediação, roteiro imprimível, índice dos recursos disponíveis e itens que aguardam curadoria.

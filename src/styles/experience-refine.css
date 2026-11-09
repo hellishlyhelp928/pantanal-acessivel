@@ -190,7 +190,7 @@
 
 .home-opening__action,
 .home-age-path__action,
-.home-water-note__copy > a {
+.home-educators-note__copy > a {
   display: inline-flex;
   width: fit-content;
   min-height: 3.25rem;
@@ -211,19 +211,8 @@
 
 .home-opening__action .icon,
 .home-age-path__action .icon,
-.home-water-note__copy > a .icon {
+.home-educators-note__copy > a .icon {
   width: 1.15rem;
-}
-
-.home-opening__caption {
-  position: absolute;
-  right: max(var(--page-gutter), calc((100vw - var(--container-wide)) / 2));
-  bottom: var(--space-4);
-  padding: 0.45rem 0.7rem;
-  background: var(--palette-marsh-950);
-  color: var(--palette-paper-100);
-  font-size: var(--font-size-caption);
-  font-weight: 700;
 }
 
 .home-age-section {
@@ -327,36 +316,36 @@
   background: var(--palette-water-800);
 }
 
-.home-water-note {
+.home-educators-note {
   padding-block: clamp(3rem, 7vw, 6rem);
   background: var(--palette-marsh-950);
   color: var(--palette-paper-100);
 }
 
-.home-water-note__inner {
+.home-educators-note__inner {
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
 }
 
-.home-water-note__image {
+.home-educators-note__image {
   min-height: 20rem;
   overflow: hidden;
 }
 
-.home-water-note__image img {
+.home-educators-note__image img {
   width: 100%;
   height: 100%;
   min-height: 20rem;
   object-fit: cover;
 }
 
-.home-water-note__copy .eyebrow {
+.home-educators-note__copy .eyebrow {
   color: var(--palette-sun-500);
 }
 
-.home-water-note__copy h2 {
+.home-educators-note__copy h2 {
   max-width: 13ch;
   margin-top: var(--space-2);
   color: var(--palette-paper-100);
@@ -364,34 +353,14 @@
   line-height: 1.05;
 }
 
-.home-water-note__copy > p:not(.eyebrow) {
+.home-educators-note__copy > p:not(.eyebrow) {
   max-width: 39ch;
   margin-top: var(--space-3);
   color: var(--palette-paper-100);
   font-size: var(--font-size-lead);
 }
 
-.home-water-note__cycle {
-  display: flex;
-  width: fit-content;
-  gap: 0;
-  margin-top: var(--space-4);
-  padding: 0;
-  border-block: 1px solid color-mix(in srgb, var(--palette-paper-100) 38%, transparent);
-  list-style: none;
-}
-
-.home-water-note__cycle li {
-  padding: 0.55rem 1rem;
-  color: var(--palette-paper-100);
-  font-weight: 800;
-}
-
-.home-water-note__cycle li + li {
-  border-left: 1px solid color-mix(in srgb, var(--palette-paper-100) 38%, transparent);
-}
-
-.home-water-note__copy > a {
+.home-educators-note__copy > a {
   margin-top: var(--space-3);
   color: var(--palette-sun-500);
   text-decoration-thickness: 1px;
@@ -1203,7 +1172,7 @@
 
   .home-age-path:hover .home-age-path__action,
   .game-choice__copy > a:hover,
-  .home-water-note__copy > a:hover {
+  .home-educators-note__copy > a:hover {
     text-decoration-thickness: 0.15em;
   }
 
@@ -1331,13 +1300,6 @@
     font-size: clamp(2.8rem, 11vw, 4.2rem);
   }
 
-  .home-opening__caption {
-    top: 6.5rem;
-    right: var(--page-gutter);
-    bottom: auto;
-    max-width: 15rem;
-  }
-
   .home-age-section {
     padding-block: var(--space-5);
   }
@@ -1366,17 +1328,17 @@
     padding: var(--space-2) var(--space-3);
   }
 
-  .home-water-note {
+  .home-educators-note {
     padding-block: var(--space-5);
   }
 
-  .home-water-note__inner {
+  .home-educators-note__inner {
     grid-template-columns: 1fr;
     gap: var(--space-3);
   }
 
-  .home-water-note__image,
-  .home-water-note__image img {
+  .home-educators-note__image,
+  .home-educators-note__image img {
     min-height: 13rem;
     max-height: 18rem;
   }

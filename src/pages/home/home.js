@@ -77,7 +77,7 @@ export function Home({ current = "inicio" } = {}) {
         "</a></div>",
       "home-opening__inner",
     ) +
-    '<span class="home-opening__caption">Uma paisagem feita de água, terra e tempo.</span></section>' +
+    "</section>" +
     '<section class="home-age-section" id="experiencias" tabindex="-1" aria-labelledby="home-age-title">' +
     Container(
       '<header class="home-age-section__heading"><p class="eyebrow">Comece por aqui</p>' +
@@ -87,19 +87,18 @@ export function Home({ current = "inicio" } = {}) {
       "home-age-section__inner",
     ) +
     "</section>" +
-    '<section class="home-water-note" id="aprendizado" aria-labelledby="home-water-title">' +
+    '<section class="home-educators-note" id="para-educadores" aria-labelledby="home-educators-title">' +
     Container(
-      '<div class="home-water-note__image"><img src="' +
+      '<div class="home-educators-note__image"><img src="' +
         riverPhoto +
         '" alt="" loading="lazy" width="1280" height="850"/></div>' +
-        '<div class="home-water-note__copy"><p class="eyebrow">Cheia · vazante</p>' +
-        '<h2 id="home-water-title">A paisagem muda com a água.</h2>' +
-        "<p>Na cheia, a água se espalha pela planície. Na vazante, recua.</p>" +
-        '<ol class="home-water-note__cycle" aria-label="Dois momentos do pulso das águas"><li>Cheia</li><li>Vazante</li></ol>' +
-        '<a href="#/jogos">Brincar com as águas ' +
+        '<div class="home-educators-note__copy"><p class="eyebrow">Para educadores</p>' +
+        '<h2 id="home-educators-title">Explore o Pantanal com sua turma.</h2>' +
+        "<p>Encontre sugestões de mediação e um roteiro imprimível para explorar com as crianças.</p>" +
+        '<a href="#/educadores">Ver recursos para educadores ' +
         icon("arrow") +
         "</a></div>",
-      "home-water-note__inner",
+      "home-educators-note__inner",
     ) +
     "</section></main>" +
     Footer({ variant: "home" }) +

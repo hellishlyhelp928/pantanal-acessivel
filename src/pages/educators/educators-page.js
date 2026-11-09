@@ -46,7 +46,7 @@ const resources = [
     number: "03",
     title: "Jogos educativos",
     description:
-      "Encontre os pares e Detetives do Pantanal; atividades curtas ligadas aos temas disponíveis.",
+      "“Água que vai e vem” e “Canoa na correnteza”: brincadeiras sobre cheia e vazante.",
     href: "#/jogos",
     action: "Ver jogos",
   },
@@ -57,14 +57,6 @@ const resources = [
       "Consulte observações de jacaré e pato selvagem citadas no relatório, com seus limites e fontes.",
     href: "#/fauna",
     action: "Consultar registros",
-  },
-  {
-    number: "05",
-    title: "Minha jornada",
-    description:
-      "Veja atividades registradas localmente neste dispositivo; não há perfis ou relatórios de turma.",
-    href: "#/jornada",
-    action: "Abrir jornada",
   },
 ];
 
@@ -280,3 +272,5 @@ export function mountEducadoresPage(root) {
     printButton?.removeEventListener("click", onPrint);
   };
 }
+
+
