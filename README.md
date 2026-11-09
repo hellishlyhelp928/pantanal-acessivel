@@ -1,6 +1,6 @@
 # Pantanal Acessível
 
-Plataforma educativa infantil para aproximar crianças do Pantanal por observação, exploração e brincadeira. Infantil I oferece escolhas visuais e o jogo “Água que vai e vem”; Infantil II tem trilha com páginas de campo por tema e “Canoa na correnteza”. Uma jornada local reúne visitas, jogos e seis selos, sem conta ou dados pessoais. O catálogo de fauna apresenta dois registros contextualizados por fontes locais, não fichas biológicas revisadas. A área docente orienta o uso das experiências, oferece sugestões de mediação e um roteiro imprimível; planos de aula completos, PDFs e alinhamento curricular ainda dependem de curadoria.
+Plataforma educativa infantil para aproximar crianças do Pantanal por observação, exploração e brincadeira. Infantil I oferece escolhas visuais e o jogo “Água que vai e vem”; Infantil II tem trilha com páginas de campo por tema e “Canoa na correnteza”. Não exige conta nem coleta dados pessoais das crianças. O catálogo de fauna apresenta dois registros contextualizados por fontes locais, não fichas biológicas revisadas. A área docente orienta o uso das experiências, oferece sugestões de mediação e um roteiro imprimível; planos de aula completos, PDFs e alinhamento curricular ainda dependem de curadoria.
 
 ## Tecnologias e requisitos
 
@@ -44,9 +44,9 @@ npm run format:write
 
 `docs/CONTENT_SOURCES.md` registra a proveniência do conteúdo e o estado dos direitos dos assets. `docs/original/` contém as fontes fornecidas e deve permanecer somente leitura.
 
-O site oferece navegação uniforme entre Home, experiências, Jornada, Fauna, Jogos, Educadores, Sobre e Acessibilidade. Rotas hash desconhecidas exibem uma página de erro. Preferências de contraste, escala de texto e movimento reduzido são locais. Fraunces e Work Sans são empacotadas localmente. A Home usa fotografias e ilustrações já registradas em `src/assets/photography/README.md`; a imagem de compartilhamento reutiliza a ilustração da Home.
+O site oferece navegação entre Home, experiências, Fauna, Jogos, Educadores e Acessibilidade. As páginas Jornada e Sobre foram removidas; seus endereços antigos exibem a página de erro. Preferências de contraste, escala de texto e movimento reduzido são locais. Fraunces e Work Sans são empacotadas localmente. A Home usa fotografias e ilustrações já registradas em `src/assets/photography/README.md`; a imagem de compartilhamento reutiliza a ilustração da Home.
 
-O progresso usa a chave local `pantanal-acessivel.progress.v2` e guarda somente IDs de temas e jogos concluídos. Conquistas são calculadas a partir dessas atividades e não são persistidas em separado; visitar um tema também representa a descoberta nessa versão, evitando dados duplicados. Na primeira leitura, atividades reconhecidas da chave anterior `pantanal-acessivel.progress.v1` são migradas e a chave legada só é removida após gravação bem-sucedida. Não são armazenados nomes, idades, escolas, contas ou identificadores pessoais. O progresso não é sincronizado entre dispositivos; se o armazenamento local estiver indisponível, funciona somente durante a sessão atual.
+As experiências podem marcar temas visitados neste dispositivo para identificar itens já vistos. Não há mais uma página que reúna esses estados em uma jornada ou coleção de selos. Não são armazenados nomes, idades, escolas, contas ou identificadores pessoais; o progresso não é sincronizado entre dispositivos.
 
 Alunos não precisam de conta e seguem direto para Infantil I/II. Somente docentes usam Supabase Auth por e-mail/senha. `#/educadores` permanece público; nenhuma rota atual exige login. O perfil docente contém apenas nome de exibição e timestamps, protegido por RLS própria. O progresso infantil não sai do dispositivo. Para conectar Supabase, configure `.env.local` com `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`, aplique a migration e adicione as mesmas variáveis no Vercel. Nunca use `service_role` no frontend.
 

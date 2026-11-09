@@ -9,10 +9,6 @@ import landscapeWide from "../../assets/photography/rio.webp";
 import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { Footer } from "../../components/layout/footer.js";
-import {
-  JourneyProgress,
-  mountJourneyProgress,
-} from "../../components/common/journey-progress.js";
 import { progressService } from "../../services/progress/progress-service.js";
 
 const themes = pantanalTopics.map((topic) => ({
@@ -27,7 +23,7 @@ export function InfantilIIPage() {
       ${Container(
         `<div class="infantil-two__hero-copy">
           <p class="eyebrow">Infantil II <span aria-hidden="true">·</span> 6–10 anos</p>
-          <h1 id="infantil-two-title" tabindex="-1">Uma jornada de descobertas</h1>
+          <h1 id="infantil-two-title" tabindex="-1">Explore o Pantanal</h1>
           <p>Explore temas do Pantanal, observe com atenção e siga suas perguntas.</p>
         </div>
         <figure class="infantil-two__landscape">
@@ -39,7 +35,6 @@ export function InfantilIIPage() {
     </section>
     ${Container(
       `${DiscoveryTrail({ themes, id: "infantil-two-trail" })}
-      ${JourneyProgress({ variant: "infantil-ii", detail: false })}
       <aside class="infantil-two__next" aria-labelledby="infantil-two-next-title">
         <span class="infantil-two__next-mark" aria-hidden="true">${icon("marsh")}</span>
         <div><p class="eyebrow">Jogo de correnteza</p><h2 id="infantil-two-next-title">Canoa na correnteza</h2><p>Use as setas para guiar Capi na cheia e na vazante.</p><a class="button button--primary" href="#/jogos/observacao?origem=infantil-ii">Conduzir a canoa ${icon("arrow")}</a></div>
@@ -51,9 +46,5 @@ export function InfantilIIPage() {
 
 export function mountInfantilIIPage(root, progress = progressService) {
   const cleanupTrail = mountDiscoveryTrail(root, themes, progress);
-  const unsubscribeProgress = mountJourneyProgress(root, progress);
-  return () => {
-    cleanupTrail();
-    unsubscribeProgress();
-  };
+  return cleanupTrail;
 }

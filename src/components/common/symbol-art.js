@@ -1,6 +1,5 @@
 import water from "../../assets/symbols/agua.webp";
 import plants from "../../assets/symbols/vegetacao.webp";
-import journey from "../../assets/symbols/jornada.webp";
 import fauna from "../../assets/symbols/fauna.webp";
 import care from "../../assets/symbols/cuidar.webp";
 import observe from "../../assets/symbols/observar.webp";
@@ -13,7 +12,6 @@ import trail from "../../assets/symbols/trilha.webp";
 const art = {
   water,
   plants,
-  journey,
   fauna,
   care,
   observe,

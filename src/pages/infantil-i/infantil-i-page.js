@@ -4,10 +4,6 @@ import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { Footer } from "../../components/layout/footer.js";
 import { SkipLink } from "../../components/common/skip-link.js";
-import {
-  JourneyProgress,
-  mountJourneyProgress,
-} from "../../components/common/journey-progress.js";
 import { progressService } from "../../services/progress/progress-service.js";
 
 const explorations = [
@@ -76,7 +72,7 @@ export function InfantilIPage() {
         <div><p class="eyebrow">Brincadeira com a água</p><h2 id="infantil-one-game-title">Água que vai e vem</h2><p>Toque para ver a paisagem mudar.</p></div>
         <a class="button button--primary" href="#/jogos/pares?origem=infantil-i">Brincar ${icon("arrow")}</a>
       </section>
-      ${JourneyProgress({ variant: "infantil-i" })}`,
+      `,
       "infantil-one__container",
     )}
   </main>${Footer()}`;
@@ -100,7 +96,7 @@ export function mountInfantilIPage(root, progress = progressService) {
     scene?.setAttribute("data-scene", selected);
     if (response) response.textContent = choice.prompt;
     if (animalsLink) animalsLink.hidden = selected !== "animals";
-    const result = progress.visitTopic(
+    progress.visitTopic(
       event.currentTarget.dataset.topicId ??
         { water: "water", plants: "vegetation", animals: "fauna" }[selected],
     );
@@ -113,15 +109,12 @@ export function mountInfantilIPage(root, progress = progressService) {
       ".infantil-one__discovered-mark",
     );
     if (mark) mark.textContent = "✓";
-    if (result.newAchievements.length && response)
-      response.textContent += " Um novo selo apareceu na sua jornada!";
+    if (response) response.textContent = choice.prompt + " Descoberta marcada.";
   }
 
   buttons.forEach((button) => button.addEventListener("click", onChoose));
 
-  const unsubscribeProgress = mountJourneyProgress(root, progress);
   return () => {
     buttons.forEach((button) => button.removeEventListener("click", onChoose));
-    unsubscribeProgress();
   };
 }

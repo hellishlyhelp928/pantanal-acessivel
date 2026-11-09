@@ -113,7 +113,7 @@ Fraunces e Work Sans são dependências locais de fonte aberta. `tokens.css` é 
 
 ## Direção visual atual — novembro de 2026
 
-A revisão orientada pela observação do site publicado reduz duplicações e encurta o caminho até uma atividade. A Home abre com uma frase e uma fotografia, mostra dois acessos por idade e um único resumo sobre cheia/vazante. A antiga faixa genérica de quatro passos e CTAs repetidos foi removida. A navegação principal mostra os destinos de uso frequente; Acessibilidade e Sobre ficam agrupados em “Mais”. O hub de jogos apresenta somente duas atividades com uma linha de apoio.
+A revisão orientada pela observação do site publicado reduz duplicações e encurta o caminho até uma atividade. A Home abre com uma frase e uma fotografia, mostra dois acessos por idade e um único resumo sobre cheia/vazante. A antiga faixa genérica de quatro passos e CTAs repetidos foi removida. A navegação reúne os destinos principais e Acessibilidade. As páginas Jornada e Sobre e os painéis de selos/progresso foram removidos; seus caminhos antigos mostram 404. O hub de jogos apresenta somente duas atividades com uma linha de apoio.
 
 “Água que vai e vem” transforma o ciclo de cheia e vazante em interação com a própria paisagem, com controles grandes para subir e baixar a água. “Canoa na correnteza” é um percurso com aceleração, corrente contínua, obstáculos, chegada assistida e dois trechos de largura/fluxo diferentes. Pausa e ritmo ajustável facilitam a entrada no jogo. Capi é um personagem original restrito a essas atividades, sem status de mascote do projeto. Ambos preservam o foco visível, controles por teclado e toque, mensagens curtas, área de status, alvos de toque amplos e movimento reduzido.
 

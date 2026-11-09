@@ -31,7 +31,11 @@ Não estou avaliando nem aprovando essa implementação como parte dos ciclos vi
 
 O usuário pediu primeiro observar a versão publicada pelo Firecrawl e, em seguida, substituir os jogos atuais por jogos novos após pesquisa e simplificar a aparência geral, dando prioridade visual. Esta instrução é a direção vigente e supera o HOLD abaixo para esta tarefa. O escopo continua sendo frontend: não autoriza mudanças em backend ou autenticação.
 
-Implementação concluída na branch `codex/pantanal-games-redesign`: Home e navegação mais concisas; “Água que vai e vem” (2–5 anos) e “Canoa na correnteza” (6–10 anos), com regras próprias, física simples, controles de ritmo e pausa. Manter os critérios de identidade, acessibilidade, fotografia existente e `prefers-reduced-motion` listados neste arquivo.
+Implementação concluída em `main`: Home e navegação mais concisas; “Água que vai e vem” (2–5 anos) e “Canoa na correnteza” (6–10 anos), com regras próprias, física simples, controles de ritmo e pausa. Manter os critérios de identidade, acessibilidade, fotografia existente e `prefers-reduced-motion` listados neste arquivo.
+
+## Remoção das páginas Jornada e Sobre — 09/11/2026
+
+O usuário pediu remover essas duas páginas do site. O cabeçalho e o rodapé não oferecem mais esses destinos, e `#/jornada` e `#/sobre` caem na página 404. Também foram removidos os painéis de selos/progresso e os avisos de conquista. A trilha temática de Infantil II permanece como parte da experiência, sem vínculo com uma página central de jornada.
 
 ## Tarefa ativa anterior — HOLD visual (superada para a direção de 09/11/2026)
 
@@ -40,4 +44,3 @@ Implementação concluída na branch `codex/pantanal-games-redesign`: Home e nav
 3. Aguarde direção do usuário sobre a frente de autenticação. Não expandir Supabase, banco, login, cadastro, turmas ou áreas protegidas a partir deste canal.
 
 **Próximo gate visual:** screenshot/deployment real ou evidência de mudança perceptível. Sem isso, não criar Ciclo 10 cosmético.
-

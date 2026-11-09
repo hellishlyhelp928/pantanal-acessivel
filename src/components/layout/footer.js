@@ -5,7 +5,6 @@ const footerLinks = [
   ["Experiências", "#/explorar"],
   ["Fauna", "#/fauna"],
   ["Jogos", "#/jogos"],
-  ["Jornada", "#/jornada"],
   ["Educadores", "#/educadores"],
   ["Acessibilidade", "#/acessibilidade"],
 ];

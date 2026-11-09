@@ -30,7 +30,7 @@ export function DiscoveryTrail({ themes, id = "trilha-descoberta" }) {
       ${SymbolArt("trilha", "discovery-trail__route-symbol")}
       <ol class="discovery-trail__stops">${stops}</ol>
     </div>
-    <p class="discovery-trail__map-note">Uma jornada educativa conceitual, não um mapa geográfico.</p>
+    <p class="discovery-trail__map-note">Trilha conceitual, sem escala geográfica.</p>
     <div class="discovery-trail__detail" id="${id}-detail" data-trail-detail aria-live="polite" aria-atomic="true">
       <p class="discovery-trail__detail-label">Sua pergunta de exploração</p>
       <h3 data-trail-title>Por onde você quer começar?</h3>
@@ -69,17 +69,15 @@ export function mountDiscoveryTrail(root, themes, progress = progressService) {
       if (action) action.hidden = !selected;
     }
 
-    const result = progress.visitTopic(themeId);
+    progress.visitTopic(themeId);
 
     if (detailTitle) detailTitle.textContent = theme.title;
     if (detailPrompt) detailPrompt.textContent = theme.prompt;
     if (sessionStatus) {
       const count = visited.size;
-      sessionStatus.textContent = result.newAchievements.length
-        ? `${count === 1 ? "Primeira parada" : `${count} paradas`} nesta visita. Novo selo conquistado!`
-        : count === 1
-          ? "Você abriu 1 parada nesta visita."
-          : `Você abriu ${count} paradas nesta visita.`;
+      sessionStatus.textContent = count === 1
+        ? "Você abriu 1 parada nesta visita."
+        : `Você abriu ${count} paradas nesta visita.`;
     }
   }
 
@@ -88,3 +86,4 @@ export function mountDiscoveryTrail(root, themes, progress = progressService) {
   return () =>
     buttons.forEach((button) => button.removeEventListener("click", onChoose));
 }
+

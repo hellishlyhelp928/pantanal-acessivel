@@ -11,7 +11,6 @@ import "./styles/home.css";
 import "./styles/infantil-two.css";
 import "./styles/content.css";
 import "./styles/games.css";
-import "./styles/progress.css";
 import "./styles/information-pages.css";
 import "./styles/accessibility-page.css";
 import "./styles/editorial.css";

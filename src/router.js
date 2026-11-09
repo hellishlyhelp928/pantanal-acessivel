@@ -6,7 +6,6 @@ import {
   TeacherAuthPage,
   mountTeacherAuthPage,
 } from "./pages/educators/teacher-auth-page.js";
-import { AboutPage } from "./pages/about/about-page.js";
 import { Home } from "./pages/home/home.js";
 import { GamesHubPage } from "./pages/games/games-hub-page.js";
 import { NotFoundPage } from "./pages/not-found-page.js";
@@ -33,14 +32,6 @@ import {
   mountTopicDetailPage,
 } from "./pages/infantil-ii/topic-detail-page.js";
 import {
-  ProgressPage,
-  mountProgressPage,
-} from "./pages/progress/progress-page.js";
-import {
-  AchievementCelebration,
-  mountAchievementCelebration,
-} from "./components/common/achievement-celebration.js";
-import {
   InfantilIICurrentPage,
   InfantilIWaterCyclePage,
   mountInfantilIICurrentPage,
@@ -63,13 +54,6 @@ const routes = {
     description:
       "Escolha uma experiência educativa do Pantanal para sua idade.",
   },
-  sobre: {
-    page: AboutPage,
-    nav: "sobre",
-    title: "Conheça o Pantanal — Pantanal Acessível",
-    description:
-      "Conheça a proposta educativa do Pantanal Acessível e seu olhar para o bioma.",
-  },
   "infantil-i": {
     page: InfantilIPage,
     mount: mountInfantilIPage,
@@ -82,9 +66,9 @@ const routes = {
     page: InfantilIIPage,
     mount: mountInfantilIIPage,
     nav: "explorar",
-    title: "Uma jornada de descobertas — Infantil II",
+    title: "Explore o Pantanal — Infantil II",
     description:
-      "Explore temas do Pantanal numa jornada educativa para crianças de 6 a 10 anos.",
+      "Explore temas do Pantanal e siga perguntas de observação para crianças de 6 a 10 anos.",
   },
   fauna: {
     page: FaunaCatalogPage,
@@ -150,19 +134,6 @@ export function routeForHash(hash = "") {
   const from = ["infantil-i", "infantil-ii"].includes(requestedOrigin)
     ? requestedOrigin
     : "";
-
-  if (routePath === "jornada") {
-    return {
-      key: "jornada",
-      page: ProgressPage,
-      mount: mountProgressPage,
-      nav: "jornada",
-      from,
-      title: "Minha jornada — Pantanal Acessível",
-      description:
-        "Veja temas descobertos, desafios concluídos e selos educativos salvos neste dispositivo.",
-    };
-  }
 
   const gameMatch = routePath.match(/^jogos\/(pares|observacao)$/);
   if (gameMatch) {
@@ -269,18 +240,14 @@ export function mountRouter(root) {
     if (!route) return;
 
     cleanupPage?.();
-    root.innerHTML = `${route.page({
+    root.innerHTML = route.page({
       current: route.nav,
       from: route.from,
       animal: route.animal,
       topic: route.topic,
-    })}${AchievementCelebration()}`;
-    const cleanupCelebration = mountAchievementCelebration(root);
+    });
     const cleanupRoute = route.mount?.(root);
-    cleanupPage = () => {
-      cleanupRoute?.();
-      cleanupCelebration();
-    };
+    cleanupPage = () => cleanupRoute?.();
     document.title = route.title;
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute("content", route.description);

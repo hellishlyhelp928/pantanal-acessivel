@@ -4,8 +4,6 @@ import { Container } from "../../components/layout/container.js";
 import { Header } from "../../components/layout/header.js";
 import { Footer } from "../../components/layout/footer.js";
 import riverPhoto from "../../assets/photography/rio.webp";
-import { getAchievement } from "../../data/achievements.js";
-import { progressService } from "../../services/progress/progress-service.js";
 import {
   changeWaterLevel,
   createWaterCycleState,
@@ -132,13 +130,6 @@ function renderWaterCycle(state) {
     "</div>";
 }
 
-function rewardMessage(result) {
-  return result.newAchievements
-    .map((id) => getAchievement(id)?.title)
-    .filter(Boolean)
-    .join(", ");
-}
-
 export function InfantilIWaterCyclePage({ from = "infantil-i" } = {}) {
   const state = createWaterCycleState();
   return GameShell({
@@ -151,9 +142,8 @@ export function InfantilIWaterCyclePage({ from = "infantil-i" } = {}) {
   });
 }
 
-export function mountInfantilIWaterCyclePage(root, progress = progressService) {
+export function mountInfantilIWaterCyclePage(root) {
   let state = createWaterCycleState();
-  let completionRecorded = false;
   const game = root.querySelector("[data-water-cycle]");
   const scene = game.querySelector("[data-water-scene]");
   const label = game.querySelector("[data-water-label]");
@@ -181,18 +171,12 @@ export function mountInfantilIWaterCyclePage(root, progress = progressService) {
     const control = event.target.closest("[data-water-shift]");
     if (control) {
       state = changeWaterLevel(state, Number(control.dataset.waterShift));
-      if (state.complete && !completionRecorded) {
-        completionRecorded = true;
-        const reward = rewardMessage(progress.completeGame("visual-pairs"));
-        if (reward) state = { ...state, message: state.message + " Novo selo: " + reward + "." };
-      }
       paint();
       return;
     }
 
     if (event.target.closest("[data-water-reset]")) {
       state = createWaterCycleState();
-      completionRecorded = false;
       paint();
       game.querySelector('[data-water-shift="1"]').focus();
     }
@@ -324,13 +308,12 @@ export function InfantilIICurrentPage({ from = "infantil-ii" } = {}) {
   });
 }
 
-export function mountInfantilIICurrentPage(root, progress = progressService) {
+export function mountInfantilIICurrentPage(root) {
   let state = createRiverJourneyState();
   let frameId = 0;
   let lastFrameTime = 0;
   let drawnStage = -1;
   let lastStatus = "";
-  let completionRecorded = false;
   const keyboardInputs = new Set();
   const pointerInputs = new Map();
   const tapInputs = new Map();
@@ -418,13 +401,6 @@ export function mountInfantilIICurrentPage(root, progress = progressService) {
     }
   }
 
-  function recordCompletion() {
-    if (completionRecorded || !state.complete) return;
-    completionRecorded = true;
-    const reward = rewardMessage(progress.completeGame("observation-challenge"));
-    if (reward) state = { ...state, message: state.message + " Novo selo: " + reward + "." };
-  }
-
   function animate(now) {
     frameId = 0;
     const dt = lastFrameTime
@@ -436,7 +412,6 @@ export function mountInfantilIICurrentPage(root, progress = progressService) {
     if (result.event === "stage-complete" || result.event === "complete") {
       drawnStage = -1;
     }
-    recordCompletion();
     paint();
     if (!state.paused && !state.complete) {
       frameId = window.requestAnimationFrame(animate);
@@ -520,7 +495,6 @@ export function mountInfantilIICurrentPage(root, progress = progressService) {
       state = createRiverJourneyState();
       drawnStage = -1;
       lastStatus = "";
-      completionRecorded = false;
       paint();
       game.querySelector("[data-river-direction='up']").focus();
       ensureFrame();
