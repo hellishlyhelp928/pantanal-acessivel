@@ -196,6 +196,7 @@ h1 + .lead {
 .brand .art {
   width: 2.5rem;
   height: 2.5rem;
+  filter: drop-shadow(0 2px 1px rgb(24 47 39 / 0.14));
 }
 .main-nav,
 .head-tools {
@@ -384,7 +385,7 @@ h1 + .lead {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 59% 57%;
+  object-position: 52% 56%;
 }
 .hero-figure figcaption {
   position: absolute;
@@ -438,16 +439,21 @@ h1 + .lead {
   text-underline-offset: 0.13em;
 }
 .tile-symbol {
+  position: relative;
   display: grid;
   place-items: center;
   width: clamp(3rem, 6vw, 5rem);
   aspect-ratio: 1;
-  border: 1px solid currentColor;
-  border-radius: 50%;
+  border: 1px solid rgb(29 52 43 / 0.24);
+  border-radius: 43% 57% 51% 49% / 54% 42% 58% 46%;
+  background: rgb(255 250 240 / 0.62);
+  box-shadow: inset 0 0 0 3px rgb(255 250 240 / 0.3);
+  rotate: -4deg;
 }
 .tile-symbol .art {
-  width: 67%;
-  height: 67%;
+  width: 77%;
+  height: 77%;
+  filter: drop-shadow(1px 2px 0 rgb(24 47 39 / 0.14));
 }
 .experience-tile__text {
   display: grid;
@@ -509,6 +515,7 @@ h1 + .lead {
 .game-head > .art {
   width: clamp(2.6rem, 11vw, 9rem);
   height: auto;
+  filter: drop-shadow(2px 4px 0 rgb(24 47 39 / 0.16));
 }
 .game-head h1,
 .trail-head h1 {
@@ -569,6 +576,7 @@ h1 + .lead {
 .ticket-visual .art {
   width: 53%;
   height: auto;
+  filter: drop-shadow(2px 4px 0 rgb(24 47 39 / 0.16));
 }
 .ticket-copy {
   padding: clamp(0.85rem, 3vw, 1.5rem);
@@ -715,55 +723,106 @@ h1 + .lead {
   margin-top: 0.65rem;
 }
 .search-scene {
-  display: grid;
   width: 100%;
   position: relative;
-  min-height: 16rem;
-  aspect-ratio: 2.25;
+  aspect-ratio: 1.5;
   background: var(--teal);
   overflow: hidden;
 }
-.search-scene > svg {
+.search-scene > img {
   width: 100%;
   height: 100%;
   position: absolute;
   inset: 0;
+  object-fit: cover;
+  pointer-events: none;
 }
 .hideout {
   position: absolute;
   transform: translate(-50%, -50%);
-  min-width: 4.6rem;
-  padding: 0.3rem;
-  border: 2px solid var(--ink);
-  background: var(--gold);
-  color: var(--ink);
   display: grid;
-  justify-items: center;
-  font-size: clamp(0.78rem, 1.6vw, 1.15rem);
-  font-weight: 750;
+  place-items: center;
+  width: clamp(3rem, 6vw, 3.5rem);
+  aspect-ratio: 1;
+  padding: 0.4rem;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+  box-shadow: 0 0 0 3px var(--deep), 0 4px 10px rgb(24 47 39 / 0.38);
+  transition: scale 140ms ease, box-shadow 140ms ease, background 140ms ease;
+  z-index: 1;
 }
-.hideout:hover {
-  background: var(--white);
+.hideout:hover:not(.is-found) {
+  scale: 1.1;
+  background: var(--orange-hover);
+  box-shadow: 0 0 0 5px var(--gold), 0 4px 10px rgb(24 47 39 / 0.4);
 }
-.hideout[aria-disabled="true"] {
-  background: var(--teal);
-  cursor: default;
+.hideout:focus-visible {
+  z-index: 2;
+  outline: 4px solid var(--focus);
+  outline-offset: 4px;
 }
 .hideout .art {
-  width: clamp(2.1rem, 7vw, 4.7rem);
-  height: auto;
+  width: 100%;
+  height: 100%;
+}
+.hideout > span {
+  position: absolute;
+  inset-block-start: calc(100% + 0.5rem);
+  left: 50%;
+  display: none;
+  width: max-content;
+  max-width: 8rem;
+  transform: translateX(-50%);
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--deep);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 2px 5px rgb(24 47 39 / 0.24);
+  font-size: 0.78rem;
+  font-weight: 780;
+  line-height: 1.3;
+}
+.hideout .hideout__check {
+  position: absolute;
+  top: -0.38rem;
+  right: -0.38rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: var(--trail);
+}
+.hideout.is-found {
+  cursor: default;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px var(--deep), 0 4px 10px rgb(24 47 39 / 0.38);
+}
+.hideout.is-found > span {
+  display: block;
+}
+.hideout--1.is-found > span {
+  left: -0.25rem;
+  transform: none;
+}
+.hideout--3.is-found > span {
+  right: -0.25rem;
+  left: auto;
+  transform: none;
 }
 .hideout--1 {
-  left: 21%;
-  top: 35%;
+  left: 7%;
+  top: 39%;
 }
 .hideout--2 {
-  left: 48%;
-  top: 70%;
+  left: 35%;
+  top: 48%;
 }
 .hideout--3 {
-  left: 77%;
-  top: 47%;
+  left: 86%;
+  top: 68%;
 }
 .crossing-layout {
   display: grid;
@@ -1051,7 +1110,7 @@ h1 + .lead {
     aspect-ratio: 1.5;
   }
   .hero-figure img {
-    object-position: 59% 65%;
+    object-position: 50% 58%;
   }
   .experience-list {
     grid-template-columns: 1fr;

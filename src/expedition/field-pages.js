@@ -1,4 +1,4 @@
-import scene from "./wetlands.svg";
+import heroScene from "../assets/illustrations/lagoon-expedition.webp";
 import { art } from "./art.js";
 import { action, heading, layout, photograph } from "./layout.js";
 import { fieldGames } from "../data/field-games.js";
@@ -67,7 +67,7 @@ export function homePage() {
       ${action("explorar", "Começar a expedição")}
       <span class="hero-note">${art("compass")} Duas trilhas, a partir dos 2 anos.</span>
     </div>
-    <figure class="hero-figure"><img src="${scene}" width="1080" height="790" alt="Ilustração de uma onça-pintada e um tuiuiú à beira d’água, no fim da tarde." fetchpriority="high"><figcaption>01 / À BEIRA DA BAÍA</figcaption></figure>
+    <figure class="hero-figure"><img src="${heroScene}" width="1280" height="853" alt="Cena ilustrada do Pantanal ao entardecer, com uma onça-pintada na margem, um tuiuiú na água e uma capivara à frente da baía." fetchpriority="high"><figcaption>01 / À BEIRA DA BAÍA</figcaption></figure>
   </section>
   ${routesToExplore()}
   <section class="field-strip"><div class="wrap field-strip__inner"><div><p class="kicker">Registro de campo</p><h2>Da tela à Transpantaneira.</h2><p>Olhe de perto as fotografias da fauna e conheça o lugar que deu origem às expedições.</p>${action("fauna", "Abrir o álbum", "outline")}</div><figure>${photograph("water")}<figcaption>Rio Pixaim, Pantanal mato-grossense</figcaption></figure></div></section>`,

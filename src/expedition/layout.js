@@ -24,7 +24,7 @@ export function layout({ active, content, mode = "field", mainClass = "" }) {
   return `<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <header class="site-head">
       <div class="site-head__inner">
-        <a class="brand" href="#/inicio" aria-label="Pantanal Acessível, início">${art("compass")}<span>Pantanal <strong>Acessível</strong></span></a>
+        <a class="brand" href="#/inicio" aria-label="Pantanal Acessível, início">${art("mark")}<span>Pantanal <strong>Acessível</strong></span></a>
         <nav class="main-nav" aria-label="${teacher ? "Navegação docente" : "Navegação da expedição"}">${(teacher ? teacherNav : childNav).map((item) => navLink(item, active)).join("")}</nav>
         <div class="head-tools">
           <a class="access-link" href="#/acessibilidade" aria-label="Acessibilidade"${active === "acessibilidade" ? ' aria-current="page"' : ""}>${art("access")}</a>

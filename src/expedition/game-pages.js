@@ -1,4 +1,5 @@
 import { art } from "./art.js";
+import animalSearchScene from "../assets/illustrations/animal-search.webp";
 import { action, heading, layout } from "./layout.js";
 import {
   crossingMove,
@@ -42,13 +43,13 @@ function searchGame(context) {
   const found = new Set();
   return {
     render() {
-      return `<div class="game-instructions"><strong>Toque nos esconderijos.</strong><span>${found.size} de 3 encontrados</span></div>
+      return `<div class="game-instructions"><strong>Quem está escondido?</strong><span>${found.size} de 3 encontrados · Toque nas lupas para achar os bichos.</span></div>
         <div class="search-scene">
-          <svg viewBox="0 0 800 360" preserveAspectRatio="none" aria-hidden="true"><path fill="#edd489" d="M0 0h800v360H0z"/><circle cx="620" cy="91" r="53" fill="#df8051"/><path d="M0 168q122-70 252-25 86-45 177 2 140-41 371-1v216H0z" fill="#527954"/><path d="M800 183q-150 51-333 23-134-22-160 11-21 26 139 47 116 18 131 96H0v-43q138-66 238-67-142-55-31-69 92-13 218 9 131 24 375-31z" fill="#93baa8"/><path d="M0 232q65-14 120 6m441 36q83 4 165-28M85 325q47-28 124-30" stroke="#d7deaa" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M0 360v-88q27 11 35 53 2-59 25-90 3 63-6 94 21-36 49-43l-31 74zM800 360v-88q-21 2-36 44-9-68-41-87 11 48 12 95-27-32-63-38l42 74z" fill="#24483c"/></svg>
+          <img src="${animalSearchScene}" width="1280" height="853" alt="Ilustração de uma baía pantaneira com vegetação, flores e água ao entardecer.">
           ${hideouts
             .map(({ name, icon, place }, index) => {
               const visible = found.has(index);
-              return `<button type="button" class="hideout hideout--${index + 1}" data-play="find" data-value="${index}" aria-label="${visible ? `${name} encontrado ${place}` : `Procurar ${place}`}" aria-disabled="${visible}">${art(visible ? icon : index === 0 ? "leaf" : index === 1 ? "paw" : "water")}<span>${visible ? name : ["Capim", "Margem", "Água"][index]}</span></button>`;
+              return `<button type="button" class="hideout hideout--${index + 1}${visible ? " is-found" : ""}" data-play="find" data-value="${index}" aria-label="${visible ? `${name} encontrado ${place}` : `Procurar ${place}`}" aria-disabled="${visible}">${art(visible ? icon : "search")}<span>${visible ? name : ""}</span>${visible ? art("check", "hideout__check") : ""}</button>`;
             })
             .join("")}
         </div>`;
