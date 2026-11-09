@@ -1,20 +1,14 @@
 import { accessibilityPreferences } from "../../services/accessibility/accessibility-preferences.js";
-import { Footer } from "../../components/layout/footer.js";
-import { Header } from "../../components/layout/header.js";
-import { SkipLink } from "../../components/common/skip-link.js";
-import { Container } from "../../components/layout/container.js";
+import { heading, layout } from "../../expedition/layout.js";
 
 export function AccessibilityPage({
   preferences = accessibilityPreferences,
 } = {}) {
   const value = preferences.getPreferences();
-  return `${SkipLink()}${Header({ current: "acessibilidade" })}<main id="conteudo" class="accessibility-page">
-    ${Container(
-      `<header class="accessibility-page__heading">
-        <p class="eyebrow">Acessibilidade</p>
-        <h1 tabindex="-1">Ajuste a leitura ao seu jeito.</h1>
-        <p>As opções abaixo mudam a apresentação do site e ficam salvas somente neste dispositivo.</p>
-      </header>
+  return layout({
+    active: "acessibilidade",
+    content: `<div class="wrap page-top flow reading-page">
+      ${heading("Preferências de leitura", "Acessibilidade", "Os ajustes ficam salvos neste dispositivo.")}
       <form class="accessibility-settings" data-accessibility-settings>
         <fieldset class="accessibility-settings__row">
           <legend>Contraste</legend>
@@ -28,12 +22,10 @@ export function AccessibilityPage({
           <legend>Movimento</legend>
           <div><p>Reduza transições e animações decorativas.</p><label><input type="checkbox" name="reduceMotion" ${value.reduceMotion ? "checked" : ""} /> Reduzir movimento</label></div>
         </fieldset>
-        <button class="button button--secondary" type="reset" data-accessibility-reset>Restaurar padrão</button>
+        <button class="action action--outline" type="reset" data-accessibility-reset>Restaurar padrão</button>
         <p class="accessibility-settings__status" role="status" aria-live="polite" data-accessibility-status></p>
-      </form>`,
-      "accessibility-page__container",
-    )}
-  </main>${Footer()}`;
+      </form></div>`,
+  });
 }
 
 export function mountAccessibilityPage(

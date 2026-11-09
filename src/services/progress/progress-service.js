@@ -1,10 +1,13 @@
+import { fieldGames } from "../../data/field-games.js";
 import { achievements } from "../../data/achievements.js";
 import { localStorageService } from "../storage/local-storage.js";
 
 export const PROGRESS_STORAGE_KEY = "pantanal-acessivel.progress.v2";
 export const LEGACY_PROGRESS_STORAGE_KEY = "pantanal-acessivel.progress.v1";
 export const progressTopics = ["water", "vegetation", "fauna", "preservation"];
-export const progressGames = ["visual-pairs", "observation-challenge"];
+const legacyGames = ["visual-pairs", "observation-challenge"];
+export const progressGames = fieldGames.map(({ id }) => id);
+const recognizedGames = [...legacyGames, ...progressGames];
 
 const achievementIds = new Set(achievements.map(({ id }) => id));
 
@@ -15,7 +18,7 @@ function uniqueAllowed(values, allowed) {
 
 function normalizeProgress(value) {
   const topicIds = new Set(progressTopics);
-  const gameIds = new Set(progressGames);
+  const gameIds = new Set(recognizedGames);
   return {
     version: 2,
     visitedTopics: uniqueAllowed(value?.visitedTopics, topicIds),
@@ -36,7 +39,11 @@ function deriveAchievements(progress) {
     preservation: "pantanal-caregiver",
   };
   for (const topicId of progress.visitedTopics) unlocked.push(byTopic[topicId]);
-  if (progressGames.every((id) => progress.completedGames.includes(id))) {
+  if (
+    [legacyGames, progressGames].some((games) =>
+      games.every((id) => progress.completedGames.includes(id)),
+    )
+  ) {
     unlocked.push("challenge-keeper");
   }
   return unlocked.filter((id) => achievementIds.has(id));
@@ -129,7 +136,7 @@ export function createProgressService(storage = localStorageService) {
       }, "topic-visited");
     },
     completeGame(gameId) {
-      if (!progressGames.includes(gameId)) {
+      if (!recognizedGames.includes(gameId)) {
         return { progress: getProgress(), newAchievements: [] };
       }
       return update((draft) => {

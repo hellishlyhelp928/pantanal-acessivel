@@ -45,26 +45,19 @@ describe("Pantanal educational content", () => {
     expect(catalog.route.from).toBe("infantil-i");
     expect(catalog.markup).toContain("Jacaré");
     expect(catalog.markup).toContain("Capivara");
-    expect(catalog.markup).toContain("Água e baías");
-    expect(catalog.markup).toContain("Um bioma, muitas relações");
     expect(catalog.markup).not.toContain("TBD");
     expect(catalog.markup).not.toContain("provisória");
-    expect(catalog.markup).toContain("Voltar para Infantil I");
+    expect(catalog.markup).toContain("Voltar à trilha");
 
     const detail = renderRoute(
       "#/fauna/jacare-registro-de-campo?origem=infantil-i",
     );
     expect(detail.route.key).toBe("fauna/jacare-registro-de-campo");
-    expect(detail.markup).toContain("sem atribuir uma espécie");
-    expect(detail.markup).toContain("Ver origem deste conteúdo");
+    expect(detail.markup).toContain("não identifica a espécie do relato");
+    expect(detail.markup).toContain("Leyo");
     expect(detail.markup).toContain('href="#/fauna?origem=infantil-i"');
-    expect(detail.markup).toContain("Voltar para Infantil I");
     const capybara = renderRoute(
       "#/fauna/capivara-pantanal?origem=infantil-ii",
-    );
-    expect(capybara.markup).toContain("Referência fotográfica");
-    expect(capybara.markup).toContain(
-      "não é apresentada como animal observado",
     );
     expect(capybara.markup).toContain("Wolves201");
     expect(capybara.markup).toContain("CC BY-SA 4.0");
