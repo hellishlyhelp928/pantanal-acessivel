@@ -1,5 +1,27 @@
+import waterSticker from "../assets/symbols/agua.webp";
+import discoverySticker from "../assets/symbols/descobrir.webp";
+import faunaSticker from "../assets/symbols/fauna.webp";
+import bookSticker from "../assets/symbols/jornada.webp";
+import binocularSticker from "../assets/symbols/observar.webp";
+import protectionSticker from "../assets/symbols/proteger.webp";
+import trailSticker from "../assets/symbols/trilha.webp";
+import vegetationSticker from "../assets/symbols/vegetacao.webp";
+
+const stickers = {
+  compass: trailSticker,
+  water: waterSticker,
+  leaf: vegetationSticker,
+  paw: faunaSticker,
+  bridge: trailSticker,
+  book: bookSticker,
+  bird: binocularSticker,
+  capybara: faunaSticker,
+  caiman: protectionSticker,
+  match: discoverySticker,
+};
+
 const drawings = {
-  mark: '<circle cx="24" cy="24" r="23" fill="#18352b"/><path d="M10 18 13 9l8 4q3-1 6 0l8-4 3 9q4 5 3 12-2 12-17 14-15-2-17-14 0-7 3-12Z" fill="#efbd59" stroke="#f9f2df" stroke-width="1.5"/><path d="M13 17q-1-5-1-6l6 3m17 3q1-5 1-6l-6 3" fill="#cf603d"/><path d="m18 19 2 2m-6 2 2 2m20-4-2 2m-3-5-2 2" stroke="#18352b" stroke-width="2.4" stroke-linecap="round"/><path d="M15 29q4-4 9-1 5-3 9 1l-4 6q-5 3-10 0z" fill="#fff2d2"/><path d="m22 28 2 2 2-2q1 4-2 5-3-1-2-5Z" fill="#18352b"/><circle cx="17" cy="34" r="1" fill="#18352b"/><circle cx="31" cy="34" r="1" fill="#18352b"/>',
+  mark: '<circle cx="24" cy="24" r="23" fill="#21614b"/><circle cx="34" cy="13" r="6" fill="#f4c34f"/><path d="M9 34q7-6 15-5 6-1 13 5v5H9z" fill="#57a99b"/><path d="M20 38q-4-6-1-16 2-6 8-8l5 3-5 3q1 5-2 9v9z" fill="#fff4dd" stroke="#163b32" stroke-width="1.8" stroke-linejoin="round"/><path d="m26 16 15-3-12 8" fill="#d45b38" stroke="#163b32" stroke-width="1.5" stroke-linejoin="round"/><path d="M22 37v7m7-8 1 8" fill="none" stroke="#d45b38" stroke-width="2" stroke-linecap="round"/><circle cx="28" cy="15" r="1.3" fill="#163b32"/>',
   compass: '<circle cx="24" cy="24" r="21" fill="#f2c761" stroke="#18352b" stroke-width="2.5"/><circle cx="24" cy="24" r="15.5" fill="#fff2d2" stroke="#18352b" stroke-width="1.5"/><path d="m30 14-3.5 11.5L18 34l3.5-11.5z" fill="#cf603d" stroke="#18352b" stroke-width="1.5" stroke-linejoin="round"/><path d="m18 34 8.5-8.5L24 23z" fill="#347f78"/><circle cx="24" cy="24" r="2.5" fill="#18352b"/><path d="M24 4v4m0 32v4M4 24h4m32 0h4" stroke="#18352b" stroke-width="2" stroke-linecap="round"/>',
   water: '<path d="M5 16q7-6 14 0t14 0q5-4 10-1v19q-7 6-14 0t-14 0q-5 4-10 1Z" fill="#4b9990" stroke="#18352b" stroke-width="2.3" stroke-linejoin="round"/><path d="M7 21q6-4 12 0t12 0q5-3 9-1M7 30q6-4 12 0t12 0q5-3 9-1" fill="none" stroke="#fff2d2" stroke-width="2.2" stroke-linecap="round"/><path d="M28 12q5-6 11-4-2 6-9 7m-1-3 7-3" fill="#edb94f" stroke="#18352b" stroke-width="1.5" stroke-linejoin="round"/>',
   leaf: '<path d="M7 36Q8 11 37 8q3 27-20 31-6 1-10-3Z" fill="#6f9153" stroke="#18352b" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 40Q19 27 34 14M17 31l-1-9m8 2 7-1" fill="none" stroke="#fff2d2" stroke-width="2.2" stroke-linecap="round"/><path d="M7 36Q5 29 9 23q5 4 4 10" fill="#c7d683" stroke="#18352b" stroke-width="1.5"/>',
@@ -20,5 +42,8 @@ const drawings = {
 };
 
 export function art(name, className = "") {
+  if (stickers[name]) {
+    return `<img src="${stickers[name]}" alt="" aria-hidden="true" class="art art--sticker ${className}" loading="lazy">`;
+  }
   return `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false" class="art ${className}">${drawings[name] ?? drawings.spark}</svg>`;
 }

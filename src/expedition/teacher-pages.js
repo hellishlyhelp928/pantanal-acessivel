@@ -11,7 +11,7 @@ const lessons = [
     objective: "Reconhecer os animais da cena e descrever onde apareceram.",
     steps: [
       "Mostre as fotografias de jacaré e capivara. Convide a turma a apontar a água e a margem.",
-      "Abra Bicho à vista! e deixe cada criança escolher um esconderijo. Nomeie o animal descoberto e repita a localização em voz alta.",
+      "Abra Bicho à vista! e convide cada criança a levantar uma folha. Nomeie o animal descoberto e repita o nome em voz alta.",
       "Peça que cada criança desenhe um dos esconderijos ou mostre com gestos onde encontrou um animal.",
     ],
     access:

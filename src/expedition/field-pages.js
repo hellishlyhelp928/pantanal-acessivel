@@ -1,4 +1,10 @@
-import heroScene from "../assets/illustrations/lagoon-expedition.webp";
+import heroScene from "../assets/home/pantanal-landscape-wide.webp";
+import heroSceneMobile from "../assets/home/pantanal-landscape-mobile.webp";
+import fieldbook from "../assets/home/exploradores-fieldbook.webp";
+import curiousSign from "../assets/home/pequenos-curiosos-sign.webp";
+import trailSticker from "../assets/symbols/trilha.webp";
+import waterSticker from "../assets/symbols/agua.webp";
+import faunaSticker from "../assets/symbols/fauna.webp";
 import { art } from "./art.js";
 import { action, heading, layout, photograph } from "./layout.js";
 import { fieldGames } from "../data/field-games.js";
@@ -39,8 +45,10 @@ const experiences = [
 
 function routesToExplore() {
   return `<section class="wrap expeditions" aria-labelledby="expedicoes">
-    <div class="section-title"><p class="kicker">O mapa de hoje</p><h2 id="expedicoes">Escolha sua expedição.</h2></div>
-    <div class="experience-list">${experiences
+    <div class="section-title"><p class="kicker">Abra o caderno</p><h2 id="expedicoes">Qual trilha vamos seguir?</h2></div>
+    <div class="experience-book">
+      <img class="experience-book__art" src="${fieldbook}" width="900" height="600" alt="" aria-hidden="true" loading="lazy">
+      <div class="experience-list">${experiences
       .map(
         ({
           slug,
@@ -48,12 +56,13 @@ function routesToExplore() {
           age,
           title,
           detail,
-          icon,
           color,
-        }) => `<a class="experience-tile theme-${color}" href="#/${slug}">
-      <span class="tile-symbol">${art(icon)}</span><span class="experience-tile__text"><small>TRILHA ${number} · ${age}</small><strong>${title}</strong><span>${detail}</span></span>${art("arrow", "tile-arrow")}</a>`,
+        }) => `<a class="experience-tile experience-tile--${slug} theme-${color}" href="#/${slug}">
+      <span class="experience-tile__text"><small>TRILHA ${number} · ${age}</small><strong>${title}</strong><span>${detail}</span><span class="tile-enter">Bora! ${art("arrow")}</span></span>
+      <img class="tile-illustration" src="${slug === "infantil-i" ? faunaSticker : trailSticker}" alt="" aria-hidden="true" loading="lazy"></a>`,
       )
       .join("")}</div>
+    </div>
   </section>`;
 }
 
@@ -61,16 +70,18 @@ export function homePage() {
   return layout({
     content: `<section class="hero">
     <div class="hero-copy">
-      <p class="kicker"><span class="index-mark">01</span> Poconé, Mato Grosso</p>
-      <h1 tabindex="-1">O Pantanal<br>está <em>vivo!</em></h1>
-      <p>Encontre os bichos, atravesse a baía e descubra o que muda quando a água sobe.</p>
+      <p class="kicker"><span class="index-mark">✳</span> Uma aventura em Poconé</p>
+      <h1 tabindex="-1">Tem um mundo inteiro <em>por descobrir!</em></h1>
+      <p>Abra os olhos, siga as pegadas e venha brincar no Pantanal.</p>
       ${action("explorar", "Começar a expedição")}
-      <span class="hero-note">${art("compass")} Duas trilhas, a partir dos 2 anos.</span>
+      <span class="hero-note">${art("paw")} Duas trilhas para pequenos exploradores.</span>
     </div>
-    <figure class="hero-figure"><img src="${heroScene}" width="1280" height="853" alt="Cena ilustrada do Pantanal ao entardecer, com uma onça-pintada na margem, um tuiuiú na água e uma capivara à frente da baía." fetchpriority="high"><figcaption>01 / À BEIRA DA BAÍA</figcaption></figure>
+    <figure class="hero-figure"><picture><source media="(max-width: 42rem)" srcset="${heroSceneMobile}"><img src="${heroScene}" width="1500" height="1000" alt="Paisagem ilustrada do Pantanal ao entardecer, com um tuiuiú na margem, vitórias-régias e água brilhando." fetchpriority="high"></picture><figcaption>UM DIA À BEIRA DA BAÍA <span>✳</span></figcaption></figure>
+    <img class="hero-doodle hero-doodle--trail" src="${trailSticker}" alt="" aria-hidden="true">
+    <img class="hero-doodle hero-doodle--water" src="${waterSticker}" alt="" aria-hidden="true">
   </section>
   ${routesToExplore()}
-  <section class="field-strip"><div class="wrap field-strip__inner"><div><p class="kicker">Registro de campo</p><h2>Da tela à Transpantaneira.</h2><p>Olhe de perto as fotografias da fauna e conheça o lugar que deu origem às expedições.</p>${action("fauna", "Abrir o álbum", "outline")}</div><figure>${photograph("water")}<figcaption>Rio Pixaim, Pantanal mato-grossense</figcaption></figure></div></section>`,
+  <section class="field-strip"><div class="wrap field-strip__inner"><div><p class="kicker">Olha só o que tem por aqui</p><h2>O Pantanal de verdade também está no caderno.</h2><p>Veja fotos de animais, rios e paisagens que inspiraram esta expedição.</p>${action("fauna", "Ver o álbum", "outline")}</div><figure>${photograph("water")}<figcaption>Rio Pixaim, Pantanal mato-grossense <span>✳</span></figcaption></figure></div></section>`,
   });
 }
 
@@ -86,7 +97,15 @@ function gameLink(game, from = "") {
 }
 
 export function gameList(games, from = "") {
-  return `<div class="game-list">${games.map((game) => `<article class="game-ticket theme-${game.color}"><div class="ticket-visual"><span>${game.number}</span>${art(game.icon)}</div><div class="ticket-copy"><p class="kicker">${game.age}</p><h2>${game.title}</h2><p>${game.description}</p>${action(gameLink(game, from), game.action, "outline")}</div></article>`).join("")}</div>`;
+  const visuals = {
+    "animal-search": [heroSceneMobile, "Paisagem ilustrada do Pantanal com um tuiuiú na margem."],
+    "wetland-crossing": [trailSticker, "Uma trilha desenhada entre plantas."],
+    "water-cycle": [waterSticker, "Ondas desenhadas em azul e verde."],
+  };
+  return `<div class="game-list">${games.map((game) => {
+    const [visual, alt] = visuals[game.id] ?? visuals["animal-search"];
+    return `<article class="game-ticket game-ticket--${game.id} theme-${game.color}"><div class="ticket-visual"><span class="ticket-number">${game.number}</span><img src="${visual}" alt="${alt}" loading="lazy"></div><div class="ticket-copy"><p class="kicker">${game.age} <span>·</span> SEM PRESSA</p><h2>${game.title}</h2><p>${game.description}</p>${action(gameLink(game, from), game.action, "outline")}</div></article>`;
+  }).join("")}</div>`;
 }
 
 export function gamesPage({ from }) {
@@ -114,8 +133,8 @@ export function experiencePage({ from }) {
       ${
         young
           ? `<div class="young-actions">
-        <a class="theme-ochre" href="#/${gameLink(games[0], from)}">${art("paw")}<strong>Procurar os bichos</strong></a>
-        <a class="theme-lagoon" href="#/fauna?origem=${from}">${art("bird")}<strong>Ver os animais</strong></a>
+        <a class="young-action--sign theme-ochre" href="#/${gameLink(games[0], from)}"><img src="${curiousSign}" alt="" aria-hidden="true"><strong>Levantar as folhas</strong></a>
+        <a class="young-action--album theme-lagoon" href="#/fauna?origem=${from}">${art("bird")}<strong>Ver os animais</strong></a>
       </div>`
           : `${gameList(games, from)}
       <section aria-labelledby="field-topics"><h2 id="field-topics">Notas de campo</h2><ul class="topic-list">${pantanalTopics.map((topic) => `<li><a href="#/infantil-ii/tema/${topic.id}">${art(topicIcons[topic.id])}<span>${topic.label}</span>${art("arrow")}</a></li>`).join("")}</ul></section>`

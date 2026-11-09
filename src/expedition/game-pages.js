@@ -1,5 +1,7 @@
 import { art } from "./art.js";
-import animalSearchScene from "../assets/illustrations/animal-search.webp";
+import birdScene from "../assets/home/pantanal-landscape-wide.webp";
+import leafCover from "../assets/symbols/vegetacao.webp";
+import { photographs } from "../data/photographs.js";
 import { action, heading, layout } from "./layout.js";
 import {
   crossingMove,
@@ -10,9 +12,21 @@ import {
 import { progressService } from "../services/progress/progress-service.js";
 
 const hideouts = [
-  { name: "Tuiuiú", icon: "bird", place: "no capim" },
-  { name: "Capivara", icon: "capybara", place: "na margem" },
-  { name: "Jacaré", icon: "caiman", place: "perto da água" },
+  {
+    name: "Tuiuiú",
+    image: birdScene,
+    crop: "bird",
+  },
+  {
+    name: "Capivara",
+    image: photographs.capybara.src,
+    crop: "capybara",
+  },
+  {
+    name: "Jacaré",
+    image: photographs.fauna.src,
+    crop: "caiman",
+  },
 ];
 
 const landNames = {
@@ -43,13 +57,15 @@ function searchGame(context) {
   const found = new Set();
   return {
     render() {
-      return `<div class="game-instructions"><strong>Quem está escondido?</strong><span>${found.size} de 3 encontrados · Toque nas lupas para achar os bichos.</span></div>
-        <div class="search-scene">
-          <img src="${animalSearchScene}" width="1280" height="853" alt="Ilustração de uma baía pantaneira com vegetação, flores e água ao entardecer.">
+      return `<div class="game-instructions"><strong>Quem está atrás das folhas?</strong><span>${found.size} de 3 descobertos · Toque nas moitas para espiar.</span></div>
+        <div class="discovery-board">
           ${hideouts
-            .map(({ name, icon, place }, index) => {
+            .map(({ name, image, crop }, index) => {
               const visible = found.has(index);
-              return `<button type="button" class="hideout hideout--${index + 1}${visible ? " is-found" : ""}" data-play="find" data-value="${index}" aria-label="${visible ? `${name} encontrado ${place}` : `Procurar ${place}`}" aria-disabled="${visible}">${art(visible ? icon : "search")}<span>${visible ? name : ""}</span>${visible ? art("check", "hideout__check") : ""}</button>`;
+              return `<button type="button" class="hideout hideout--${index + 1}${visible ? " is-found" : ""}" data-play="find" data-value="${index}" aria-label="${visible ? `${name} descoberto` : `Virar a folha ${index + 1} para descobrir um animal`}"${visible ? " disabled" : ""}>
+                <span class="hideout__picture"><img class="hideout__animal hideout__animal--${crop}" src="${image}" alt="" aria-hidden="true" loading="lazy"><span class="hideout__leaf" aria-hidden="true"><img src="${leafCover}" alt=""><span>Espia!</span></span></span>
+                <span class="hideout__label">${visible ? name : `Folha ${index + 1}`}</span>
+                ${visible ? art("check", "hideout__check") : ""}</button>`;
             })
             .join("")}
         </div>`;
@@ -62,7 +78,10 @@ function searchGame(context) {
       );
       if (found.size === hideouts.length)
         context.finish("Você encontrou todos os bichos!");
-      else context.draw(`[data-play="find"][data-value="${value}"]`);
+      else {
+        const next = hideouts.findIndex((_, index) => !found.has(index));
+        context.draw(`[data-play="find"][data-value="${next}"]`);
+      }
     },
   };
 }

@@ -19,7 +19,7 @@ Os testes de navegador usam Chromium em `/usr/bin/chromium` por padrão. Configu
 
 ## Experiências
 
-- **Pequenos Curiosos (2–5 anos)** encontra animais em esconderijos ilustrados e explora o álbum de fauna.
+- **Pequenos Curiosos (2–5 anos)** levanta folhas para descobrir animais e explora o álbum de fauna.
 - **Exploradores (6–10 anos)** escolhe caminhos em dois tabuleiros, compara níveis da água e lê notas de campo.
 - **Educadores** têm dois roteiros públicos com objetivos, mediação acessível e versão imprimível.
 
